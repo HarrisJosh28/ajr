@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajr</title>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="claude:search" content="A worker welfare app in twelve languages that compares pay with the minimum wage and an estimated living wage in fourteen countries, explains core labour rights, and drafts a complaint to labour inspectors, unions or worker welfare bodies. People enter their pay, log it month by month, read their rights, work out a migrant worker's real living wage including family back home, report late pay anonymously so a group alarm alerts the labour ministry, see employers' pays-on-time scores, write a report and track their cases. Built around UN Sustainable Development Goals 8, 10 and 16, with photos of garment, construction, farm and delivery workers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter+Tight:wght@500;600;800;900&family=Inter:wght@400;600&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#0b1a1e);--ink:light-dark(#13222a,#eef4f3);--mute:light-dark(#56636a,#a9b8bb);
+--s8:#0f4c5c;--s10:#e4572e;--s16:#3d5a98;--s16b:light-dark(#ebeff8,#141d30);--s8b:light-dark(#f5eee2,#13282e);
+--line:light-dark(#e3ddd2,#22383e);--card:light-dark(#ffffff,#10242a);
+--scr:"Noto Sans Devanagari","Noto Sans Bengali","Noto Naskh Arabic";--hd:Archivo,Inter,var(--scr),sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Noto Sans Devanagari","Noto Sans Bengali","Noto Naskh Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5.2vw,54px);font-weight:800}
+h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+a{color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--s8);color:#fff;padding-block:clamp(18px,3vw,36px)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+header p{max-width:56ch;margin:12px 0 0;color:#d9ecef;font-size:17px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:clamp(16px,3vw,32px)}
+.brand{font:800 15px var(--hd);display:flex;align-items:center;gap:8px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--s10);box-shadow:16px 0 0 var(--s16)}
+.lang{display:flex;align-items:center;gap:8px;font-size:14px}
+.lang select{width:auto;min-height:40px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35)}
+.lang select option{color:#1a1014}
+.hero{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:#0b3a46}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.sdgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sdg{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:6px;font-size:14px;font-weight:600;color:#fff}
+.sdg b{display:grid;place-items:center;width:30px;height:30px;border-radius:4px;background:rgba(255,255,255,.2);font:800 16px Archivo,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px 14px;min-height:48px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--s10)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea,button{font:inherit;font-size:16px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--s10);outline-offset:2px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:6px;border:0;background:var(--s8);color:#fff;font-weight:600;cursor:pointer;text-decoration:none}
+button.alt,.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.blue,.btn.blue{background:var(--s16)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row>*{flex:1 1 150px}
+.small{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+.panel{border:1px solid var(--line);border-radius:10px;padding:18px;background:var(--card)}
+.big{font:800 clamp(30px,4.6vw,46px)/1.1 var(--hd)}
+.verdict{background:var(--s8b);border-radius:10px;padding:clamp(16px,3vw,28px)}
+.meter{position:relative;height:56px;margin:44px 0 40px;background:var(--line);border-radius:8px;direction:ltr}
+.meter .fill{position:absolute;inset:0 auto 0 0;border-radius:8px;transition:width .4s}
+.mk{position:absolute;top:-10px;bottom:-10px;width:3px;background:var(--ink)}
+.mk span{position:absolute;white-space:nowrap;font-size:13px;font-weight:600;transform:translateX(-50%)}
+.mk.t span{top:-24px}.mk.b span{bottom:-26px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:1px solid var(--line)}
+.figs div{padding:14px 12px 4px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font:800 26px/1.2 var(--hd)}
+.bars .r{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:6px 4px;font-size:15px;cursor:pointer;border-radius:4px}
+.bars .r:hover{background:var(--s8b)}
+.bars .r.sel{font-weight:700}
+.track{position:relative;height:22px;background:var(--line);border-radius:4px;direction:ltr}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.track .lw{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.log{display:flex;align-items:end;gap:6px;height:180px;position:relative;border-bottom:1px solid var(--line);padding-top:20px;overflow-x:auto}
+.log .c{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;font-size:13px}
+.log .bw{height:120px;width:100%;display:flex;align-items:end;justify-content:center}
+.log .c i{display:block;width:70%;border-radius:4px 4px 0 0}
+.log .line{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none}
+.log .line span{position:absolute;inset-inline-end:0;top:-22px;font-size:13px;font-weight:600;background:var(--bg);padding:0 4px}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gallery figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5;background:var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;inset:auto 0 0 0;padding:28px 12px 10px;color:#fff;font-weight:600;background:linear-gradient(transparent,rgba(6,22,28,.85))}
+.rights{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.rights .panel h3{color:var(--s8)}
+:root[data-theme=dark] .rights .panel h3{color:#ff9b7a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rights .panel h3{color:#ff9b7a}}
+dl.kv{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);margin:0}
+dl.kv dt,dl.kv dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+dl.kv dt{font-weight:600;padding-inline-end:12px}
+.blue-band{background:var(--s16b)}
+.rhead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+.rhead img{border-radius:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.orgs{display:grid;gap:10px}
+.org{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:12px 14px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+.tag{font-size:13px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--s16);color:#fff}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;min-height:40px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;margin:0;cursor:pointer}
+.checks input,.cb{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--s16)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;font:14px/1.6 ui-monospace,Consolas,var(--scr),monospace;max-height:520px;overflow:auto}
+.warn{border-inline-start:4px solid var(--s10);padding:10px 14px;background:var(--s8b);border-radius:8px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.case select{width:auto;min-width:170px}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:10px;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;display:flex;gap:12px;align-items:center;z-index:9}
+.toast button{min-height:36px;padding:4px 10px}
+footer{background:var(--s8);color:#d9ecef;font-size:14px}
+footer a{color:#fff}
+footer p{margin:0 0 8px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--s8b);font-weight:600}
+.tbl td.n{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl tr.win td{background:var(--s16b);font-weight:600}
+.scroll{overflow-x:auto}
+.why{display:grid;grid-template-columns:2.2em minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--line)}
+.why>div{padding:10px 8px;border-bottom:1px solid var(--line)}
+.why .q{font-weight:600}
+.root{background:var(--s8);color:#fff;border-radius:10px;padding:16px 18px}
+.smart{display:grid;grid-template-columns:3.2em minmax(0,1fr);border-top:1px solid var(--line)}
+.smart>b{font:800 26px/1.2 Archivo,sans-serif;color:var(--s10);padding:10px 0;border-bottom:1px solid var(--line)}
+.smart>div{padding:10px 0;border-bottom:1px solid var(--line)}
+.bmc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.bmc .panel{padding:12px 14px}
+.bmc h3{font-size:15px;color:var(--s16)}
+.bmc p{margin:0;font-size:14px}
+.bmc .tall{grid-row:span 2}.bmc .cost{grid-column:span 2}.bmc .rev{grid-column:span 3}
+@media(max-width:800px){.bmc{grid-template-columns:1fr}.bmc>*{grid-row:auto!important;grid-column:auto!important}.why{grid-template-columns:2em minmax(0,1fr)}.why>div:nth-child(3n){grid-column:2}}
+.stackbar{display:flex;height:34px;border-radius:6px;overflow:hidden;background:var(--line);margin:18px 0 6px;position:relative}
+.stackbar i{display:block;height:100%}
+.paymk{position:absolute;top:-6px;bottom:-6px;width:3px;background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.co{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.co .track{height:14px}
+.grade{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;color:#fff;font:800 22px Archivo,sans-serif}
+.demo{font-size:12px;font-weight:600;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
+.alarm{background:var(--s10);color:#fff}
+@media(max-width:600px){#alist .co{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.hero{aspect-ratio:16/9}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.rhead{grid-template-columns:1fr}.rhead img{display:none}}
+@media(max-width:600px){.case{grid-template-columns:1fr}.bars .r{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 3.6em;font-size:14px}dl.kv{grid-template-columns:1fr}dl.kv dt{border:0;padding-bottom:0}}
+header.lp{position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(18px,3vw,32px) clamp(28px,5vw,64px)}
+.lp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:-2;filter:saturate(1.1)}
+header.lp h1,header.lp p{text-shadow:0 2px 12px rgba(0,0,0,.45)}
+header.lp::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(8,40,49,.82) 0%,rgba(11,58,70,.55) 42%,rgba(15,76,92,.18) 100%),linear-gradient(0deg,rgba(8,40,49,.45),transparent 40%)}
+header.lp .wrap{display:block}
+.lp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lp-h{font-size:clamp(38px,6.2vw,76px);line-height:1.02;letter-spacing:-.01em;max-width:14ch}
+.lp-h span,.lp-h em{display:block}
+.lp-h em{font-style:normal;color:#ffb38f}
+header p.lp-sub{font:700 clamp(18px,2vw,22px)/1.35 var(--hd);color:#f5eee2;margin-top:18px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.cta .btn{min-height:50px;padding:10px 20px;font-size:17px;border-radius:8px}
+.btn.hot{background:var(--s10);color:#fff;box-shadow:0 6px 18px rgba(228,87,46,.35)}
+.btn.hot:hover{background:#c9431d}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn.ghost:hover{background:rgba(255,255,255,.18)}
+.lp-photos{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:10px;aspect-ratio:5/4}
+.lp-photos figure{margin:0;border-radius:14px;overflow:hidden;background:#0b3a46;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.lp-photos img{width:100%;height:100%;object-fit:cover}
+.lp-photos .p1{grid-row:1/3}
+.lp-credit{grid-column:1/-1;margin:0!important;font-size:12px!important;color:#cfe3e6!important;text-align:right}
+@media(max-width:760px){.lp-grid{grid-template-columns:1fr}.lp-photos{aspect-ratio:auto;grid-template-rows:110px 110px}.brand{white-space:nowrap}.cta .btn{flex:1 1 auto}}
+.goals{background:var(--s8b);border-bottom:1px solid var(--line)}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gcard{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.gcard .gn{background:var(--g);color:#fff;display:flex;align-items:center;gap:12px;padding:16px 18px;font:700 17px/1.25 var(--hd)}
+.gcard .gn b{font:800 44px/1 Archivo,sans-serif}
+.gcard p{margin:16px 18px 10px;flex:1}
+.gcard a{margin:0 18px 18px;font-weight:700;color:var(--g);text-decoration:none}
+.gcard a::after{content:" →"}
+@media(max-width:760px){.gcards{grid-template-columns:1fr}header.lp::before{background:linear-gradient(180deg,rgba(8,40,49,.6),rgba(8,40,49,.78))}}
+@media(max-width:480px){.lang label{display:none}}
+
+/* ===== Apple-style layer for the pages below the landing ===== */
+:root{--soft:light-dark(#f3efe8,#132a30);--sh:0 1px 2px rgba(16,34,42,.04),0 10px 34px rgba(16,34,42,.07);--r:22px}
+main .band,.goals{padding-block:clamp(48px,8vw,112px)}
+main .wrap.grid{gap:clamp(36px,5vw,64px)!important}
+main h2,.goals h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;letter-spacing:-.025em;line-height:1.05;margin-bottom:14px}
+main h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+main .small{font-size:16px;line-height:1.55}
+main .note{font-size:14px}
+nav{background:light-dark(rgba(255,253,249,.72),rgba(11,26,30,.72));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08))}
+nav .wrap{justify-content:safe center;gap:2px;padding-block:8px;scrollbar-width:none}
+nav a{min-height:38px;padding:8px 16px;border:0;border-radius:999px;font-size:15px;font-weight:500;display:flex;align-items:center;transition:background .2s,color .2s}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.panel{border:0;border-radius:var(--r);padding:clamp(20px,3vw,36px);background:var(--card);box-shadow:var(--sh)}
+.verdict{border-radius:var(--r);padding:clamp(24px,3.5vw,44px)}
+.blue-band{background:var(--bg)}
+main input,main select,main textarea{min-height:50px;padding:10px 14px;border:1px solid transparent;border-radius:12px;background:var(--soft);transition:border-color .2s,background .2s}
+main input:focus,main select:focus,main textarea:focus{background:var(--card);border-color:var(--s8);outline:none;box-shadow:0 0 0 4px rgba(15,76,92,.15)}
+main label{font-weight:500;color:var(--mute);margin-bottom:6px}
+main button,main .btn{border-radius:999px;min-height:46px;padding:10px 22px;font-weight:600;transition:transform .15s,filter .2s}
+main button:hover,main .btn:hover{filter:brightness(1.08)}
+main button:active,main .btn:active{transform:scale(.97)}
+.figs{border-top:0;gap:8px 24px}
+.figs div{border-bottom:0;padding:6px 0}
+.figs b{font-size:30px;letter-spacing:-.02em}
+.meter,.track,.stackbar{border-radius:999px}
+.meter .fill,.track i{border-radius:999px}
+.gallery{gap:16px}
+.gallery figure,.rhead img,main .hero{border-radius:var(--r)}
+.rights{gap:16px}
+.rights .panel{box-shadow:none;background:var(--soft)}
+dl.kv dt,dl.kv dd,.why>div,.smart>b,.smart>div,.case,.co,.figs div{border-color:light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08))}
+.why,.smart{border-top:0}
+.org{border:0;border-radius:16px;background:var(--soft);padding:16px 18px}
+.checks label{border:0;background:var(--soft);border-radius:12px;min-height:46px;padding:8px 12px}
+.warn{border:0;border-radius:16px;padding:16px 20px;background:light-dark(#fdeee8,#2a1a15)}
+pre{border:0;border-radius:16px;background:var(--soft)}
+.empty{border:0;background:var(--soft);border-radius:var(--r)}
+.root{border-radius:var(--r);padding:22px 26px}
+.tbl{border-collapse:separate;border-spacing:0;border-radius:16px;overflow:hidden;box-shadow:var(--sh)}
+.tbl th,.tbl td{border:0;border-bottom:1px solid light-dark(rgba(0,0,0,.06),rgba(255,255,255,.08));padding:12px 14px}
+.bmc{gap:12px}.bmc .panel{box-shadow:none;background:var(--soft);border-radius:16px}
+.grade{border-radius:14px}
+details.fold{border-radius:var(--r);background:var(--card);box-shadow:var(--sh);padding:0 clamp(20px,3vw,36px)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;font:700 clamp(18px,1.8vw,21px)/1.3 var(--hd);letter-spacing:-.01em}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--soft);font:400 22px/1 Inter,sans-serif;transition:transform .3s}
+details.fold[open]>summary::after{transform:rotate(45deg)}
+details.fold[open]{padding-bottom:clamp(20px,3vw,32px)}
+footer{padding-block:clamp(40px,6vw,72px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+main section:not([hidden])>.wrap>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+main section:not([hidden])>.wrap>*:nth-child(2){animation-delay:.06s}
+main section:not([hidden])>.wrap>*:nth-child(3){animation-delay:.12s}
+main section:not([hidden])>.wrap>*:nth-child(n+4){animation-delay:.18s}
+@media(prefers-reduced-motion:reduce){main section>.wrap>*{animation:none!important}}
+@media(max-width:760px){nav .wrap{justify-content:flex-start}}
+
+/* landing type refresh */
+header.lp{--lpf:-apple-system,"SF Pro Display","Inter Tight",Inter,var(--scr),system-ui,sans-serif}
+.lp-h{font-family:var(--lpf);font-weight:900;font-size:clamp(42px,6.6vw,84px);line-height:.98;letter-spacing:-.045em;max-width:13ch}
+.lp-h span{color:#fff}
+.lp-h em{color:#fff}
+
+header p.lp-sub{font-family:var(--lpf);font-weight:600;font-size:clamp(19px,2.1vw,24px);letter-spacing:-.015em;color:#f5eee2;margin-top:22px}
+header.lp p:not(.lp-sub):not(.lp-credit){font-family:var(--lpf);font-weight:500;letter-spacing:-.005em;color:#d9ecef;font-size:18px}
+header.lp .brand{font-family:var(--lpf);font-weight:700;letter-spacing:-.01em}
+.cta .btn{font-family:var(--lpf);font-weight:600;letter-spacing:-.01em;border-radius:999px}
+
+/* hand-finished details */
+.btn.hot{box-shadow:none}
+.lp-photos figure{box-shadow:none}
+main section:not([hidden])>.wrap>*{animation:none!important}
+.brand{font-size:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#signs{gap:0!important}
+.sign{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid light-dark(rgba(0,0,0,.07),rgba(255,255,255,.09))}
+.sign .ico{width:20px;height:20px;color:var(--s10);margin-top:2px}
+.rlist{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:clamp(32px,5vw,72px)}
+.rlist li{counter-increment:r;display:grid;grid-template-columns:2.2em minmax(0,1fr);padding:20px 0;border-top:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1))}
+.rlist li::before{content:counter(r,decimal-leading-zero);font:600 15px/1.6 var(--hd);color:var(--s10);grid-row:1/3}
+.rlist h3{font-size:19px;margin:0 0 4px;color:var(--ink)!important}
+.rlist p{margin:0;color:var(--mute)}
+.kind{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+a.open{font-weight:600;color:var(--s8);text-decoration:none;white-space:nowrap}
+a.open::after{content:" \2192"}
+a.open:hover{text-decoration:underline}
+details.fold>summary>span{margin-inline:8px auto}
+#v-project .orgs{gap:0}
+#v-project .org{background:none;border-radius:0;padding:14px 0;border-bottom:1px solid light-dark(rgba(0,0,0,.07),rgba(255,255,255,.09))}
+.brand .logo{height:58px;width:auto}
+nav .navlogo{flex:none;display:flex;align-items:center;padding:0 16px 0 0;margin-inline-end:auto;background:none!important;border:0;border-radius:0;min-height:38px;cursor:pointer}
+nav .navlogo img{height:26px;width:auto}
+.flogo{height:40px;width:auto;margin-bottom:18px}
+@media(max-width:760px){.brand .logo{height:40px}}
+</style>
+</head>
+<body>
+<header class="band lp">
+ <img class="lp-bg" src="img/skyline.jpg" alt="" aria-hidden="true">
+ <div class="wrap">
+  <div class="top">
+   <span class="brand"><img src="img/logo-white.png" alt="Ajr" width="801" height="474" class="logo"></span>
+   <span class="lang"><label for="lng" style="margin:0;font-weight:400" data-i="lang">Language</label><select id="lng"></select></span>
+  </div>
+  <div class="lp-grid">
+   <div>
+    <h1 class="lp-h"><span data-i="hl1"></span> <em data-i="hl2"></em></h1>
+    <p class="lp-sub" data-i="hsub"></p>
+    <p data-i="tagline"></p>
+    <div class="cta">
+     <a class="btn hot go" href="#wages" data-i="cta1"></a>
+     <a class="btn ghost go" href="#alarm" data-i="cta2"></a>
+     <a class="btn ghost go" href="#report" data-i="cta3"></a>
+    </div>
+   </div>
+   <div class="lp-photos">
+    <figure class="p1"><img src="img/site.jpg" alt="Two workers in orange safety gear among steel bars on a building site" width="1400" height="927" style="object-position:55% 40%"></figure>
+    <figure class="p2"><img src="img/hero.jpg" alt="Women in blue uniforms sewing towels in a large textile factory" loading="lazy"></figure>
+    <figure class="p3"><img src="img/ride.jpg" alt="Delivery rider on a red scooter at night" loading="lazy" style="object-position:45% 50%"></figure>
+    <p class="lp-credit">Photos: Unsplash, @equalstock, @rowanfreeman</p>
+   </div>
+  </div>
+ </div>
+</header>
+<section class="band goals" aria-labelledby="gt"><div class="wrap">
+ <h2 id="gt" data-i="gt"></h2>
+ <p class="small" data-i="gp" style="max-width:70ch;margin:0 0 22px"></p>
+ <div class="gcards">
+  <div class="gcard" style="--g:#a21942"><div class="gn"><b>8</b><span data-i="sdg8"></span></div><p data-i="g8"></p><a href="#wages" class="go" data-i="cta1"></a></div>
+  <div class="gcard" style="--g:#dd1367"><div class="gn"><b>10</b><span data-i="sdg10"></span></div><p data-i="g10"></p><a href="#remit" data-i="gl10"></a></div>
+  <div class="gcard" style="--g:#00689d"><div class="gn"><b>16</b><span data-i="sdg16"></span></div><p data-i="g16"></p><a href="#alarm" class="go" data-i="cta2"></a></div>
+ </div>
+</div></section>
+<nav><div class="wrap">
+ <button type="button" class="navlogo" aria-label="Ajr, back to top" onclick="scrollTo({top:0,behavior:'smooth'})"><img src="img/logo.png" alt="" width="801" height="474"></button>
+ <a href="#wages" data-i="nav_wages"></a><a href="#rights" data-i="nav_rights"></a><a href="#alarm">Late pay alarm</a><a href="#employers">Employer scores</a><a href="#report" data-i="nav_report"></a><a href="#cases" data-i="nav_cases"></a><a href="#project">Our project</a><a href="business/">For employers</a>
+</div></nav>
+
+<main>
+<section id="v-wages" class="band"><div class="wrap grid" style="gap:28px">
+ <div class="grid g2" style="align-items:start">
+  <div class="grid" style="gap:14px">
+   <h2 style="margin:0" data-i="w_title"></h2>
+   <div class="row">
+    <div><label for="country" data-i="country"></label><select id="country"></select></div>
+    <div><label for="pay" data-i="pay"></label><input id="pay" type="number" min="0" inputmode="decimal"></div>
+   </div>
+   <div class="row">
+    <div><label for="hrs" data-i="hrs"></label><input id="hrs" type="number" min="1" max="120" value="48"></div>
+    <div><label for="hh" data-i="hh"></label><select id="hh"><option value="1" data-i="hh1"></option><option value="2">2</option><option value="3" data-i="hh3"></option><option value="5" data-i="hh5"></option></select></div>
+   </div>
+   <p class="note" id="srcnote"></p>
+  </div>
+  <div class="verdict">
+   <div class="small" data-i="vlabel" id="vlabel"></div>
+   <div class="big" id="vbig">—</div>
+   <div id="vtext" style="margin-top:6px"></div>
+   <div class="meter" id="meter"></div>
+   <div class="figs" id="figs"></div>
+  </div>
+ </div>
+ <div class="grid" style="align-items:start">
+  <div class="panel">
+   <h3 data-i="log_t"></h3>
+   <p class="small" style="margin:0 0 10px" data-i="log_p"></p>
+   <div class="row">
+    <div><label for="lmonth" data-i="month"></label><input id="lmonth" type="month"></div>
+    <div><label for="lpay" data-i="amount"></label><input id="lpay" type="number" min="0" inputmode="decimal"></div>
+    <div><label for="llate">Days paid late</label><input id="llate" type="number" min="0" value="0" inputmode="numeric"></div>
+    <div style="flex:0 0 auto"><button id="ladd" data-i="add"></button></div>
+   </div>
+   <div class="log" id="log" style="margin-top:14px"></div>
+   <p class="note" id="lognote"></p>
+  </div>
+ </div>
+ <div class="panel grid" style="gap:18px" id="remit">
+  <figure class="hero" style="margin:0;aspect-ratio:21/6"><img src="img/skyline.jpg" alt="Dubai skyline at sunset with the Burj Khalifa and busy highways" loading="lazy" style="object-position:50% 40%"><figcaption>Photo: Unsplash</figcaption></figure>
+  <div><h2 style="margin:0">Enough for Dubai <em>and</em> for home?</h2><p class="small" style="margin:6px 0 0;max-width:78ch">A usual living wage only counts costs where you work. Migrant workers also support a family back home, pay transfer fees and often repay recruitment debts. This adds them all up into your real living wage. In the UAE it replaces the rough estimate above.</p></div>
+  <div class="grid g2" style="align-items:start">
+   <div class="grid" style="gap:12px">
+    <div class="row">
+     <div><label for="mhome">Family lives in</label><select id="mhome"></select></div>
+     <div><label for="mfam">People at home you support</label><select id="mfam"><option value="1">1</option><option value="2">2</option><option value="3" selected>3–4</option><option value="5">5 or more</option></select></div>
+    </div>
+    <div class="row">
+     <div><label for="mhouse">Housing in Dubai (AED)</label><input id="mhouse" type="number" min="0" inputmode="numeric"></div>
+     <div><label for="mfood">Food (AED)</label><input id="mfood" type="number" min="0" inputmode="numeric"></div>
+     <div><label for="mtrans">Transport and phone (AED)</label><input id="mtrans" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+     <div><label for="mdebt">Recruitment debt repaid a month (AED)</label><input id="mdebt" type="number" min="0" inputmode="numeric"></div>
+     <div><label for="mfee">Money transfer fees a month (AED)</label><input id="mfee" type="number" min="0" inputmode="numeric"></div>
+    </div>
+    <p class="note" id="mnote" style="margin:0"></p>
+   </div>
+   <div class="verdict">
+    <div class="small">Your pay vs. your real living wage</div>
+    <div class="big" id="mbig">—</div>
+    <div id="mtext" style="margin-top:6px"></div>
+    <div class="stackbar" id="mstack"></div>
+    <div class="legend" id="mlegend"></div>
+   </div>
+  </div>
+ </div>
+
+ <details class="fold">
+  <summary data-i="cmp_t"></summary>
+  <p class="small" style="margin:0 0 14px" data-i="cmp_p"></p>
+  <div class="bars" id="bars"></div>
+ </details>
+ <details class="fold">
+  <summary data-i="ov_t"></summary>
+  <p class="small" data-i="ov_p"></p>
+  <div class="row">
+   <div><label for="omin" data-i="ov_min"></label><input id="omin" type="number" min="0"></div>
+   <div><label for="olw" data-i="ov_lw"></label><input id="olw" type="number" min="0"></div>
+   <div style="flex:0 0 auto" class="row"><button id="osave" data-i="save"></button><button class="alt" id="oreset" data-i="reset"></button></div>
+  </div>
+ </details>
+</div></section>
+
+<section id="v-rights" class="band" hidden><div class="wrap grid" style="gap:28px">
+ <div>
+  <h2 data-i="r_t"></h2>
+  <p class="small" style="max-width:70ch;margin:0" data-i="r_p"></p>
+ </div>
+ <div>
+  <div class="gallery">
+   <figure><img src="img/hero.jpg" alt="Garment workers sewing in a textile factory" loading="lazy"><figcaption data-i="g1"></figcaption></figure>
+   <figure><img src="img/build.jpg" alt="Construction worker in a hard hat on a timber building frame" loading="lazy" style="object-position:35% 50%"><figcaption data-i="g2"></figcaption></figure>
+   <figure><img src="img/farm.jpg" alt="Two farm workers planting seedlings in a ploughed field" loading="lazy"><figcaption data-i="g3"></figcaption></figure>
+   <figure><img src="img/ride.jpg" alt="Delivery rider on a red scooter at night" loading="lazy" style="object-position:45% 50%"><figcaption data-i="g4"></figcaption></figure>
+  </div>
+  <p class="note" data-i="gal_p"></p>
+  <h3 style="margin:22px 0 10px">Who builds Dubai</h3>
+  <div class="gallery">
+   <figure><img src="img/site.jpg" alt="Two workers in orange safety gear among steel bars on a building site" loading="lazy" style="object-position:55% 40%"><figcaption>Long shifts on site</figcaption></figure>
+   <figure><img src="img/crew.jpg" alt="A crew of workers in hard hats and hi-vis vests standing on a large construction site" loading="lazy" style="object-position:40% 70%"><figcaption>Crews of migrant workers</figcaption></figure>
+   <figure><img src="img/hardhat.jpg" alt="Electrician in a yellow hard hat and gloves working on a wall socket" loading="lazy" style="object-position:40% 40%"><figcaption>Skilled trades</figcaption></figure>
+   <figure><img src="img/towers.jpg" alt="Glass towers and cranes rising against a cloudy sky" loading="lazy" style="object-position:65% 50%"><figcaption>Towers built by their labour</figcaption></figure>
+  </div>
+ </div>
+ <ol class="rlist" id="core"></ol>
+ <div class="grid g2" style="align-items:start">
+  <div>
+   <h2 id="rtitle"></h2>
+   <dl class="kv" id="rules"></dl>
+   <p class="note" data-i="rules_note"></p>
+  </div>
+  <div>
+   <h2 data-i="signs_t"></h2>
+   <div class="grid" id="signs" style="gap:8px"></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="v-report" class="band blue-band" hidden><div class="wrap grid" style="gap:24px">
+ <div class="rhead">
+  <div>
+   <h2 data-i="rep_t"></h2>
+   <p class="small" style="max-width:70ch;margin:0" data-i="rep_p"></p>
+  </div>
+  <img src="img/hardhat.jpg" alt="Electrician in a yellow hard hat and gloves working on a wall socket" loading="lazy" style="object-position:40% 35%">
+ </div>
+ <div class="warn"><b data-i="safety_h"></b> <span id="safety"></span></div>
+ <div class="grid g2" style="align-items:start">
+  <form id="rform" class="grid" style="gap:14px">
+   <div class="row">
+    <div><label for="rcountry" data-i="r_country"></label><select id="rcountry"></select></div>
+    <div><label for="rorg" data-i="r_org"></label><select id="rorg"></select></div>
+   </div>
+   <fieldset style="border:0;padding:0;margin:0">
+    <legend style="font-weight:600;font-size:14px;margin-bottom:6px" data-i="r_what"></legend>
+    <div class="checks" id="rtypes"></div>
+   </fieldset>
+   <div class="row">
+    <div><label for="remp" data-i="r_emp"></label><input id="remp" autocomplete="off"></div>
+    <div><label for="rsector" data-i="r_sector"></label><select id="rsector"></select></div>
+   </div>
+   <div class="row">
+    <div><label for="rplace" data-i="r_place"></label><input id="rplace"></div>
+    <div><label for="rstart" data-i="r_start"></label><input id="rstart" type="date"></div>
+    <div><label for="rn" data-i="r_n"></label><input id="rn" type="number" min="1" value="1"></div>
+   </div>
+   <div><label for="rdesc" data-i="r_desc"></label><textarea id="rdesc" data-ip="r_desc_ph"></textarea></div>
+   <div class="row">
+    <div><label for="rmonths" data-i="r_months"></label><input id="rmonths" type="number" min="0" value="0"></div>
+    <div><label for="rowed" data-i="r_owed"></label><input id="rowed" type="number" min="0"></div>
+   </div>
+   <p class="note" id="owedhint" style="margin:-6px 0 0"></p>
+   <div><label for="rwant" data-i="r_want"></label><select id="rwant"></select></div>
+   <label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px"><input type="checkbox" id="ranon" class="cb" checked> <span data-i="r_anon"></span></label>
+   <div class="row" id="idrow" hidden>
+    <div><label for="rname" data-i="r_name"></label><input id="rname" autocomplete="name"></div>
+    <div><label for="rcontact" data-i="r_contact"></label><input id="rcontact"></div>
+   </div>
+  </form>
+  <div class="grid" style="gap:12px;position:sticky;top:64px">
+   <div class="row" style="justify-content:space-between;align-items:center">
+    <h3 style="margin:0" data-i="your_report"></h3>
+    <div class="row" style="flex:0 0 auto;gap:8px"><button class="blue" id="rcopy" type="button" data-i="copy"></button><button id="rsave" type="button" data-i="save_case"></button></div>
+   </div>
+   <pre id="rout"></pre>
+   <div id="rdest"></div>
+  </div>
+ </div>
+ <div>
+  <h3 id="dname"></h3>
+  <div class="orgs" id="dir"></div>
+  <p class="note" data-i="dir_note"></p>
+ </div>
+</div></section>
+
+<section id="v-cases" class="band" hidden><div class="wrap grid" style="gap:16px">
+ <figure class="hero" style="margin:0;aspect-ratio:21/6"><img src="img/site.jpg" alt="Two workers in orange safety gear among steel bars on a building site" loading="lazy" style="object-position:50% 40%"><figcaption>Photo: Unsplash</figcaption></figure>
+ <div class="row" style="justify-content:space-between;align-items:end">
+  <div style="flex:1 1 300px"><h2 style="margin:0" data-i="c_t"></h2><p class="small" style="margin:6px 0 0" data-i="c_p"></p></div>
+  <div style="flex:0 1 260px"><label for="cq" data-i="c_search"></label><input id="cq" type="search"></div>
+ </div>
+ <div class="figs" id="cstats"></div>
+ <div id="clist"></div>
+</div></section>
+<!-- ALARM -->
+<section id="v-alarm" class="band" hidden><div class="wrap grid" style="gap:28px">
+ <div class="rhead">
+ <div>
+  <h2>Late pay alarm</h2>
+  <p class="small" style="max-width:74ch;margin:0">Salary late or not paid? Add it here anonymously. When <b>5 or more workers</b> at the same company report late or missing pay for the same month, the alarm goes off and the app writes one combined alert for MOHRE. No single worker is named, so nobody stands out.</p>
+ </div>
+ <img src="img/ride.jpg" alt="Delivery rider on a red scooter at night" loading="lazy" style="object-position:45% 50%">
+ </div>
+ <div class="grid g2" style="align-items:start">
+  <form id="aform" class="panel grid" style="gap:12px">
+   <h3 style="margin:0">Add your pay status</h3>
+   <div><label for="aemp">Company name</label><input id="aemp" list="aemplist" autocomplete="off" maxlength="80" required><datalist id="aemplist"></datalist></div>
+   <div class="row">
+    <div><label for="amonth">Salary for</label><input id="amonth" type="month" required></div>
+    <div><label for="astatus">Status</label><select id="astatus"><option value="unpaid">Not paid yet</option><option value="late">Paid late</option><option value="ontime">Paid on time</option></select></div>
+   </div>
+   <div class="row">
+    <div><label for="adays">Days late so far</label><input id="adays" type="number" min="0" max="365" value="20" inputmode="numeric"></div>
+    <div><label for="aarea">Work area (optional)</label><input id="aarea" maxlength="40" placeholder="Al Quoz"></div>
+   </div>
+   <div><label for="asector">Sector</label><select id="asector"><option>Construction</option><option>Cleaning and facilities</option><option>Domestic work</option><option>Delivery and transport</option><option>Hospitality and catering</option><option>Security</option><option>Retail</option><option>Manufacturing</option><option>Other</option></select></div>
+   <button type="submit">Add anonymously</button>
+   <p class="note" id="amode" style="margin:0"></p>
+  </form>
+  <div class="grid" style="gap:8px">
+   <div class="row" style="justify-content:space-between;align-items:center">
+    <h3 style="margin:0;flex:1 1 auto">Companies with late pay</h3>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:400;font-size:15px;flex:0 0 auto;margin:0"><input type="checkbox" id="ademo" checked style="width:20px;height:20px;min-height:0"> Show demo reports</label>
+   </div>
+   <div id="alist"></div>
+  </div>
+ </div>
+ <div id="abox" class="grid" style="gap:12px" hidden>
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <h3 style="margin:0;flex:1 1 auto">Combined alert for MOHRE</h3>
+   <div class="row" style="flex:0 0 auto;gap:8px"><button class="blue" id="acopy" type="button">Copy text</button><a class="btn alt" href="https://www.mohre.gov.ae" target="_blank" rel="noopener">Open MOHRE</a></div>
+  </div>
+  <pre id="aout"></pre>
+  <p class="note" style="margin:0">MOHRE takes salary complaints on 600 590000 (call or WhatsApp) and in its app. Paste this text there, or share it with a union, embassy or NGO that can file it for the group.</p>
+ </div>
+</div></section>
+
+<!-- EMPLOYERS -->
+<section id="v-employers" class="band" hidden><div class="wrap grid" style="gap:20px">
+ <div class="rhead">
+  <div><h2 style="margin:0">Does this company pay on time?</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Scores come only from workers' anonymous pay reports. Paid on time counts in full, up to 15 days late counts half, and more than 15 days late or unpaid counts zero. A company needs at least 3 reports for a score, so no single worker can be traced. Scores show what workers report, not official findings.</p></div>
+  <img src="img/towers.jpg" alt="Glass towers and cranes rising against a cloudy sky" loading="lazy" style="object-position:65% 50%">
+ </div>
+ <div class="row" style="justify-content:space-between;align-items:end">
+  <div style="flex:1 1 380px;display:none"><h2 style="margin:0">Does this company pay on time?</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Scores come only from workers' anonymous pay reports. Paid on time counts in full, up to 15 days late counts half, and more than 15 days late or unpaid counts zero. A company needs at least 3 reports for a score, so no single worker can be traced. Scores show what workers report, not official findings.</p></div>
+  <div style="flex:0 1 280px"><label for="esearch">Search companies</label><input id="esearch" type="search"></div>
+ </div>
+ <div id="elist"></div>
+ <p class="note" id="enote" style="margin:0"></p>
+</div></section>
+
+<!-- PROJECT -->
+<section id="v-project" class="band" hidden><div class="wrap grid" style="gap:44px">
+ <div>
+  <figure class="hero" style="margin:0 0 20px;aspect-ratio:21/8"><img src="img/crew.jpg" alt="A crew of workers in hard hats and hi-vis vests standing on a large construction site" loading="lazy" style="object-position:50% 72%"><figcaption>Photo: Unsplash</figcaption></figure>
+  <h2>Our project: how we designed Ajr</h2>
+  <p class="small" style="max-width:70ch;margin:0">Built by Satvik, Joshua and Sarah at the Young Entrepreneurs' Bootcamp 2026, BITS Pilani Dubai Campus, using the design thinking process: understand the problem, find its root cause, set a goal, choose the best idea, prototype it and plan the business.</p>
+ </div>
+
+ <div class="grid g2" style="align-items:start;gap:32px">
+  <div>
+   <h3>1. The goals we chose</h3>
+   <dl class="kv">
+    <dt><span class="sdg" style="background:#a21942;display:inline-flex"><b>8</b>Decent work</span></dt><dd>Fair wages and safe working conditions, protecting workers' rights.</dd>
+    <dt><span class="sdg" style="background:#dd1367;display:inline-flex"><b>10</b>Reduced inequalities</span></dt><dd>Equal rights and opportunities, and no discrimination against migrant workers.</dd>
+    <dt><span class="sdg" style="background:#00689d;display:inline-flex"><b>16</b>Justice</span></dt><dd>Protecting workers from abuse and holding employers accountable.</dd>
+   </dl>
+  </div>
+  <div>
+   <h3>How the world and the UAE are doing</h3>
+   <div class="figs">
+    <div><b>35%</b><span class="small">of SDG targets on track worldwide</span></div>
+    <div><b>18%</b><span class="small">of targets have gone backwards</span></div>
+    <div><b>71st</b><span class="small">UAE's SDG rank (score 71.4)</span></div>
+   </div>
+   <p>The UAE's trend for SDG 8 and SDG 16 is <b>stagnating</b>, and SDG 10 has <b>no data</b>, so inequality for migrant workers is not even measured. Strong tools like the Wages Protection System exist, but some workers are still paid late and are afraid to complain. The rules exist; workers need an easy way to use them.</p>
+   <p class="note">Sources: <a href="https://unstats.un.org/sdgs/files/report/2025/SDG_Report_2025_Press_Release_EN.pdf" target="_blank" rel="noopener">UN SDG Report 2025</a> · <a href="https://s3.amazonaws.com/sustainabledevelopment.report/2026/sustainable-development-report-2026-part-2.pdf" target="_blank" rel="noopener">Sustainable Development Report 2026</a></p>
+  </div>
+ </div>
+
+ <div>
+  <h3>2. Five whys: finding the root cause</h3>
+  <p class="warn" style="margin:8px 0 12px"><b>Fact:</b> Some migrant workers in Dubai experience delayed or unpaid wages, despite working long hours.</p>
+  <div class="why">
+   <div class="q">1</div><div class="q">Why are their wages delayed or unpaid?</div><div>Some employers cut costs or have cash problems, and they know workers rarely complain.</div>
+   <div class="q">2</div><div class="q">Why do workers rarely complain?</div><div>They fear losing their job, visa or housing if they speak up.</div>
+   <div class="q">3</div><div class="q">Why do they feel so unsafe?</div><div>They don't clearly know their rights or how to report, and many owe recruitment debts.</div>
+   <div class="q">4</div><div class="q">Why don't they know their rights?</div><div>Information is formal, text-heavy and often not in their language.</div>
+   <div class="q">5</div><div class="q">Why can't they prove what they are owed?</div><div>They don't keep records of pay and hours, so a complaint is hard to start and easy to ignore.</div>
+  </div>
+  <div class="root" style="margin-top:14px"><b>Root cause:</b> workers have no simple, trusted tool in their own language to track their pay and report safely, so wage abuse goes unreported and employers are not held accountable.</div>
+ </div>
+
+ <div class="grid g2" style="align-items:start;gap:32px">
+  <div>
+   <h3>3. Our SMART goal</h3>
+   <p class="small" style="margin:0 0 10px">Started from: help migrant workers in Dubai get paid fully and on time.</p>
+   <div class="smart">
+    <b>S</b><div><b>Specific:</b> an app where migrant workers in Dubai log their pay, compare it with their contract and send a report to MOHRE.</div>
+    <b>M</b><div><b>Measurable:</b> 100 workers sign up, 50 log three months of pay, 20 reports drafted.</div>
+    <b>A</b><div><b>Achievable:</b> this working prototype, free tools, and community groups and NGOs to reach workers.</div>
+    <b>R</b><div><b>Relatable:</b> links to SDGs 8, 10 and 16 and affects people in our own community.</div>
+    <b>T</b><div><b>Timebound:</b> demo at the YEB pitch on 16 December 2026; pilot finished by March 2027.</div>
+   </div>
+  </div>
+  <div class="verdict">
+   <div class="small">Final goal</div>
+   <p style="font:600 20px/1.35 Archivo,Inter,sans-serif;margin:6px 0 0">By March 2027, pilot Ajr with 100 migrant workers in Dubai, so at least 50 track their pay every month and 20 who are paid late get a ready-to-send report for MOHRE.</p>
+  </div>
+ </div>
+
+ <div>
+  <details class="fold"><summary>4. Choosing the best idea <span class="small" style="font-weight:400">Ajr scored 81 of 95</span></summary>
+  <p class="small" style="margin:0 0 10px">Each idea is rated 1 to 5 on each criterion. Points = rating × weight, shown in brackets. Best possible total: 95.</p>
+  <div class="scroll"><table class="tbl">
+   <thead><tr><th>Idea</th><th>Impact on workers<br><span class="note">weight 5</span></th><th>Can we build it in time<br><span class="note">weight 4</span></th><th>Low cost<br><span class="note">weight 3</span></th><th>Easy for workers<br><span class="note">weight 4</span></th><th>Can grow and earn<br><span class="note">weight 3</span></th><th>Total</th></tr></thead>
+   <tbody>
+    <tr class="win"><td>Ajr app: pay tracker and report tool</td><td class="n">5 (25)</td><td class="n">4 (16)</td><td class="n">4 (12)</td><td class="n">4 (16)</td><td class="n">4 (12)</td><td class="n">81</td></tr>
+    <tr><td>WhatsApp rights helpline run by volunteers</td><td class="n">4 (20)</td><td class="n">3 (12)</td><td class="n">3 (9)</td><td class="n">5 (20)</td><td class="n">2 (6)</td><td class="n">67</td></tr>
+    <tr><td>"Fair Pay" badge for employers who pay on time</td><td class="n">4 (20)</td><td class="n">2 (8)</td><td class="n">3 (9)</td><td class="n">3 (12)</td><td class="n">4 (12)</td><td class="n">61</td></tr>
+   </tbody>
+  </table></div>
+  <p class="small">Ajr wins. The helpline and the badge become later features.</p>
+  </details>
+ </div>
+
+ <div>
+  <h3>5. Our prototype (MVP)</h3>
+  <div class="orgs" style="margin-top:10px">
+   <div class="org"><div><b>Wage check:</b> compare your pay with the legal minimum and a living wage.</div><a class="open" href="#wages">Open</a></div>
+   <div class="org"><div><b>Pay diary:</b> log each salary and how late it came; pay more than 15 days late is flagged.</div><a class="open" href="#wages">Open</a></div>
+   <div class="org"><div><b>Know your rights:</b> core rights, local hours and pay rules, and warning signs.</div><a class="open" href="#rights">Open</a></div>
+   <div class="org"><div><b>One-tap report:</b> writes a dated complaint for MOHRE or another body, anonymous by default.</div><a class="open" href="#report">Open</a></div>
+   <div class="org"><div><b>Case tracker:</b> follow each report until it is resolved.</div><a class="open" href="#cases">Open</a></div>
+   <div class="org"><div><b>Late pay alarm:</b> workers report late pay anonymously; at 5 reports for one company, the app writes one combined alert for MOHRE, so no single worker is exposed.</div><a class="open" href="#alarm">Open</a></div>
+   <div class="org"><div><b>Employer scores:</b> a "pays on time" grade for each company, built from real pay reports, like Glassdoor for wages.</div><a class="open" href="#employers">Open</a></div>
+   <div class="org"><div><b>Real living wage for migrants:</b> adds Dubai costs, the family back home, transfer fees and recruitment debt.</div><a class="open" href="#remit">Open</a></div>
+   <div class="org"><div><b>Languages and voice:</b> Hindi, Urdu, Malayalam, Bengali and Tagalog, with voice input for workers who can't read easily.</div><span class="kind" style="margin:0">Planned</span></div>
+   <div class="org"><div><b>WhatsApp bot and QR pay card</b> for labour accommodation, for workers without smartphones or data.</div><span class="kind" style="margin:0">Planned</span></div>
+  </div>
+  <p class="small">Testing plan: show the prototype to 5 to 10 workers, watch them use it, and change whatever confuses them.</p>
+ </div>
+
+ <div>
+  <h3>6. Business model canvas</h3>
+  <div class="bmc" style="margin-top:10px">
+   <div class="panel tall"><h3>Key partners</h3><p>MOHRE; embassies of India, Pakistan, Bangladesh and the Philippines; worker welfare NGOs; community and religious centres; company CSR teams; telecoms such as du and e&amp;.</p></div>
+   <div class="panel"><h3>Key activities</h3><p>Build and update the app; translate content; keep labour-law info correct; outreach in labour accommodation; partnerships.</p></div>
+   <div class="panel tall" style="background:var(--s8b)"><h3>Value propositions</h3><p><b>For workers:</b> free, private and in your language. Know if you're underpaid, keep proof, and report safely in minutes.</p><p style="margin-top:8px"><b>For government and companies:</b> early warning of wage problems and proof of fair pay.</p></div>
+   <div class="panel"><h3>Customer relationships</h3><p>Free self-service app, WhatsApp support, community ambassadors, and anonymity that builds trust.</p></div>
+   <div class="panel tall"><h3>Customer segments</h3><p><b>Users:</b> low-wage migrant workers in Dubai in construction, domestic work, delivery and cleaning.</p><p style="margin-top:8px"><b>Payers:</b> companies (CSR), NGOs and government.</p></div>
+   <div class="panel"><h3>Key resources</h3><p>The app and our team; content in 5+ languages; checked labour-law info; volunteer translators; anonymous wage data.</p></div>
+   <div class="panel"><h3>Channels</h3><p>Web app and Play Store; WhatsApp; QR posters in labour camps and buses; embassies and NGO workshops; social media in workers' languages.</p></div>
+   <div class="panel cost"><h3>Cost structure</h3><p>Hosting and development, translation, posters and outreach, legal-info checks, marketing. Kept low with free tools and volunteers.</p></div>
+   <div class="panel rev"><h3>Revenue streams</h3><p>Always free for workers. CSR sponsorships, innovation grants, a paid "Fair Pay Verified" badge for employers, and anonymous wage-trend reports for NGOs and government.</p></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <img src="img/logo-white.png" alt="Ajr" width="801" height="474" class="flogo">
+ <p data-i="foot1"></p>
+ <p><span data-i="foot2"></span> <a href="https://www.ilo.org">International Labour Organization</a> · <a href="https://www.ituc-csi.org">International Trade Union Confederation</a> · <a href="https://www.business-humanrights.org">Business &amp; Human Rights Resource Centre</a></p>
+ <p><span data-i="photos"></span> <a href="https://unsplash.com/@equalstock">@equalstock</a>, <a href="https://unsplash.com/@josholalde">@josholalde</a>, <a href="https://unsplash.com/@nypl">@nypl</a>, <a href="https://unsplash.com/@rowanfreeman">@rowanfreeman</a>. Dubai skyline and construction photos: <a href="https://unsplash.com">Unsplash</a>, free under the <a href="https://unsplash.com/license">Unsplash License</a>.</p>
+ <p>UAE rules follow Federal Decree-Law 33 of 2021 and MOHRE guidance. The real living wage adds your own costs in Dubai to your family's needs at home, converted at UAE Central Bank rates. Late pay alarm and employer scores use anonymous reports from workers; companies marked demo are made up.</p>
+ <p data-i="tr_note" style="opacity:.85"></p>
+</div></footer>
+
+<div class="toast" id="toast" hidden><span id="tmsg"></span><button class="alt" id="tundo" style="color:inherit;border-color:currentColor" hidden data-i="undo"></button></div>
+
+<script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="ajr-data.js"></script>
+<script>
+{
+const C=[
+{id:'AE',cur:'AED',min:0,mn:'No legal minimum for most private-sector workers (the AED 6,000 floor applies only to Emiratis); check your pay against your contract',lw:3500,ln:'rough team estimate for a worker in shared housing who supports family abroad; no official figure, so correct it below',hours:'8 a day, 48 a week',ot:'+25%, or +50% between 10 pm and 4 am',leave:'30 days a year (2 days a month after 6 months)',em:'999',
+ orgs:[['MOHRE salary complaints, 600 590000 (call or WhatsApp)','Government','https://www.mohre.gov.ae'],['MOHRE Labour Claims and Advisory Center, 80084','Government','https://www.mohre.gov.ae'],['Dubai Police (passport held, forced labour), non-emergency 901','Police','https://www.dubaipolice.gov.ae']]},
+{id:'IN',cur:'INR',min:18066,mn:'Delhi, unskilled worker (2024); each state sets its own',lw:26000,ln:'about; urban worker supporting a family',hours:'48 a week, 9 a day',ot:'Twice the ordinary rate',leave:'1 day for every 20 days worked (factories)',em:'112',
+ orgs:[['Ministry of Labour and Employment, Samadhan grievance portal','Government','https://samadhan.labour.gov.in'],['Ministry of Labour and Employment','Government','https://labour.gov.in'],['Self Employed Women’s Association (SEWA)','Union','https://www.sewa.org']]},
+{id:'BD',cur:'BDT',min:12500,mn:'Garment sector minimum (Dec 2023)',lw:23000,ln:'about; Dhaka, Anker-method estimate',hours:'48 a week, 8 a day',ot:'Twice the basic wage',leave:'1 day for every 18 days worked',em:'999',
+ orgs:[['Department of Inspection for Factories and Establishments (DIFE), helpline 16357','Government','https://dife.gov.bd'],['RMG Sustainability Council complaints','Monitoring body','https://rsc-bd.org']]},
+{id:'PK',cur:'PKR',min:37000,mn:'Federal minimum (2024–25); provinces may set more',lw:65000,ln:'about; urban family estimate',hours:'48 a week',ot:'Twice the ordinary rate',leave:'14 days after a year of service',em:'15',
+ orgs:[['Pakistan Citizen’s Portal (routes to labour departments)','Government','https://citizenportal.gov.pk'],['Employees’ Old-Age Benefits Institution (EOBI)','Government','https://eobi.gov.pk']]},
+{id:'ID',cur:'IDR',min:5396761,mn:'Jakarta provincial minimum (2025); varies by province',lw:6200000,ln:'about; urban worker estimate',hours:'40 a week',ot:'1.5× for the first hour, then 2×',leave:'12 days after 12 months',em:'112',
+ orgs:[['Ministry of Manpower (Kemnaker)','Government','https://kemnaker.go.id'],['Confederation of Indonesian Trade Unions (KSPI)','Union','https://www.kspi.or.id']]},
+{id:'PH',cur:'PHP',min:18070,mn:'Metro Manila ₱695 a day × 26 days (2025)',lw:31000,ln:'about; family-of-five estimate',hours:'8 a day, 48 a week',ot:'+25% (more on rest days and holidays)',leave:'5 days service incentive leave',em:'911',
+ orgs:[['Department of Labor and Employment (DOLE), hotline 1349 — SEnA request for assistance','Government','https://www.dole.gov.ph'],['Commission on Human Rights','Rights body','https://chr.gov.ph']]},
+{id:'VN',cur:'VND',min:4960000,mn:'Region I minimum (2024)',lw:8500000,ln:'about; Anker-method estimate for urban areas',hours:'48 a week',ot:'150% weekdays, 200% weekends, 300% holidays',leave:'12 days',em:'113',
+ orgs:[['Vietnam General Confederation of Labour','Union','https://www.congdoan.vn']]},
+{id:'KE',cur:'KES',min:16113,mn:'Nairobi general labourer (2024)',lw:30000,ln:'about; urban family estimate',hours:'52 a week (most sectors)',ot:'1.5×, or 2× on rest days and holidays',leave:'21 working days',em:'999 / 112',
+ orgs:[['Ministry of Labour and Social Protection','Government','https://labour.go.ke'],['Central Organization of Trade Unions (COTU-K)','Union','https://cotu-kenya.org']]},
+{id:'NG',cur:'NGN',min:70000,mn:'National minimum wage (2024)',lw:200000,ln:'about; urban family estimate, rising fast with inflation',hours:'Set by contract; 40 a week is common',ot:'As agreed in contract or collective agreement',leave:'6 working days after 12 months',em:'112',
+ orgs:[['Federal Ministry of Labour and Employment','Government','https://labour.gov.ng'],['Nigeria Labour Congress','Union','https://www.nlcng.org']]},
+{id:'ZA',cur:'ZAR',min:4990,mn:'R28.79 an hour × 173 hours (2025)',lw:10000,ln:'about; household-based estimate',hours:'45 a week',ot:'1.5× the ordinary rate',leave:'21 consecutive days (15 working days)',em:'10111 / 112',
+ orgs:[['Department of Employment and Labour','Government','https://www.labour.gov.za'],['CCMA (disputes and unfair dismissal)','Dispute body','https://www.ccma.org.za'],['COSATU','Union','https://www.cosatu.org.za']]},
+{id:'BR',cur:'BRL',min:1518,mn:'National minimum wage (2025)',lw:2900,ln:'about; per earner, Anker-method estimate',hours:'44 a week, 8 a day',ot:'At least +50%',leave:'30 days',em:'190',
+ orgs:[['Ministério do Trabalho e Emprego (denúncia trabalhista)','Government','https://www.gov.br/trabalho-e-emprego'],['Ministério Público do Trabalho','Prosecutor','https://mpt.mp.br'],['Central Única dos Trabalhadores (CUT)','Union','https://www.cut.org.br']]},
+{id:'MX',cur:'MXN',min:8364,mn:'MXN 278.80 a day × 30 (2025)',lw:14000,ln:'about; urban family estimate',hours:'48 a week',ot:'2× for the first 9 hours a week, then 3×',leave:'12 days after the first year',em:'911',
+ orgs:[['PROFEDET (free legal defence for workers)','Government','https://www.gob.mx/profedet'],['Secretaría del Trabajo y Previsión Social','Government','https://www.gob.mx/stps']]},
+{id:'GB',cur:'GBP',min:1984,mn:'£12.21 an hour × 162.5 hours (April 2025)',lw:2186,ln:'Real Living Wage £13.45 an hour, Living Wage Foundation (2025); higher in London',hours:'48 a week on average (you can opt out)',ot:'No legal premium; set by contract',leave:'28 days including bank holidays',em:'999',
+ orgs:[['Acas, helpline 0300 123 1100','Advice body','https://www.acas.org.uk'],['GOV.UK pay and work rights complaints (HMRC)','Government','https://www.gov.uk/pay-and-work-rights'],['Trades Union Congress','Union','https://www.tuc.org.uk']]},
+{id:'US',cur:'USD',min:1257,mn:'Federal $7.25 an hour × 173 hours; many states set more',lw:3800,ln:'about; single adult, varies widely by county',hours:'No federal cap',ot:'1.5× after 40 hours a week (non-exempt)',leave:'No federal paid leave requirement',em:'911',
+ orgs:[['US Department of Labor, Wage and Hour Division, 1-866-487-9243','Government','https://www.dol.gov/agencies/whd'],['OSHA (unsafe workplaces)','Government','https://www.osha.gov'],['AFL-CIO','Union','https://aflcio.org']]},
+{id:'DE',cur:'EUR',min:2410,mn:'€13.90 an hour × 173 hours (2026)',lw:2500,ln:'about; single adult, urban estimate',hours:'8 a day, 48 a week',ot:'No legal premium; set by contract',leave:'20 days on a 5-day week',em:'110 / 112',
+ orgs:[['Zoll — Finanzkontrolle Schwarzarbeit (minimum wage)','Government','https://www.zoll.de'],['Faire Mobilität (advice for migrant workers)','Advice body','https://www.faire-mobilitaet.de'],['DGB — German Trade Union Confederation','Union','https://www.dgb.de']]}
+];
+const TYPES=['wage','unpaid','hours','safety','harass','union','forced','child','fired'];
+const STAT=['Drafted','Submitted','Response received','Resolved','Closed without result'];
+const SECS=['sec1','sec2','sec3','sec4','sec5','sec6','sec7','sec8','sec9'],WANTS=['w1','w2','w3','w4','w5','w6'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const D=window.I18N||{en:{}};
+let L=get('fww.lang',null);
+if(!L||!D[L]){const n=(navigator.language||'en').toLowerCase(),b=n.split('-')[0];L=D[n]?n:D[b]?b:(b==='tl'?'fil':'en')}
+const T=(k,v)=>{let s=(D[L]&&D[L][k])??D.en[k]??k;if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+let DN;const cn=id=>{try{return DN.of(id)}catch(e){return id}};
+const byId=id=>C.find(c=>c.id===id)||C[0];
+let st=get('fww.state',{c:'AE',pay:1800,hrs:60,hh:'3'});
+let ov=get('fww.over',{});
+let log=get('fww.log',null);
+let cases=get('fww.cases',[]);
+if(!log){log=[{c:'AE',m:'2026-07',p:1800,l:3},{c:'AE',m:'2026-08',p:1800,l:20},{c:'AE',m:'2026-09',p:1800,l:35},{c:'AE',m:'2026-10',p:1800,l:42},{c:'AE',m:'2026-11',p:900,l:30},{c:'BD',m:'2026-07',p:10500},{c:'BD',m:'2026-08',p:10800},{c:'BD',m:'2026-09',p:11000},{c:'BD',m:'2026-10',p:12500},{c:'BD',m:'2026-11',p:11000}];log.sample=true}
+const fig=c=>({min:ov[c.id]?.min??c.min,lw:ov[c.id]?.lw??c.lw,own:!!ov[c.id]});
+const money=(v,cur)=>{try{return new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(v)}catch(e){return cur+' '+Math.round(v)}};
+const num=v=>{try{return new Intl.NumberFormat(L).format(v)}catch(e){return String(v)}};
+const dt=(d,o)=>{try{return d.toLocaleDateString(L,o)}catch(e){return d.toLocaleDateString(undefined,o)}};
+const hhf={'1':0.75,'2':0.9,'3':1,'5':1.25};
+let rc=st.c;
+
+function countryOpts(){const o=C.map(c=>[c.id,cn(c.id)]).sort((a,b)=>a[1].localeCompare(b[1],L)).map(([id,n])=>`<option value="${id}">${esc(n)}</option>`).join('');$('#country').innerHTML=o;$('#rcountry').innerHTML=o;$('#country').value=st.c;$('#rcountry').value=rc}
+
+function wages(){
+ const c=byId(st.c),f=fig(c),real=c.id==='AE'&&!f.own,lw=real?remitCalc().total:f.lw*hhf[st.hh],pay=+st.pay||0,cur=c.cur,h=+st.hrs||40;
+ const pct=lw?pay/lw:0;
+ $('#vbig').textContent=pay?T('pct',{p:num(Math.round(pct*100))}):T('enter');
+ let t='';
+ if(pay){
+  t=pay<f.min?T('below_min',{a:money(f.min-pay,cur)}):pay<lw?(f.min?T('below_lw',{a:money(lw-pay,cur)}):`You are ${money(lw-pay,cur)} a month short of ${real?'your real':'a'} living wage.`):T('meets');
+  if(!f.min)t+=` The ${cn(c.id)} has no legal minimum wage for most workers, so also check your pay against your contract.`;
+  if(h>48)t+=T('long_hrs',{h:num(h),a:money(pay*48/h,cur)});
+ }
+ $('#vtext').textContent=t;
+ const max=Math.max(lw,pay,f.min)*1.12;
+ const col=pay<f.min?'var(--s10)':pay<lw?'var(--s8)':'var(--s16)';
+ $('#meter').innerHTML=`<div class="fill" style="width:${Math.min(100,pay/max*100)}%;background:${col}"></div>${f.min?`<div class="mk b" style="left:${f.min/max*100}%"><span>${esc(T('m_min'))}</span></div>`:''}<div class="mk t" style="left:${lw/max*100}%"><span>${esc(T('m_lw'))}</span></div>`;
+ $('#figs').innerHTML=[[money(pay,cur),T('f_pay')],[f.min?money(f.min,cur):'None set',T('f_min')],[money(lw,cur),T('f_lw')],[money(pay/(h*4.33),cur),T('f_hr')]].map(([v,l])=>`<div><b>${esc(v)}</b><span class="small">${esc(l)}</span></div>`).join('');
+ $('#hh').closest('div').hidden=real;
+ $('#vlabel').textContent=real?'Your pay vs. your real living wage':T('vlabel');
+ $('#srcnote').textContent=real?`Minimum: ${c.mn}. Living wage: your real living wage, worked out below from your costs in Dubai and your family's needs at home.`:f.own?T('src_own',{c:cn(c.id)}):T('src',{m:c.mn,l:c.ln});
+ $('#omin').value=f.min;$('#olw').value=f.lw;
+ const rows=C.map(x=>({x,r:fig(x).min/fig(x).lw})).sort((a,b)=>a.r-b.r);
+ $('#bars').innerHTML=rows.map(({x,r})=>`<div class="r${x.id===c.id?' sel':''}" data-id="${x.id}" role="button" tabindex="0"><span>${esc(cn(x.id))}</span><div class="track"><i style="width:${Math.min(r/1.2,1)*100}%;background:${r<0.6?'var(--s10)':r<1?'var(--s8)':'var(--s16)'}"></i><span class="lw" style="left:${100/1.2}%"></span></div><span>${fig(x).min?num(Math.round(r*100))+'%':'none'}</span></div>`).join('');
+ const E=log.filter(e=>e.c===c.id).sort((a,b)=>a.m<b.m?-1:1).slice(-12);
+ if(!E.length){$('#log').innerHTML=`<p class="small" style="align-self:center;margin:auto">${esc(T('log_empty',{c:cn(c.id)}))}</p>`;$('#lognote').textContent=''}
+ else{
+  const mx=Math.max(lw,...E.map(e=>e.p))*1.1;
+  const k=v=>v>=1e6?num(+(v/1e6).toFixed(1))+'M':v>=1e4?num(Math.round(v/1e3))+'k':num(Math.round(v));
+  $('#log').innerHTML=E.map(e=>`<div class="c" title="${esc(money(e.p,cur))}"><span class="note" style="height:20px;white-space:nowrap">${e.l>15?`<b style="color:var(--s10)">${+e.l}d late</b>`:esc(k(e.p))}</span><div class="bw"><i style="height:${e.p/mx*100}%;background:${e.p<f.min||e.l>15?'var(--s10)':e.p<lw?'var(--s8)':'var(--s16)'}"></i></div><span style="height:20px">${esc(dt(new Date(e.m+'-01T00:00'),{month:'short'}))}</span></div>`).join('')+`<div class="line" style="bottom:${20+lw/mx*120}px"><span>${esc(T('m_lw'))}</span></div>`;
+  $('#lognote').textContent=(log.sample?T('log_sample')+' ':'')+T('log_note')+(E.some(e=>e.l>15)?' Bars marked late were paid more than 15 days late. Since June 2026, UAE salaries are due on the 1st of each month.':'');
+ }
+ remit();
+ put('fww.state',st);
+}
+
+function rights(){
+ const c=byId(st.c),f=fig(c);
+ $('#core').innerHTML=[1,2,3,4,5,6].map(i=>`<li><h3>${esc(T('c'+i+'h'))}</h3><p>${esc(T('c'+i+'p'))}</p></li>`).join('');
+ $('#signs').innerHTML=[1,2,3,4,5,6,7].map(i=>`<div class="sign"><span class="sr">${esc(T('warn'))}:</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8v4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1.05" fill="currentColor"/></svg><span>${esc(T('s'+i))}</span></div>`).join('');
+ $('#rtitle').textContent=T('rules_t',{c:cn(c.id)});
+ $('#rules').innerHTML=[['k_min',f.min?T('a_month',{a:money(f.min,c.cur)}):c.mn],['k_hours',c.hours],['k_ot',c.ot],['k_leave',c.leave],['k_em',c.em]].map(([k,v])=>`<dt>${esc(T(k))}</dt><dd>${esc(v)}</dd>`).join('');
+}
+
+const draft=get('fww.draft',{emp:'Sample Contracting LLC',place:'Al Quoz, Dubai',desc:'Since August our salary of AED 1,800 has been paid 20 to 40 days late every month, and only half of November’s salary was paid. We work 10 hours a day, six days a week, and overtime is not paid. The company keeps our passports, and supervisors say anyone who complains will be sent home.',months:0,n:25,start:'2026-08-01'});
+$('#remp').value=draft.emp||'';$('#rplace').value=draft.place||'';$('#rdesc').value=draft.desc||'';$('#rmonths').value=draft.months??0;$('#rn').value=draft.n??1;$('#rstart').value=draft.start||'';
+let checked=new Set(get('fww.types',['unpaid','hours'])),sector=draft.sector||'sec1',want=draft.want||'w1';
+function formLabels(){
+ $('#rtypes').innerHTML=TYPES.map(v=>`<label><input type="checkbox" value="${v}"${checked.has(v)?' checked':''}> ${esc(T('t_'+v))}</label>`).join('');
+ $('#rsector').innerHTML=SECS.map(k=>`<option value="${k}">${esc(T(k))}</option>`).join('');$('#rsector').value=SECS.includes(sector)?sector:'sec1';
+ $('#rwant').innerHTML=WANTS.map(k=>`<option value="${k}">${esc(T(k))}</option>`).join('');$('#rwant').value=WANTS.includes(want)?want:'w1';
+}
+function dirs(){const c=byId(rc),o=$('#rorg').value;
+ $('#rorg').innerHTML=c.orgs.map((x,i)=>`<option value="${i}">${esc(x[0])}</option>`).join('')+`<option value="ilo">${esc(T('ilo_opt'))}</option>`;
+ if([...$('#rorg').options].some(x=>x.value===o))$('#rorg').value=o;
+ $('#dname').textContent=T('dir_t',{c:cn(c.id)});
+ $('#dir').innerHTML=c.orgs.map(x=>`<div class="org"><div><span class="kind">${esc(x[1])}</span><b>${esc(x[0])}</b><div class="small">${esc(x[2].replace('https://',''))}</div></div><a class="btn alt" href="${esc(x[2])}" target="_blank" rel="noopener">${esc(T('open_web'))}</a></div>`).join('');
+ $('#safety').textContent=T('safety',{c:cn(c.id),e:c.em});}
+const orgName=()=>{const c=byId(rc),o=$('#rorg').value;return o==='ilo'?'International Labour Organization':c.orgs[+o][0].split(',')[0]};
+const sel=()=>[...document.querySelectorAll('#rtypes input:checked')].map(i=>i.value);
+function letter(){
+ const c=byId(rc),f=fig(c),s=sel().map(v=>T('t_'+v));
+ const fd={day:'numeric',month:'long',year:'numeric'},owed=+$('#rowed').value,emp=$('#remp').value||T('L_notnamed');
+ const start=$('#rstart').value?dt(new Date($('#rstart').value+'T00:00'),fd):T('L_none');
+ return `${T('L_to')}: ${orgName()}
+${T('L_date')}: ${dt(new Date(),fd)}
+${T('L_subj',{i:s[0]||T('L_issue'),e:emp})}
+
+${T('L_intro')}
+
+${T('L_emp')}: ${emp}
+${T('L_loc')}: ${$('#rplace').value||T('L_none')}, ${cn(c.id)}
+${T('L_sec')}: ${T($('#rsector').value)}
+${T('L_start')}: ${start}
+${T('L_n')}: ${num(+$('#rn').value||1)}
+
+${T('L_issues')}:
+${s.map(x=>'- '+x).join('\n')||'-'}
+
+${T('L_what')}:
+${$('#rdesc').value.trim()||'-'}
+${owed?'\n'+T('L_owed',{a:money(owed,c.cur),m:money(f.min,c.cur)})+'\n':''}
+${T('L_ask',{w:T($('#rwant').value)})}
+
+${$('#ranon').checked?T('L_anon'):`${T('L_name')}: ${$('#rname').value||'-'}\n${T('L_contact')}: ${$('#rcontact').value||'-'}\n${T('L_named')}`}
+
+${T('L_thanks')}`;}
+function report(){
+ const c=byId(rc),f=fig(c),pay=+st.pay||0,m=+$('#rmonths').value||0;
+ const gap=st.c===rc&&pay<f.min?(f.min-pay)*m:0;
+ $('#owedhint').textContent=gap?T('owed_hint',{a:money(f.min-pay,c.cur),m:num(m),t:money(gap,c.cur)}):'';
+ if(gap&&!$('#rowed').dataset.edited)$('#rowed').value=Math.round(gap);
+ $('#idrow').hidden=$('#ranon').checked;
+ $('#rout').textContent=letter();
+ const o=$('#rorg').value,url=o==='ilo'?'https://www.ilo.org':c.orgs[+o][2];
+ $('#rdest').innerHTML=`<a class="btn blue" href="${esc(url)}" target="_blank" rel="noopener">${esc(T('open_ch'))}</a> <span class="small">${esc(T('open_hint'))}</span>`;
+ checked=new Set(sel());sector=$('#rsector').value;want=$('#rwant').value;put('fww.types',[...checked]);
+ put('fww.draft',{emp:$('#remp').value,place:$('#rplace').value,desc:$('#rdesc').value,months:$('#rmonths').value,n:$('#rn').value,start:$('#rstart').value,sector,want});
+}
+
+let undo=null;
+function renderCases(){
+ const q=$('#cq').value.toLowerCase();
+ const V=cases.filter(k=>!q||(k.emp+k.org+k.text+(k.note||'')).toLowerCase().includes(q));
+ const done=s=>s==='Resolved'||s==='Closed without result';
+ $('#cstats').innerHTML=[[cases.length,'c_saved'],[cases.filter(k=>!done(k.s)).length,'c_open'],[cases.filter(k=>k.s==='Resolved').length,'c_res']].map(([v,l])=>`<div><b>${num(v)}</b><span class="small">${esc(T(l))}</span></div>`).join('');
+ if(!cases.length){$('#clist').innerHTML=`<div class="empty"><h3>${esc(T('c_empty_t'))}</h3><p>${esc(T('c_empty_p'))}</p><a class="btn" href="#report">${esc(T('c_write'))}</a></div>`;return}
+ $('#clist').innerHTML=V.map(k=>`<div class="case" data-id="${esc(k.id)}">
+  <div><b>${esc(k.emp)}</b> — ${esc(cn(k.c))}<div class="small">${esc(T('c_to',{o:k.org,d:dt(new Date(k.ts))}))} · ${esc(k.types.map(t=>T('t_'+t)).join(', '))}</div>
+  <details><summary class="small" style="cursor:pointer;min-height:32px">${esc(T('c_show'))}</summary><pre>${esc(k.text)}</pre><label for="n-${esc(k.id)}">${esc(T('c_notes'))}</label><textarea id="n-${esc(k.id)}" data-a="note">${esc(k.note)}</textarea></details></div>
+  <div class="row" style="flex-wrap:nowrap"><select aria-label="${esc(T('status'))}" data-a="s">${STAT.map((s,i)=>`<option value="${s}"${s===k.s?' selected':''}>${esc(T('st'+(i+1)))}</option>`).join('')}</select><button class="alt" data-a="del">${esc(T('del'))}</button></div></div>`).join('')||`<p class="small">${esc(T('c_nomatch'))}</p>`;
+}
+
+let tt;
+function toast(m,u){$('#tmsg').textContent=m;$('#tundo').hidden=!u;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,u?6000:2500)}
+
+// remittance-aware living wage (UAE)
+const FX={IN:0.039703,PK:0.013286,BD:0.029498,PH:0.05725,ID:0.00022,KE:0.028217,NG:0.002688};
+const HOME=['IN','PK','BD','PH','ID','KE','NG'];
+let rm=get('fww.remit',{home:'IN',fam:'3',house:0,food:600,trans:150,debt:200,fee:25});
+let mhL=null;const mhome=()=>{if(mhL===L)return;mhL=L;$('#mhome').innerHTML=HOME.map(id=>`<option value="${id}">${esc(cn(id))}</option>`).join('');$('#mhome').value=rm.home};
+const MF=['home','fam','house','food','trans','debt','fee'];
+MF.forEach(k=>{$('#m'+k).value=rm[k]});
+function remitCalc(){
+ const h=byId(rm.home),hf=fig(h),local=hf.lw*hhf[rm.fam],home=local*FX[h.id];
+ const here=(+rm.house||0)+(+rm.food||0)+(+rm.trans||0),debt=+rm.debt||0,fee=+rm.fee||0;
+ return {h,local,home,here,debt,fee,total:here+home+debt+fee};
+}
+function remit(){
+ mhome();const c=byId(st.c),box=$('#remit');
+ box.hidden=c.id!=='AE';if(box.hidden)return;
+ const r=remitCalc(),pay=+st.pay||0,aed=v=>money(v,'AED');
+ const pct=r.total?pay/r.total:0;
+ $('#mbig').textContent=pay?Math.round(pct*100)+'% covered':'Enter your pay';
+ $('#mtext').innerHTML=`Your family in ${esc(cn(r.h.id))} needs about <b>${esc(money(r.local,r.h.cur))}</b> a month (${esc(aed(r.home))}). With your own costs here, fees and debt, you need <b>${esc(aed(r.total))}</b> a month.`+
+  (pay?(pay<r.total?` Your pay of ${esc(aed(pay))} is <b>${esc(aed(r.total-pay))}</b> short.`:` Your pay of ${esc(aed(pay))} covers it, with ${esc(aed(pay-r.total))} left over.`):'');
+ const max=Math.max(r.total,pay)*1.05||1;
+ const parts=[['Costs in Dubai',r.here,'var(--s8)'],['Family at home',r.home,'var(--s10)'],['Recruitment debt',r.debt,'#7a6a70'],['Transfer fees',r.fee,'var(--s16)']];
+ $('#mstack').innerHTML=parts.map(([l,v,col])=>`<i style="width:${v/max*100}%;background:${col}" title="${esc(l)}"></i>`).join('')+(pay?`<span class="paymk" style="left:${Math.min(pay/max*100,99.5)}%" title="Your pay"></span>`:'');
+ $('#mlegend').innerHTML=parts.map(([l,v,col])=>`<span><i style="background:${col}"></i>${esc(l)} ${esc(aed(v))}</span>`).join('')+'<span><i style="background:var(--ink);width:3px"></i>Your pay</span>';
+ $('#mnote').textContent=`Family needs use the living wage for ${cn(r.h.id)} in this app, converted at the UAE Central Bank rate of 9 December 2026. Put 0 for housing or transport if your employer provides it.`;
+}
+MF.forEach(k=>{$('#m'+k).addEventListener('input',e=>{rm[k]=e.target.value;put('fww.remit',rm);wages()});});
+
+// shared anonymous pay reports: late pay alarm and employer scores
+const ALARM=5,MINSCORE=3,STS={unpaid:'Not paid yet',late:'Paid late',ontime:'Paid on time'};
+const norm=n=>String(n||'').toLowerCase().replace(/[.,'’"()]/g,' ').replace(/\b(llc|l l c|fze|fzco|co|company|ltd|est|establishment)\b/g,' ').replace(/\s+/g,' ').trim();
+const ym=m=>new Date(m+'-01T00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+const DM=(()=>{const d=new Date();const f=k=>{const x=new Date(d.getFullYear(),d.getMonth()-k,1);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`};return [f(1),f(2),f(3),f(4)]})();
+const DEMO=[];
+const dm=(emp,area,sector,m,status,n,d)=>{for(let i=0;i<n;i++)DEMO.push({emp,area,sector,month:DM[m],status,days:status==='ontime'?0:d+i*4,demo:true})};
+dm('Sample Contracting LLC','Al Quoz','Construction',0,'unpaid',6,16);dm('Sample Contracting LLC','Al Quoz','Construction',1,'late',4,18);dm('Sample Contracting LLC','Jebel Ali','Construction',2,'late',2,9);dm('Sample Contracting LLC','Al Quoz','Construction',2,'ontime',2);
+dm('Sample Cleaning Services','Deira','Cleaning and facilities',0,'unpaid',3,20);dm('Sample Cleaning Services','Deira','Cleaning and facilities',1,'late',2,6);dm('Sample Cleaning Services','Deira','Cleaning and facilities',2,'ontime',3);
+dm('Sample Logistics','Al Qusais','Delivery and transport',0,'late',1,5);dm('Sample Logistics','Al Qusais','Delivery and transport',1,'ontime',4);dm('Sample Logistics','Al Qusais','Delivery and transport',2,'late',1,12);dm('Sample Logistics','Al Qusais','Delivery and transport',3,'ontime',3);
+dm('Sample Facilities Co','Business Bay','Security',0,'ontime',4);dm('Sample Facilities Co','Business Bay','Security',1,'ontime',5);dm('Sample Facilities Co','Business Bay','Security',2,'ontime',3);
+dm('Sample Catering','Al Barsha','Hospitality and catering',0,'late',2,25);
+let shared=[],mode='local',replies={},localR=get('fww.reports',[]),mine=get('fww.mine',[]);
+const okRep=r=>r&&typeof r.emp==='string'&&r.emp.trim()&&r.emp.length<=80&&/^\d{4}-\d{2}$/.test(r.month)&&STS[r.status]&&typeof r.days==='number'&&r.days>=0&&r.days<=365&&(r.area==null||(typeof r.area==='string'&&r.area.length<=40))&&(r.sector==null||(typeof r.sector==='string'&&r.sector.length<=40));
+const reps=()=>[...($('#ademo').checked?DEMO:[]),...(mode==='db'?shared:[]),...localR].filter(okRep);
+const bad=r=>r.status==='unpaid'||r.status==='late';
+const pts=r=>r.status==='ontime'?1:(r.status==='late'&&r.days<=15)?0.5:0;
+function setMode(){$('#amode').textContent=mode==='db'&&window.AjrData&&AjrData.mode==='local'?'Demo mode: reports are kept in this browser and show up live in the employer portal on this same browser. Only the company, month, status, days late, area and sector are saved.':mode==='db'?'Shared live with everyone who uses Ajr and with the employer portal. Only the company, month, status, days late, area and sector are saved: never your name, phone or time of reporting.':'Saved on this device only, because shared storage is not available here. Only the company, month, status, days late, area and sector are saved.'}
+const grouped=()=>{const g={};for(const r of reps()){const k=norm(r.emp);(g[k]=g[k]||{name:r.emp,list:[]}).list.push(r);if(!r.demo)g[k].name=r.emp}return g};
+let openAlert=null;
+function renderAlarm(){
+ setMode();
+ const g=grouped(),rows=[];
+ $('#aemplist').innerHTML=Object.values(g).map(x=>`<option value="${esc(x.name)}">`).join('');
+ for(const [k,x] of Object.entries(g)){const by={};for(const r of x.list)if(bad(r))(by[r.month]=by[r.month]||[]).push(r);for(const [m,l] of Object.entries(by))rows.push({k,name:x.name,m,l,demo:l.every(r=>r.demo)})}
+ rows.sort((a,b)=>(b.l.length>=ALARM)-(a.l.length>=ALARM)||b.m.localeCompare(a.m)||b.l.length-a.l.length);
+ if(!rows.length){$('#alist').innerHTML='<div class="empty"><h3>No late pay reported</h3><p>Reports from workers will appear here.</p></div>';$('#abox').hidden=true;return}
+ $('#alist').innerHTML=rows.slice(0,10).map(r=>{const n=r.l.length,on=n>=ALARM,id=r.k+'|'+r.m;
+  return `<div class="co"><div><b>${esc(r.name)}</b>${r.demo?'<span class="demo">demo</span>':''}<div class="small">Salary for ${esc(ym(r.m))} · ${n} worker${n>1?'s':''} report late or missing pay</div>${(rp=>rp?`<div class="small" style="margin-top:4px"><b>${rp.done?'Employer says this is paid':'Employer replied'}:</b> pay on ${esc(rp.date)}. ${esc(rp.msg||'')}</div>`:'')(replies[r.k+'|'+r.m])}
+  <div class="track" style="margin-top:8px"><i style="width:${Math.min(n/ALARM,1)*100}%;background:${on?'var(--s10)':'var(--s8)'}"></i></div></div>
+  <div>${on?`<button class="alarm" data-al="${esc(id)}" type="button">Alarm raised: see alert</button>`:`<span class="small">${ALARM-n} more to raise the alarm</span>`}</div></div>`}).join('');
+ if(openAlert){const r=rows.find(x=>x.k+'|'+x.m===openAlert);if(r&&r.l.length>=ALARM)showAlert(r);else{openAlert=null;$('#abox').hidden=true}}
+}
+function showAlert(r){
+ const l=r.l,un=l.filter(x=>x.status==='unpaid').length,days=l.map(x=>x.days),avg=Math.round(days.reduce((a,b)=>a+b,0)/l.length);
+ const uniq=a=>[...new Set(a.filter(Boolean))].join(', ')||'not stated';
+ const today=new Date().toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+ $('#aout').textContent=`To: Ministry of Human Resources and Emiratisation (MOHRE)
+Date: ${today}
+Subject: Combined anonymous alert: late or unpaid salaries at ${r.name}
+
+${l.length} workers at ${r.name} have reported through Ajr that their salary for ${ym(r.m)} is late or has not been paid.
+
+- Not paid yet: ${un} worker${un===1?'':'s'}
+- Paid late: ${l.length-un} worker${l.length-un===1?'':'s'}
+- Average delay reported: ${avg} days (longest: ${Math.max(...days)} days)
+- Work areas: ${uniq(l.map(x=>x.area))}
+- Sectors: ${uniq(l.map(x=>x.sector))}
+
+Under MOHRE Ministerial Resolution 340 of 2026, salaries are due on the 1st of each month, and an employer must pay at least 85% of wages on time to count as compliant. We ask MOHRE to check this employer's Wages Protection System records and make sure every affected worker is paid in full.
+
+These reports are anonymous. No worker's name or contact details are included, to protect them from retaliation.
+
+Sent with Ajr.`;
+ $('#abox').hidden=false;
+}
+$('#alist').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;openAlert=b.dataset.al;renderAlarm();$('#abox').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#acopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#aout').textContent);toast('Alert copied')}catch(e){const r=document.createRange();r.selectNodeContents($('#aout'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Selected — press Ctrl+C or Cmd+C to copy')}};
+$('#ademo').onchange=()=>{renderAlarm();renderEmployers()};
+$('#amonth').value=DM[0];
+$('#astatus').onchange=e=>{$('#adays').disabled=e.target.value==='ontime'};
+$('#aform').onsubmit=async e=>{e.preventDefault();
+ const rec={emp:$('#aemp').value.trim().slice(0,80),month:$('#amonth').value,status:$('#astatus').value,days:$('#astatus').value==='ontime'?0:Math.min(365,Math.max(0,Math.round(+$('#adays').value||0))),area:$('#aarea').value.trim().slice(0,40),sector:$('#asector').value};
+ if(!okRep(rec))return toast('Enter the company name and month');
+ const key=norm(rec.emp)+'|'+rec.month;
+ if(mine.includes(key))return toast('You already reported this company for that month');
+ let ok=false;
+ if(mode==='db'&&window.AjrData){try{await AjrData.addReport(rec);ok=true}catch(err){toast('Could not share it; saved on this device instead')}}
+ if(!ok){localR.push(rec);put('fww.reports',localR)}
+ mine.push(key);put('fww.mine',mine);
+ $('#aemp').value='';$('#aarea').value='';
+ renderAlarm();renderEmployers();if(ok||mode!=='db')toast('Added anonymously');
+};
+function renderEmployers(){
+ const q=norm($('#esearch').value),g=Object.values(grouped()).filter(x=>!q||norm(x.name).includes(q));
+ const L=g.map(x=>{const n=x.list.length,sc=n>=MINSCORE?Math.round(x.list.reduce((a,r)=>a+pts(r),0)/n*100):null;
+  const on=x.list.filter(r=>r.status==='ontime').length,late=x.list.filter(bad),avg=late.length?Math.round(late.reduce((a,r)=>a+r.days,0)/late.length):0;
+  return {...x,n,sc,on,late:late.length,avg,demo:x.list.every(r=>r.demo)}}).sort((a,b)=>(b.sc??-1)-(a.sc??-1)||b.n-a.n);
+ const gr=s=>s==null?['–','var(--line)']:s>=85?['A','var(--s16)']:s>=70?['B','#3f7fa3']:s>=50?['C','var(--s8)']:['D','var(--s10)'];
+ $('#elist').innerHTML=L.length?L.map(x=>{const [G,col]=gr(x.sc);return `<div class="co" style="grid-template-columns:auto minmax(0,1fr) auto">
+  <span class="grade" style="background:${col};${x.sc==null?'color:var(--mute)':''}">${G}</span>
+  <div><b>${esc(x.name)}</b>${x.demo?'<span class="demo">demo</span>':''}<div class="small">${x.n} report${x.n>1?'s':''} · ${x.on} paid on time · ${x.late} late or unpaid${x.late?`, ${x.avg} days late on average`:''}</div>
+  ${x.sc!=null?`<div class="track" style="margin-top:8px"><i style="width:${x.sc}%;background:${col}"></i></div>`:''}</div>
+  <div class="big" style="font-size:28px">${x.sc!=null?x.sc:'<span class="small">Needs '+(MINSCORE-x.n)+' more</span>'}</div></div>`}).join(''):'<div class="empty"><h3>No companies found</h3><p>Reports added under Late pay alarm appear here.</p></div>';
+ $('#enote').textContent='Score out of 100. A: 85 and up, B: 70 to 84, C: 50 to 69, D: below 50. Companies marked demo are made-up examples for this demo. Turn them off under Late pay alarm.';
+}
+$('#esearch').oninput=renderEmployers;
+{const D=window.AjrData;
+ if(D){const timer=setTimeout(()=>{$('#amode').textContent='Shared reports can’t be reached yet, so this shows only what this device has.'},10000);
+  D.watchReports((list,err)=>{clearTimeout(timer);if(err||!list){if(mode!=='db'){mode='local';renderAlarm();renderEmployers()}return}mode='db';shared=list;renderAlarm();renderEmployers()});
+  D.watchReplies(o=>{if(o){replies=o;renderAlarm()}})}
+}
+
+const VIEWS=['wages','rights','alarm','employers','report','cases','project'];
+function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'wages'}
+function route(){const v=view();
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(v==='rights')rights();
+ if(v==='report'){if(rc!==st.c&&!route.touched){rc=st.c;$('#rcountry').value=rc;dirs()}report()}
+ if(v==='cases')renderCases();
+ if(v==='alarm')renderAlarm();if(v==='employers')renderEmployers();}
+
+function applyLang(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ur'?'rtl':'ltr';
+ try{DN=new Intl.DisplayNames([L,'en'],{type:'region'})}catch(e){DN={of:x=>x}}
+ document.querySelectorAll('[data-i]').forEach(el=>el.textContent=T(el.dataset.i));
+ document.querySelectorAll('[data-ip]').forEach(el=>el.placeholder=T(el.dataset.ip));
+ $('#lng').value=L;countryOpts();formLabels();dirs();wages();report();route();
+}
+
+$('#lng').innerHTML=(window.LANGS||[['en','English']]).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+$('#lng').onchange=e=>{L=e.target.value;put('fww.lang',L);applyLang()};
+$('#country').onchange=e=>{st.c=e.target.value;wages()};
+$('#pay').oninput=e=>{st.pay=e.target.value;wages()};
+$('#hrs').oninput=e=>{st.hrs=e.target.value;wages()};
+$('#hh').onchange=e=>{st.hh=e.target.value;wages()};
+const pick=id=>{st.c=id;$('#country').value=id;wages()};
+$('#bars').onclick=e=>{const r=e.target.closest('.r');if(r)pick(r.dataset.id)};
+$('#bars').onkeydown=e=>{const r=e.target.closest('.r');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(r.dataset.id)}};
+const now=new Date();$('#lmonth').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+$('#ladd').onclick=()=>{const m=$('#lmonth').value,p=+$('#lpay').value;if(!m||!p)return toast(T('t_need'));
+ if(log.sample)log=[];log=log.filter(e=>!(e.c===st.c&&e.m===m));log.push({c:st.c,m,p,l:Math.max(0,+$('#llate').value||0)});put('fww.log',log);$('#lpay').value='';$('#llate').value=0;wages();toast(T('t_logged'))};
+$('#osave').onclick=()=>{ov[st.c]={min:+$('#omin').value||byId(st.c).min,lw:+$('#olw').value||byId(st.c).lw};put('fww.over',ov);wages();report();toast(T('t_fig',{c:cn(st.c)}))};
+$('#oreset').onclick=()=>{delete ov[st.c];put('fww.over',ov);wages();report();toast(T('t_restored'))};
+$('#rcountry').onchange=e=>{rc=e.target.value;route.touched=true;dirs();report()};
+$('#rowed').oninput=e=>{e.target.dataset.edited=1};
+$('#rform').addEventListener('input',report);$('#rform').addEventListener('change',report);
+$('#rform').onsubmit=e=>e.preventDefault();
+$('#rcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#rout').textContent);toast(T('t_copied'))}catch(e){const r=document.createRange();r.selectNodeContents($('#rout'));getSelection().removeAllRanges();getSelection().addRange(r);toast(T('t_select'))}};
+$('#rsave').onclick=()=>{cases.unshift({id:Date.now().toString(36),ts:Date.now(),c:rc,org:orgName(),emp:$('#remp').value||T('L_notnamed'),types:sel(),s:'Drafted',text:$('#rout').textContent,note:''});put('fww.cases',cases);renderCases();toast(T('t_saved'))};
+$('#cq').oninput=renderCases;
+$('#clist').addEventListener('change',e=>{const el=e.target,k=cases.find(x=>x.id===el.closest('.case')?.dataset.id);if(k&&el.dataset.a==='s'){k.s=el.value;put('fww.cases',cases);renderCases()}});
+$('#clist').addEventListener('input',e=>{const el=e.target,k=cases.find(x=>x.id===el.closest('.case')?.dataset.id);if(k&&el.dataset.a==='note'){k.note=el.value;put('fww.cases',cases)}});
+$('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-a=del]');if(!b)return;const id=b.closest('.case').dataset.id,i=cases.findIndex(x=>x.id===id);undo={k:cases[i],i};cases.splice(i,1);put('fww.cases',cases);renderCases();toast(T('t_del'),true)});
+$('#tundo').onclick=()=>{if(undo){cases.splice(undo.i,0,undo.k);put('fww.cases',cases);undo=null;renderCases();$('#toast').hidden=true}};
+let lpGo=0;document.querySelectorAll('a.go').forEach(a=>a.addEventListener('click',()=>{lpGo=1;if(location.hash===a.getAttribute('href')){lpGo=0;$('nav').scrollIntoView({behavior:'smooth'})}}));
+window.addEventListener('hashchange',()=>{route();if(location.hash==='#remit')$('#remit').scrollIntoView();else if(lpGo){lpGo=0;$('nav').scrollIntoView({behavior:'smooth'})}else scrollTo(0,0)});
+$('#pay').value=st.pay;$('#hrs').value=st.hrs;$('#hh').value=st.hh;
+applyLang();renderAlarm();renderEmployers();
+if(location.hash==='#remit')$('#remit').scrollIntoView();
+}
+</script>
+</body>
+</html>

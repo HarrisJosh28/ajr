@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajr for business</title>
+<meta name="claude:search" content="Ajr, a sign-in portal for the business side of a wage-protection service for migrant workers in Dubai. Employers sign in to see their pays-on-time grade against the 85 percent on-time rule, anonymous worker pay reports, alarms they can reply to and progress toward a Fair Pay Verified badge. Partners such as inspectors and NGOs see alarms, areas, employer grades, pilot progress and the business model. Teal and coral, sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#0b1a1e);--ink:light-dark(#13222a,#eef4f3);--mute:light-dark(#56636a,#a9b8bb);
+--s8:#0f4c5c;--s10:#e4572e;--s16:#3d5a98;--b:#3f7fa3;
+--card:light-dark(#ffffff,#10242a);--soft:light-dark(#f3efe8,#132a30);--sand:light-dark(#f5eee2,#13282e);--trk:light-dark(#efe9df,#1b343b);
+--line:light-dark(rgba(0,0,0,.07),rgba(255,255,255,.09));--sh:0 1px 2px rgba(16,34,42,.04),0 10px 34px rgba(16,34,42,.07);
+--hd:-apple-system,"SF Pro Display","Inter Tight",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:700;margin-bottom:6px}
+h3{font-size:18px;font-weight:700;margin-bottom:4px}
+p{margin:0}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.sample{font-size:13px;color:var(--mute);margin-top:8px}
+.sub{color:var(--mute);max-width:72ch}
+:focus-visible{outline:3px solid var(--s10);outline-offset:2px}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:50px;padding:10px 14px;border:1px solid transparent;border-radius:12px;background:var(--soft);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--s8);background:var(--card);box-shadow:0 0 0 4px rgba(15,76,92,.15)}
+label{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;border:0;background:var(--s8);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+
+/* login */
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.lg-art{position:relative;background:#0b3a46;color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,48px);isolation:isolate;overflow:hidden}
+.lg-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%;z-index:-2}
+.lg-art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,40,49,.8),rgba(8,40,49,.45) 45%,rgba(8,40,49,.88))}
+.brand{font:700 16px var(--hd);display:flex;align-items:center}
+.logo{display:block;width:auto}
+.brand{text-decoration:none}
+.dk{display:none!important}
+:root[data-theme=dark] .lt{display:none!important}:root[data-theme=dark] .dk{display:block!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lt{display:none!important}:root:not([data-theme=light]) .dk{display:block!important}}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--s10);box-shadow:16px 0 0 #7fa7d9;margin-right:26px}
+.lg-art h1{max-width:15ch}
+.lg-art p{color:#d9ecef;font-size:17px;max-width:46ch;margin-top:14px}
+.lg-pts{display:grid;gap:10px;margin-top:22px;max-width:46ch}
+.lg-pts div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;color:#eef6f7}
+.lg-pts b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);font:700 13px var(--hd)}
+.lg-form{display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px) max(4vw,16px)}
+.lg-box{width:100%;max-width:440px;display:grid;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:99px;padding:4px}
+.seg button{min-height:42px;border:0;border-radius:99px;background:none;color:var(--mute);font-weight:600}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+.demo{border-radius:14px;background:var(--sand);padding:12px 14px;font-size:14px;color:var(--mute)}
+.err{color:var(--s10);font-size:14px}
+.err:empty{display:none}
+.link{background:none;border:0;padding:0;color:var(--s8);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+:root[data-theme=dark] .link{color:#8cc3cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .link{color:#8cc3cf}}
+
+/* app */
+.bar{position:sticky;top:0;z-index:5;background:light-dark(rgba(255,253,249,.82),rgba(11,26,30,.82));-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+.bar .brand{flex:none}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1 1 auto;justify-content:safe center}
+.tabs a{flex:none;text-decoration:none;padding:8px 14px;border-radius:99px;font-size:15px;font-weight:500;color:var(--mute)}
+.tabs a:hover{background:var(--soft);color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.who{display:flex;align-items:center;gap:10px;font-size:14px;flex:none}
+.who span{color:var(--mute);text-align:right;line-height:1.3}
+.who b{color:var(--ink);display:block}
+.who button{min-height:38px;padding:6px 14px;border-radius:99px;border:0;background:var(--soft);color:var(--ink);font-weight:500}
+@media(max-width:900px){.bar .wrap{padding-block:8px}.tabs{order:3;flex-basis:100%;justify-content:flex-start}.who{margin-left:auto}}
+.head{background:var(--s8);color:#fff}
+.head .wrap{padding-block:clamp(24px,4vw,44px)}
+.head p{color:#d9ecef;margin-top:8px;max-width:70ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+.head.ph .hgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.hfig{margin:0;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:#0b3a46;position:relative}
+.hfig img{width:100%;height:100%;object-fit:cover;display:block}
+.hfig figcaption,.banner figcaption{position:absolute;left:14px;bottom:10px;font-size:12px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.head.ph .kpis{grid-column:1/-1}
+@media(max-width:860px){.head.ph .hgrid{grid-template-columns:1fr}.hfig{aspect-ratio:16/7}}
+.banner{margin:0 0 clamp(22px,3vw,32px);border-radius:22px;overflow:hidden;position:relative;aspect-ratio:21/7;background:#0b3a46;isolation:isolate}
+.banner img{width:100%;height:100%;object-fit:cover;display:block}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,40,49,.86),rgba(8,40,49,.5) 50%,rgba(8,40,49,0) 80%)}
+.banner div{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,4vw,48px);color:#fff;max-width:640px}
+.banner figcaption{z-index:2}
+.hfig{aspect-ratio:16/10}
+.banner h2{color:#fff;margin:0}.banner p{color:#e2eff1;margin-top:8px;font-size:16px}
+@media(max-width:700px){.banner{aspect-ratio:auto;min-height:220px}.banner::after{background:rgba(8,40,49,.72)}}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.next a{display:grid;gap:6px;text-decoration:none;background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+.next a img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.next a div{padding:16px 20px 20px}
+.next a b{font:700 18px var(--hd);display:block}
+.next a span{color:var(--mute);font-size:15px}
+.next a em{font-style:normal;font-weight:600;color:var(--s8);display:block;margin-top:8px}
+.next a:hover b{text-decoration:underline;text-underline-offset:3px}
+:root[data-theme=dark] .next a em{color:#8cc3cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .next a em{color:#8cc3cf}}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.kpi{background:rgba(255,255,255,.09);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:800 clamp(26px,3vw,34px)/1.1 var(--hd);letter-spacing:-.02em}
+.kpi span{font-size:14px;color:#d9ecef}
+.kpi.hot{background:var(--s10)}.kpi.hot span{color:#fff}
+.kpi.good{background:var(--s16)}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main section{padding-block:clamp(28px,5vw,56px)}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(18px,3vw,28px);margin-top:20px;align-items:start}
+.panel{background:var(--card);border-radius:22px;padding:clamp(18px,2.6vw,30px);box-shadow:var(--sh)}
+.alt{background:var(--sand)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:10px 0 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}.legend i{width:12px;height:12px;border-radius:3px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.chart text{font:13px Inter,sans-serif;fill:var(--mute)}
+.chart .v{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;border-radius:10px;white-space:nowrap;transform:translate(-50%,-110%);z-index:2}
+.rows{display:grid;gap:4px;margin-top:14px}
+.r{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:7px 8px;border-radius:10px;font-size:15px;border:0;background:none;color:inherit;text-align:left;width:100%}
+button.r:hover{background:var(--soft)}
+.r .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.track{height:14px;border-radius:99px;background:var(--trk);display:flex;position:relative}
+.track i{display:block;height:100%;border-radius:99px}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.gr{border-radius:16px;padding:14px;color:#fff}
+.gr b{font:800 34px/1 var(--hd);display:block}
+.gr span{font-size:14px}.gr small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.chip.on{background:var(--s10);color:#fff}
+.chip.ok{background:light-dark(#e6eef8,#18243a);color:light-dark(#2c4677,#b9c9ec)}
+.chip.mid{background:var(--soft);color:var(--mute)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;font-weight:600;color:var(--mute)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.filter{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+button.pill{font-size:15px;font-weight:500;min-height:40px;padding:6px 16px;border-radius:99px;border:0;background:var(--card);color:var(--ink)}
+button.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.goal{display:grid;gap:18px;margin-top:16px}
+.goal .top{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.goal .top b{font-family:var(--hd);font-size:20px}
+.goal .track{height:18px}
+.mk{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.net{display:flex;flex-wrap:wrap;gap:8px 28px}
+.net div b{display:block;font:800 28px/1.1 var(--hd);letter-spacing:-.02em}
+.net div span{font-size:14px;color:var(--mute)}
+.warn{border-radius:16px;padding:16px 20px;background:light-dark(#fdeee8,#2a1a15);margin-top:20px}
+.okbox{border-radius:16px;padding:16px 20px;background:light-dark(#e6eef8,#18243a);margin-top:20px}
+.gradebig{display:flex;gap:18px;align-items:center}
+.gradebig b{display:grid;place-items:center;width:84px;height:84px;border-radius:22px;color:#fff;font:800 46px var(--hd);flex:none}
+.alarm{display:grid;gap:14px;padding:clamp(18px,2.6vw,28px);border-radius:22px;background:var(--card);box-shadow:var(--sh);margin-top:16px}
+.alarm .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:13px;color:var(--mute)}
+.steps div{border-top:4px solid var(--trk);padding-top:6px}
+.steps div.done{border-color:var(--s8);color:var(--ink)}
+.steps div.now{border-color:var(--s10);color:var(--ink);font-weight:600}
+@media(max-width:600px){.steps{grid-template-columns:1fr 1fr}}
+.reply{display:grid;gap:12px;grid-template-columns:minmax(0,12em) minmax(0,1fr)}
+.reply .full{grid-column:1/-1}
+@media(max-width:600px){.reply{grid-template-columns:1fr}}
+.quote{border-left:3px solid var(--s8);padding:4px 0 4px 14px}
+.req{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.req .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
+details{margin-top:24px;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:0 clamp(18px,2.6vw,30px)}
+summary{cursor:pointer;min-height:64px;display:flex;align-items:center;font:700 18px var(--hd)}
+details[open]{padding-bottom:24px}
+textarea.code{min-height:140px;font:14px/1.5 ui-monospace,Consolas,monospace}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:9;font-size:15px}
+footer{background:var(--s8);color:#d9ecef;font-size:14px;padding-block:32px}
+@media(max-width:860px){#login{grid-template-columns:1fr}}
+@media(max-width:520px){.grades{grid-template-columns:repeat(2,minmax(0,1fr))}.r{grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 4.6em;font-size:14px}.who span{display:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<div id="login">
+ <div class="lg-art">
+  <img src="img/crew.jpg" alt="A crew of workers in hard hats and hi-vis vests on a large construction site">
+  <div class="brand"><img src="img/logo-white.png" alt="Ajr" class="logo" style="height:52px"><span style="font-weight:500;color:#d9ecef;margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.35)">by Fair Wage Watch</span></div>
+  <div>
+   <h1>See your pay record the way your workers do</h1>
+   <p>Workers report anonymously whether their salary arrived on time. Employers and partners sign in here to see the result and act on it before it becomes a MOHRE case.</p>
+   <div class="lg-pts">
+    <div><b>1</b><span>Check your on-time rate against the 85% rule in force since 1 June 2026</span></div>
+    <div><b>2</b><span>Reply to late pay alarms before they are escalated</span></div>
+    <div><b>3</b><span>Earn the Fair Pay Verified badge to show recruits and clients</span></div>
+   </div>
+  </div>
+  <p style="font-size:13px;color:#bcd7db;margin:0">Photo: Unsplash</p>
+ </div>
+ <div class="lg-form">
+  <form class="lg-box" id="lform" novalidate>
+   <div><h2 style="margin:0" id="ltitle">Sign in to Ajr</h2><p class="sub" style="margin-top:4px" id="lsubt">Choose your account type.</p></div>
+   <div class="seg" role="group" aria-label="Account type"><button type="button" data-k="emp" aria-pressed="true">Employer</button><button type="button" data-k="par" aria-pressed="false">Partner</button></div>
+   <div id="f-new" hidden class="grid" style="display:grid;gap:16px">
+    <div id="f-emp"><label for="lco">Company name, as on the trade licence</label><input id="lco" maxlength="80" autocomplete="organization">
+     <label for="llic" style="margin-top:14px">Trade licence number</label><input id="llic" autocomplete="off" placeholder="CN-1048213"></div>
+    <div id="f-par" hidden><label for="lorg">Organisation</label><input id="lorg" maxlength="80" autocomplete="organization">
+     <label for="lrole" style="margin-top:14px">Your role</label><input id="lrole" maxlength="60" placeholder="Labour inspector">
+     <label for="linv" style="margin-top:14px">Invite code from the Ajr team</label><input id="linv" autocomplete="off"></div>
+   </div>
+   <div><label for="lmail">Work email</label><input id="lmail" type="email" autocomplete="username"></div>
+   <div><label for="lpw">Password</label><input id="lpw" type="password" autocomplete="current-password" minlength="6"></div>
+   <p class="err" id="lerr" role="alert"></p>
+   <button class="btn" type="submit" style="width:100%" id="lgo">Sign in</button>
+   <p class="sub" style="font-size:15px" id="lswap"></p>
+   <div class="demo"><b>Just looking?</b> Try a demo account with made-up sample companies, no password needed.
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px"><select id="ldemo" aria-label="Demo account"></select><button type="button" class="btn ghost" id="ldgo">Open demo</button></div></div>
+   <p class="sample" id="lmode" style="margin:0"></p>
+  </form>
+ </div>
+</div>
+
+<div id="app" hidden>
+ <div class="bar"><div class="wrap">
+  <a class="brand" href="#overview" id="home"><img src="img/logo.png" alt="Ajr" class="logo lt" style="height:34px"><img src="img/logo-white.png" alt="Ajr" class="logo dk" style="height:34px"></a>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  <div class="who"><span id="whoami"></span><button id="out">Sign out</button></div>
+ </div></div>
+ <div class="head" id="head"><div class="wrap">
+  <div class="hgrid"><div>
+  <p id="hkicker" style="margin:0 0 6px;font-weight:600;color:#bcd7db"></p>
+  <h1 id="htitle"></h1>
+  <p id="hsub"></p>
+  </div><figure class="hfig" id="hfig" hidden><img id="himg" alt=""><figcaption>Photo: Unsplash</figcaption></figure>
+  <div class="kpis" id="hkpis"></div></div>
+  <p class="sample" style="color:#bcd7db" id="livenote"></p>
+ </div></div>
+ <main id="view"></main>
+ <footer><div class="wrap"><p>Ajr (Arabic for wage, or due reward) is the business side of Fair Wage Watch, built by Satvik, Joshua and Sarah at the Young Entrepreneurs' Bootcamp 2026, BITS Pilani Dubai Campus. SDGs 8, 10 and 16. Grades and alarms show what workers report anonymously, not official findings. Pay rules follow MOHRE Ministerial Resolution 340 of 2026: salaries are due on the 1st of each month, and an employer counts as compliant when at least 85% of wages are paid on time.</p></div></footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="../config.js"></script>
+<script src="../supabase.js"></script>
+<script src="../ajr-data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('en').format(Math.round(n));
+const ym=m=>new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleDateString('en',{month:'short',year:'numeric'});
+const mon=m=>ym(m).split(' ')[0];
+const get=(k,d)=>{try{const v=sessionStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const put=(k,v)=>{try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let tt;const toast=m=>{$('#toast').textContent=m;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,2600)};
+
+const ALARM=5,MINSCORE=3,RULE=.85;
+const STS={unpaid:1,late:1,ontime:1};
+const ok=r=>r&&typeof r.emp==='string'&&r.emp.trim()&&r.emp.length<=80&&/^\d{4}-\d{2}$/.test(r.month)&&STS[r.status]&&typeof r.days==='number'&&r.days>=0&&r.days<=365;
+const D=window.AjrData;
+const norm=D?D.norm:(n=>String(n||'').toLowerCase().trim());
+const bad=r=>r.status!=='ontime';
+const sev=r=>r.status==='ontime'?0:(r.status==='late'&&r.days<=15)?1:2;
+const pts=r=>[1,.5,0][sev(r)];
+const C={on:'var(--s16)',mid:'var(--s8)',bad:'var(--s10)'};
+const GC={A:'var(--s16)',B:'var(--b)',C:'var(--s8)',D:'var(--s10)'};
+const grade=s=>s==null?null:s>=85?'A':s>=70?'B':s>=50?'C':'D';
+
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const MONTHS=(()=>{const d=new Date(),o=[];for(let k=6;k>=1;k--){const x=new Date(d.getFullYear(),d.getMonth()-k,1);o.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`)}return o})(),GROW=[.35,.45,.6,.8,1,1.25];
+const COS=[
+['Sample Contracting LLC','Al Quoz','Construction','CN-1048213',9,[.2,.2,.3,.5,.75,.8]],
+['Sample Building Group','Al Quoz','Construction','CN-2210457',6,[0,.1,.1,.2,.5,.7]],
+['Sample Manpower Supply','Al Muhaisnah','Construction','CN-1187340',7,[.3,.4,.5,.6,.6,.7]],
+['Sample Steel Works','Jebel Ali','Manufacturing','CN-3304921',5,[.2,.2,.2,0,.2,.35]],
+['Sample Cleaning Services','Deira','Cleaning and facilities','CN-1452208',6,[.3,.3,.5,.6,.85,.25]],
+['Sample Security Guards','Deira','Security','CN-2045519',4,[0,0,.25,.25,.5,.25]],
+['Sample Logistics','Al Qusais','Delivery and transport','CN-1980632',5,[0,.2,0,.2,.2,0]],
+['Sample Facilities Co','Business Bay','Security','CN-1129876',5,[0,0,0,0,0,0]],
+['Sample Catering','Al Barsha','Hospitality and catering','CN-2567011',4,[0,.25,.25,.5,.25,.25]],
+['Sample Hotel Services','Al Barsha','Hospitality and catering','CN-1376654',5,[0,0,0,.2,0,0]]];
+const SAMPLE=[];
+COS.forEach(([emp,area,sector,,n,rt])=>MONTHS.forEach((month,i)=>{
+ const tot=Math.max(1,Math.round(n*GROW[i])),b=Math.round(tot*rt[i]);
+ for(let k=0;k<tot;k++){if(k<b){const days=Math.round(3+rnd()*42);SAMPLE.push({emp,area,sector,month,status:days>30?'unpaid':'late',days})}else SAMPLE.push({emp,area,sector,month,status:'ontime',days:0})}
+}));
+const ORGS=[['Labour inspection team (demo)','Inspector'],['Worker welfare NGO (demo)','NGO caseworker'],['Embassy labour desk (demo)','Labour attaché']];
+
+const PILOT={start:'2026-12-01',end:'2027-03-31',asof:'2027-02-15',goals:[['Workers signed up',72,100],['Track pay 3 months or more',38,50],['Reports drafted for MOHRE',14,20]]};
+const CHAN=[['QR posters in labour accommodation',29],['NGO and community workshops',18],['WhatsApp referrals from workers',14],['Embassy help desks',11]];
+const REV=[['CSR sponsorships',60000],['Innovation grants',40000],['Fair Pay Verified badge (10 employers)',30000],['Wage-trend reports for NGOs and government (4)',20000]];
+const COST=[['Outreach: posters, QR cards, ambassadors',30000],['Hosting and development',24000],['Translation into 5+ languages',18000],['Marketing in workers’ languages',16000],['Labour-law checks',12000]];
+const WORKERS_Y1=1500;
+
+let LIVE=[],showSample=get('fwb.sample',true),R=SAMPLE,area=null,esearch='',liveOK=false;
+let S=get('fwb.session',null),replies={};
+const build=()=>{R=[...(showSample?SAMPLE:[]),...LIVE.map(r=>({...r,live:true,area:r.area||'Not stated',sector:r.sector||'Other'}))]};build();
+
+const months=()=>[...new Set(R.map(r=>r.month))].sort();
+function groups(){const g={};for(const r of R){const k=norm(r.emp);(g[k]=g[k]||{k,name:r.emp,area:r.area,sector:r.sector,list:[]}).list.push(r)}return Object.values(g)}
+const rate=l=>l.length?l.filter(r=>!bad(r)).length/l.length:null;
+const score=l=>l.length>=MINSCORE?Math.round(l.reduce((a,r)=>a+pts(r),0)/l.length*100):null;
+function alarmsOf(list){const by={};for(const r of list)(by[r.month]=by[r.month]||[]).push(r);const ms=Object.keys(by).sort(),out=[];
+ ms.forEach((m,i)=>{const l=by[m].filter(bad);if(l.length>=ALARM){const nx=by[ms[i+1]]||null,nb=nx?nx.filter(bad).length/nx.length:null;
+  out.push({m,n:l.length,un:l.filter(r=>sev(r)===2).length,avg:l.reduce((a,r)=>a+r.days,0)/l.length,max:Math.max(...l.map(r=>r.days)),area:l[0].area||'Not stated',next:nx?(nb<.3?'better':nb<.6?'mixed':'worse'):'wait'})}});
+ return out.sort((a,b)=>b.m.localeCompare(a.m))}
+function allAlarms(){return groups().flatMap(g=>alarmsOf(g.list).map(a=>({...a,name:g.name,k:g.k}))).sort((a,b)=>b.m.localeCompare(a.m)||b.n-a.n)}
+function topAreas(){const a={};for(const r of R)if(bad(r)){const k=r.area||'Not stated';a[k]=(a[k]||0)+1}return Object.entries(a).sort((x,y)=>y[1]-x[1])}
+
+const tip=document.createElement('div');tip.className='tip';tip.hidden=true;
+function bars(el,d,{max,line,lineLabel,pct}){
+ const w=el.clientWidth||600,h=250,pad={l:pct?40:34,r:6,t:22,b:28};
+ const mx=max||Math.max(1,...d.map(x=>x.segs.reduce((a,s)=>a+s.v,0)));
+ let tick,tp;if(pct){tick=.25;tp=1}else{const st=Math.pow(10,Math.floor(Math.log10(mx)));tick=mx/st>5?st*2:mx/st>2?st:st/2;tp=Math.ceil(mx/tick)*tick}
+ const y=v=>pad.t+(h-pad.t-pad.b)*(1-v/tp),bw=(w-pad.l-pad.r)/Math.max(1,d.length);
+ let s='';for(let t=0;t<=tp+1e-9;t+=tick)s+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="currentColor" stroke-opacity=".08"/><text x="${pad.l-8}" y="${y(t)+4}" text-anchor="end">${pct?Math.round(t*100)+'%':fmt(t)}</text>`;
+ if(line!=null)s+=`<line x1="${pad.l}" x2="${w-pad.r}" y1="${y(line)}" y2="${y(line)}" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>`;
+ d.forEach((x,i)=>{let acc=0;const cx=pad.l+bw*i+bw*.2,ww=bw*.6;
+  x.segs.forEach(sg=>{if(!sg.v)return;s+=`<rect x="${cx}" y="${y(acc+sg.v)}" width="${ww}" height="${Math.max(0,y(acc)-y(acc+sg.v))}" fill="${sg.c}" rx="3"/>`;acc+=sg.v});
+  if(x.top!=null)s+=`<text class="v" x="${cx+ww/2}" y="${y(acc)-7}" text-anchor="middle">${esc(x.top)}</text>`;
+  s+=`<text x="${cx+ww/2}" y="${h-8}" text-anchor="middle">${esc(x.label)}</text><rect data-i="${i}" x="${pad.l+bw*i}" y="${pad.t}" width="${bw}" height="${h-pad.t-pad.b}" fill="transparent"/>`});
+ el.innerHTML=`<svg viewBox="0 0 ${w} ${h}" height="${h}" role="img" aria-label="${esc(el.dataset.label||'Bar chart')}" style="color:var(--ink)">${s}</svg>`;el.appendChild(tip);
+ el.onmousemove=e=>{const t=e.target.dataset?.i;if(t==null){tip.hidden=true;return}const r=el.getBoundingClientRect();tip.innerHTML=d[t].tip;tip.hidden=false;
+  tip.style.left=Math.min(Math.max(e.clientX-r.left,120),r.width-120)+'px';tip.style.top=(e.clientY-r.top)+'px'};
+ el.onmouseleave=()=>tip.hidden=true;
+}
+const charts=[];const chart=(id,fn)=>charts.push([id,fn]);
+function drawCharts(){for(const [id,fn] of charts){const el=document.getElementById(id);if(el)fn(el)}}
+let lastW=0;const ro=new ResizeObserver(()=>{const w=$('#view').clientWidth;if(w!==lastW){lastW=w;drawCharts()}});
+
+// login
+let kind=S?S.kind:'emp',signup=false;
+const DEMOS=[...COS.map((c,i)=>['emp',i,c[0]]),...ORGS.map((o,i)=>['par',i,o[0]])];
+$('#ldemo').innerHTML=`<optgroup label="Employers">${COS.map((c,i)=>`<option value="emp:${i}">${esc(c[0])}</option>`).join('')}</optgroup><optgroup label="Partners">${ORGS.map((o,i)=>`<option value="par:${i}">${esc(o[0])}</option>`).join('')}</optgroup>`;
+const setForm=()=>{$('#f-new').hidden=!signup;$('#f-emp').hidden=kind!=='emp';$('#f-par').hidden=kind!=='par';
+ $('#ltitle').textContent=signup?(kind==='emp'?'Create an employer account':'Create a partner account'):'Sign in to Ajr';
+ $('#lsubt').textContent=signup?(kind==='emp'?'Free for employers. You see only your own company.':'For labour inspectors, NGOs and embassy labour desks, by invitation.'):'Choose your account type.';
+ $('#lgo').textContent=signup?'Create account':'Sign in';$('#lpw').autocomplete=signup?'new-password':'current-password';
+ $('#lswap').innerHTML=signup?'Already have an account? <button type="button" class="link" id="lsw">Sign in</button>':'New to Ajr? <button type="button" class="link" id="lsw">Create an account</button>';
+ $('#lsw').onclick=()=>{signup=!signup;$('#lerr').textContent='';setForm()};
+ $('#lmode').textContent=D&&D.mode==='supabase'?'Accounts and reports are stored securely online.':'Offline demo mode: accounts and reports are kept in this browser only.'};
+const setKind=k=>{kind=k;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#lerr').textContent='';setForm()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+const enter=sess=>{S=sess;put('fwb.session',S);const h=S.kind==='emp'?'overview':'p-overview';if(location.hash.slice(1)===h)show();else location.hash=h};
+$('#ldgo').onclick=()=>{const [k,i]=$('#ldemo').value.split(':');const n=+i;
+ enter(k==='emp'?{kind:'emp',demo:true,co:n,name:COS[n][0],emp_key:norm(COS[n][0]),licence:COS[n][3],mail:'demo account'}:{kind:'par',demo:true,org:n,name:ORGS[n][0],role:ORGS[n][1],mail:'demo account'})};
+$('#lform').onsubmit=async e=>{e.preventDefault();const err=m=>$('#lerr').textContent=m;
+ const mail=$('#lmail').value.trim(),pw=$('#lpw').value;
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return err('Enter a work email address.');
+ if(pw.length<6)return err('Use a password of at least 6 characters.');
+ if(!D)return err('Sign-in is not available here. Try a demo account.');
+ $('#lgo').disabled=true;err('');
+ try{
+  if(signup){
+   let a;
+   if(kind==='emp'){const co=$('#lco').value.trim(),lic=$('#llic').value.trim().toUpperCase();
+    if(co.length<2)return err('Enter the company name.');
+    if(!/^[A-Z]{2,4}-?\d{4,8}$/.test(lic))return err('Enter the trade licence number, like CN-1048213.');
+    a=await D.signUp({mail,password:pw,kind,name:co,licence:lic})}
+   else{const org=$('#lorg').value.trim();if(org.length<2)return err('Enter your organisation.');
+    a=await D.signUp({mail,password:pw,kind,name:org,role:$('#lrole').value.trim(),invite:$('#linv').value.trim()})}
+   if(a&&a.pending){signup=false;setForm();err('');toast('Check your email and confirm it, then sign in.');return}
+   if(!a)return err('The account was made but could not be opened. Try signing in.');
+   enter({...a,demo:false});toast('Account created');
+  }else{const a=await D.signIn(mail,pw);if(!a)return err('No Ajr profile found for this login.');enter({...a,demo:false})}
+ }catch(x){const m=String(x&&x.message||x);err(/Database error saving new user/i.test(m)?'That invite code is not right.':/already registered|already exists/i.test(m)?'An account with this email already exists. Sign in instead.':m)}
+ finally{$('#lgo').disabled=false}};
+$('#out').onclick=async()=>{if(S&&!S.demo&&D)try{await D.signOut()}catch(e){}S=null;try{sessionStorage.removeItem('fwb.session')}catch(e){}history.replaceState(null,'',location.pathname+location.search);show()};
+setKind(kind);
+
+const EV=[['overview','Overview'],['reports','Worker reports'],['alarms','Alarms and replies'],['badge','Fair Pay Verified']];
+const PV=[['p-overview','Overview'],['p-alarms','Alarms'],['p-employers','Employers'],['p-programme','Pilot and business']];
+function show(){
+ const on=!!S;$('#login').hidden=on;$('#app').hidden=!on;
+ if(!on){ro.disconnect();setKind(kind);scrollTo(0,0);return}
+ const V=S.kind==='emp'?EV:PV,h=location.hash.slice(1),cur=V.some(v=>v[0]===h)?h:V[0][0];
+ $('#home').href='#'+V[0][0];$('#tabs').innerHTML=V.map(([k,l])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${esc(l)}</a>`).join('');
+ $('#whoami').innerHTML=`<b>${esc(S.name)}</b>${esc(S.kind==='emp'?S.mail:(S.role||S.mail))}`;
+ $('#livenote').textContent=(liveOK?`Live: ${fmt(LIVE.length)} report${LIVE.length===1?'':'s'} from the worker app, updated as they arrive.`:'Connecting to live reports…')+(showSample?' Companies named "Sample" are made-up examples.':'');
+ charts.length=0;const v=$('#view');v.onsubmit=null;v.onclick=null;
+ (S.kind==='emp'?empView:parView)(cur);
+ ro.disconnect();lastW=0;ro.observe(v);
+}
+window.addEventListener('hashchange',()=>{if(S){show();scrollTo(0,0)}});
+
+function head(kicker,title,sub,kpis,img){$('#head').classList.toggle('ph',!!img);$('#hfig').hidden=!img;if(img){$('#himg').src=img[0];$('#himg').alt=img[1];$('#himg').style.objectPosition=img[2]||'50% 50%'}$('#hkicker').textContent=kicker;$('#htitle').textContent=title;$('#hsub').textContent=sub;
+ $('#hkpis').innerHTML=kpis.map(([v,l,c])=>`<div class="kpi ${c||''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}
+
+const banner=(src,alt,pos,h,p)=>`<figure class="banner"><img src="${src}" alt="${esc(alt)}" style="object-position:${pos}" loading="lazy"><div><h2>${h}</h2><p>${p}</p></div><figcaption>Photo: Unsplash</figcaption></figure>`;
+function coInfo(){if(S.demo)return COS[S.co];const l=LIVE.filter(r=>norm(r.emp)===S.emp_key),top=k=>{const t={};l.forEach(r=>{if(r[k])t[r[k]]=(t[r[k]]||0)+1});return Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Not stated'};return [S.name,top('area'),top('sector'),S.licence||'–']}
+function empView(cur){
+ const c=coInfo(),g=groups().find(x=>x.k===norm(c[0]))||{list:[]},L=g.list,ms=[...new Set(L.map(r=>r.month))].sort(),last=ms[ms.length-1];
+ const lastL=L.filter(r=>r.month===last),lr=rate(lastL),sc=score(L),G=grade(sc),A=alarmsOf(L),EK=norm(c[0]),open=A.filter(a=>!replies[EK+'|'+a.m]);
+ const sr=rate(R.filter(r=>r.sector===c[2])),mr=m=>rate(L.filter(r=>r.month===m));
+ head(c[2]+' · '+c[1],c[0],`Licence ${c[3]}. What your workers report, month by month, and what to do about it.`,
+  [[G?G+' · '+sc:'–','pays-on-time grade',G==='D'||G==='C'?'hot':'good'],[lr==null?'–':Math.round(lr*100)+'%',`paid on time in ${last?ym(last):'–'} (rule: 85%)`,lr!=null&&lr<RULE?'hot':''],[fmt(open.length),'alarms waiting for your reply',open.length?'hot':''],[fmt(L.length),'anonymous reports so far']],cur==='overview'?['img/site-aerial.jpg','Two workers in orange safety gear on a rebar deck, seen from above','50% 40%']:null);
+ const v=$('#view');
+ if(cur==='overview'){
+  const below=ms.filter(m=>mr(m)<RULE);
+  v.innerHTML=`<section><div class="wrap">
+   <h2>${lr!=null&&lr<RULE?`Below the 85% on-time rule in ${esc(ym(last))}`:'Within the 85% on-time rule'}</h2>
+   <p class="sub">Since 1 June 2026, salaries are due on the 1st of each month, and a company counts as compliant when at least 85% of wages are paid on time (MOHRE Ministerial Resolution 340 of 2026). This is what your workers report.</p>
+   ${below.length?`<div class="warn"><b>${below.length} of the last ${ms.length} months were below 85% on time${below.includes(last)?', including the latest':''}.</b> Under the 2026 rules MOHRE can warn, suspend new work permits, fine and refer repeat cases to prosecutors. Reply to open alarms and pay the workers affected to stop an alarm turning into a complaint.</div>`:`<div class="okbox"><b>Every month met the 85% rule.</b> Keep an A grade for 6 months to qualify for the Fair Pay Verified badge.</div>`}
+   <div class="g2">
+    <div class="panel"><h3>Share of workers paid on time</h3><div class="chart" id="c-rate" data-label="Share of workers paid on time per month, with the 85 percent rule"></div><p class="sample">Dashed line: the 85% rule. Coral bars are below it.</p></div>
+    <div class="panel"><h3>Your grade</h3>
+     <div class="gradebig" style="margin-top:12px"><b style="background:${G?GC[G]:'var(--trk)'}">${G||'–'}</b><div><p style="font:700 22px var(--hd)">${sc!=null?sc+' out of 100':'Not enough reports yet'}</p><p class="sub">Paid on time counts in full, up to 15 days late counts half, longer or unpaid counts zero.</p></div></div>
+     <div class="rows" style="margin-top:20px">
+      <div class="r"><span>You, ${esc(last?mon(last):'')}</span><span class="track"><i style="width:${(lr||0)*100}%;background:${lr<RULE?C.bad:C.on}"></i><span class="mk" style="left:85%"></span></span><span class="n">${lr==null?'–':Math.round(lr*100)+'%'}</span></div>
+      <div class="r"><span>${esc(c[2])}</span><span class="track"><i style="width:${(sr||0)*100}%;background:${C.mid}"></i><span class="mk" style="left:85%"></span></span><span class="n">${sr==null?'–':Math.round(sr*100)+'%'}</span></div>
+     </div>
+     <p class="sample">Share paid on time. The sector figure covers every month. The line marks 85%.</p>
+    </div>
+   </div>
+   <h2 style="margin-top:clamp(36px,5vw,56px)">What to do next</h2>
+   <div class="next">
+    <a href="#alarms"><img src="img/handshake.jpg" alt="Two people shaking hands across a desk" loading="lazy"><div><b>${open.length?`Reply to ${open.length} open alarm${open.length>1?'s':''}`:'No alarms waiting'}</b><span>Tell workers when they will be paid, before an alert reaches MOHRE.</span><em>Alarms and replies</em></div></a>
+    <a href="#reports"><img src="img/hardhat.jpg" alt="Electrician in a yellow hard hat working on a wall socket" loading="lazy" style="object-position:40% 35%"><div><b>See which months went wrong</b><span>Totals by month, never single reports, so no worker can be identified.</span><em>Worker reports</em></div></a>
+    <a href="#badge"><img src="img/towers.jpg" alt="Glass towers and cranes rising against a cloudy sky" loading="lazy" style="object-position:65% 50%"><div><b>Work towards Fair Pay Verified</b><span>Show recruits and clients that your own workers say you pay on time.</span><em>Fair Pay Verified</em></div></a>
+   </div>
+   </div></section>`;
+  chart('c-rate',el=>bars(el,ms.map(m=>{const l=L.filter(r=>r.month===m),x=rate(l);return {label:mon(m),segs:[{v:x,c:x<RULE?C.bad:C.on}],top:Math.round(x*100)+'%',tip:`<b>${esc(ym(m))}</b><br>${l.filter(r=>!bad(r)).length} of ${l.length} workers paid on time`}}),{pct:true,max:1,line:RULE}));
+ }
+ if(cur==='reports'){
+  v.innerHTML=`<section><div class="wrap">
+   ${banner('img/crew.jpg','A crew of workers in hard hats and hi-vis vests on a large construction site','50% 72%','What your workers report','Anonymous pay reports from your own workforce, month by month.')}
+   <p class="sub">Reports are anonymous. You see totals per month, never single reports, names or when someone reported. A month with fewer than 3 reports is hidden so no worker can be identified.</p>
+   <div class="panel" style="margin-top:20px"><h3>Reports by month</h3><div class="chart" id="c-mix" data-label="Reports per month by status"></div>
+    <div class="legend"><span><i style="background:var(--s16)"></i>Paid on time</span><span><i style="background:var(--s8)"></i>1 to 15 days late</span><span><i style="background:var(--s10)"></i>Over 15 days late or unpaid</span></div></div>
+   <div class="panel" style="margin-top:20px;padding-block:8px"><div class="scroll"><table class="stack"><thead><tr><th>Salary for</th><th class="n">Reports</th><th class="n">On time</th><th class="n">1–15 days late</th><th class="n">Over 15 or unpaid</th><th class="n">Avg days late</th></tr></thead><tbody>
+   ${ms.slice().reverse().map(m=>{const l=L.filter(r=>r.month===m);if(l.length<MINSCORE)return `<tr><td>${esc(ym(m))}</td><td colspan="5" style="color:var(--mute)">Fewer than 3 reports, hidden</td></tr>`;const b=l.filter(bad);return `<tr><td>${esc(ym(m))}</td><td class="n">${l.length}</td><td class="n">${l.length-b.length}</td><td class="n">${l.filter(r=>sev(r)===1).length}</td><td class="n">${l.filter(r=>sev(r)===2).length}</td><td class="n">${b.length?Math.round(b.reduce((a,r)=>a+r.days,0)/b.length):'–'}</td></tr>`}).join('')}
+   </tbody></table></div></div></div></section>`;
+  chart('c-mix',el=>bars(el,ms.filter(m=>L.filter(r=>r.month===m).length>=MINSCORE).map(m=>{const l=L.filter(r=>r.month===m),x=[0,1,2].map(s=>l.filter(r=>sev(r)===s).length);return {label:mon(m),segs:[{v:x[0],c:C.on},{v:x[1],c:C.mid},{v:x[2],c:C.bad}],top:l.length,tip:`<b>${esc(ym(m))}</b><br>${x[0]} on time · ${x[1]} 1–15 days late · ${x[2]} over 15 or unpaid`}}),{}));
+ }
+ if(cur==='alarms'){
+  const st=a=>{const rp=replies[EK+'|'+a.m];return rp?(rp.done?3:2):1};
+  v.innerHTML=`<section class="alt"><div class="wrap">
+   ${banner('img/handshake.jpg','Two people shaking hands across a desk','50% 45%',A.length?`${A.length} alarm${A.length>1?'s':''} raised by your workers`:'No alarms raised','Reply with a payment date and settle it directly with your workers.')}
+   <p class="sub">An alarm goes off when 5 or more of your workers report late or missing pay for the same month. Fair Wage Watch then writes one anonymous alert that workers can send to MOHRE. Reply here to tell them when they will be paid. Workers see your reply in the app.</p>
+   ${A.length?A.map(a=>{const k=EK+'|'+a.m,rp=replies[k],s=st(a);return `<div class="alarm" data-k="${esc(k)}">
+    <div class="top"><div><h3 style="margin:0">Salary for ${esc(ym(a.m))}</h3><p class="sub">${a.n} workers report late or missing pay · ${a.un} over 15 days or unpaid · average ${Math.round(a.avg)} days late, longest ${a.max}</p></div>
+     <span class="chip ${s===1?'on':s===2?'mid':'ok'}">${s===1?'Waiting for your reply':s===2?'Replied, workers to confirm':'Resolved'}</span></div>
+    <div class="steps"><div class="done">Workers reported</div><div class="done">Alert ready for MOHRE</div><div class="${s>=2?'done':'now'}">Your reply</div><div class="${s===3?'done':s===2?'now':''}">Workers confirm paid</div></div>
+    ${rp?`<div class="quote"><b>Your reply, ${esc(rp.when)}:</b> pay on ${esc(rp.date)}. ${esc(rp.msg)}</div>${rp.done?'':`<div class="btns" style="margin:0"><button class="btn ghost" data-act="done">Mark as paid</button></div>`}`:
+    `<form class="reply" data-act="reply"><div><label for="d-${esc(a.m)}">Workers will be paid on</label><input id="d-${esc(a.m)}" type="date" required value="${new Date(Date.now()+5*864e5).toLocaleDateString('en-CA')}"></div><div><label for="m-${esc(a.m)}">Message to workers</label><input id="m-${esc(a.m)}" maxlength="200" value="This salary will be paid in full through WPS, including the late days."></div><div class="full"><button class="btn" type="submit">Send reply</button></div></form>`}
+   </div>`}).join(''):`<div class="okbox">Your workers have not raised an alarm. Alarms appear here when 5 or more report late pay for the same month.</div>`}
+  </div></section>`;
+  v.onsubmit=async e=>{const f=e.target.closest('form[data-act=reply]');if(!f)return;e.preventDefault();const k=f.closest('.alarm').dataset.k,i=f.querySelectorAll('input'),m=k.slice(k.lastIndexOf('|')+1);
+   if(!i[0].value){toast('Pick a payment date');return}
+   const val={date:new Date(i[0].value+'T00:00').toLocaleDateString('en',{day:'numeric',month:'long',year:'numeric'}),msg:i[1].value.slice(0,200),done:false};
+   if(S.demo){replies[k]={...val,when:new Date().toLocaleDateString('en',{day:'numeric',month:'short'})};show();toast('Reply sent to workers (demo)');return}
+   try{await D.setReply(EK,m,val);toast('Reply sent. Workers see it in the app.')}catch(err){toast('Could not send the reply. Try again.')}};
+  v.onclick=async e=>{const b=e.target.closest('[data-act=done]');if(!b)return;const k=b.closest('.alarm').dataset.k,m=k.slice(k.lastIndexOf('|')+1);
+   if(S.demo){replies[k].done=true;show();toast('Marked as resolved');return}
+   try{await D.setReply(EK,m,{...replies[k],done:true});toast('Marked as paid')}catch(err){toast('Could not save that. Try again.')}};
+ }
+ if(cur==='badge'){
+  const recent=ms.slice(-6);
+  const req=[['Grade A overall, and no month below 85 points',G==='A'&&recent.every(m=>{const s=score(L.filter(r=>r.month===m));return s==null||s>=85}),`Now ${G||'–'} (${sc??'–'})`],
+   ['At least 85% paid on time every month',recent.every(m=>mr(m)>=RULE),`${recent.filter(m=>mr(m)>=RULE).length} of ${recent.length} months`],
+   ['No alarm left without a reply',open.length===0,open.length?`${open.length} open`:'None open'],
+   ['At least 20 worker reports',L.length>=20,`${L.length} reports`]];
+  const elig=req.every(x=>x[1]);
+  v.innerHTML=`<section><div class="wrap">
+   ${banner('img/towers.jpg','Glass towers and cranes rising against a cloudy sky','65% 50%',elig?'You qualify for Fair Pay Verified':'Not yet eligible for Fair Pay Verified','A badge your workers earn for you, checked every month from their own reports.')}
+   <p class="sub">The badge tells recruits, clients and main contractors that your workers, not you, say you pay on time. It costs AED 3,000 a year and is checked again every month. It is removed if you fall below the requirements.</p>
+   <div class="g2">
+    <div class="panel"><h3>Requirements, last 6 months</h3>${req.map(([l,okk,n])=>`<div class="req"><span class="dot" style="background:${okk?C.on:C.bad}">${okk?'✓':'!'}</span><span>${esc(l)}</span><span class="sample" style="margin:0">${esc(n)}</span></div>`).join('')}
+     <div class="btns" style="margin-top:18px"><button class="btn" id="apply"${elig?'':' disabled'}>Apply for the badge, AED 3,000 a year</button></div>
+     ${elig?'':'<p class="sample">Meet every requirement to apply. Paying on the 1st and replying to alarms are the fastest ways to improve.</p>'}</div>
+    <div class="panel" style="background:var(--s8);color:#fff"><p style="font-size:14px;color:#bcd7db;margin:0 0 10px">How the badge appears</p>
+     <div style="display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.1);border-radius:18px;padding:18px">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="24" fill="none" stroke="#0f4c5c" stroke-width="3"/><path d="M21 33l7 7 15-16" fill="none" stroke="#e4572e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b style="font:800 20px var(--hd)">Fair Pay Verified</b><p style="color:#d9ecef;font-size:14px">${esc(c[0])} · checked monthly from workers' reports</p></div></div>
+     <p style="color:#d9ecef;margin-top:16px;font-size:15px">Shown on the company's page in the worker app, on job adverts and on site boards with a QR code anyone can scan to check it is current.</p></div>
+   </div></div></section>`;
+  $('#apply').onclick=()=>toast('Application noted. The Ajr team will be in touch.');
+ }
+}
+
+function parView(cur){
+ const ms=months(),last=ms[ms.length-1],prev=ms[ms.length-2],A=allAlarms(),lastBad=R.filter(r=>r.month===last&&bad(r)).length,prevBad=prev?R.filter(r=>r.month===prev&&bad(r)).length:0;
+ const top=topAreas(),badN=R.filter(bad).length,o=S.demo?ORGS[S.org]:[S.name,S.role||'Partner'];
+ const G=groups(),below=G.filter(g=>{const l=g.list.filter(r=>r.month===last);return l.length>=MINSCORE&&rate(l)<RULE}).length;
+ head(o[0],top.length?`${top[0][0]} has ${Math.round(top[0][1]/Math.max(1,badN)*100)}% of all late pay reports`:'No late pay reported yet','All employers, all areas. Reports are anonymous and grouped, so no worker can be identified.',
+  [[fmt(R.length),'anonymous pay reports'],[fmt(lastBad),`late or unpaid for ${last?ym(last):'–'}${prev?` (${lastBad>=prevBad?'+':''}${lastBad-prevBad} on ${mon(prev)})`:''}`],[fmt(A.length),'alarms raised','hot'],[`${below} of ${G.length}`,`employers below 85% on time in ${last?mon(last):'–'}`]]);
+ const v=$('#view');
+ if(cur==='p-overview'){
+  v.innerHTML=`<section><div class="wrap">
+   <h2>Late and unpaid salaries by month</h2>
+   <p class="sub">Every anonymous report, by the month the salary was for. Since 1 June 2026 any salary paid after the 1st of the month counts as delayed.</p>
+   <div class="g2">
+    <div class="panel"><h3>Reports by status</h3><div class="chart" id="c-trend" data-label="Pay reports per month by status"></div>
+     <div class="legend"><span><i style="background:var(--s16)"></i>Paid on time</span><span><i style="background:var(--s8)"></i>1 to 15 days late</span><span><i style="background:var(--s10)"></i>Over 15 days or unpaid</span></div>
+     <p class="sample">The figure above each bar is the share paid on time.</p></div>
+    <div class="panel"><h3>Where late pay is reported</h3><p class="sample" style="margin:0">Late or unpaid reports by work area. Select one to see its alarms.</p><div class="rows" id="areas"></div></div>
+   </div>
+   <div class="panel" style="margin-top:20px"><label style="display:flex;gap:10px;align-items:center;margin:0;color:var(--ink);font-size:16px"><input type="checkbox" id="smp" style="width:22px;min-height:22px"${showSample?' checked':''}> Include the made-up sample companies</label><p class="sample">Untick to see only live reports sent from the worker app (${fmt(LIVE.length)} so far).</p></div>
+  </div></section>`;
+  chart('c-trend',el=>bars(el,ms.map(m=>{const l=R.filter(r=>r.month===m),x=[0,1,2].map(s=>l.filter(r=>sev(r)===s).length);return {label:mon(m),segs:[{v:x[0],c:C.on},{v:x[1],c:C.mid},{v:x[2],c:C.bad}],top:Math.round(x[0]/l.length*100)+'%',tip:`<b>${esc(ym(m))}</b><br>${x[0]} on time · ${x[1]} 1–15 days late · ${x[2]} over 15 or unpaid`}}),{}));
+  const mx=Math.max(1,...top.map(x=>x[1])),tot=badN||1;
+  $('#areas').innerHTML=top.map(([k,n])=>`<button class="r" data-a="${esc(k)}"><span>${esc(k)}</span><span class="track"><i style="width:${n/mx*100}%;background:${n/mx>.6?C.bad:C.mid}"></i></span><span class="n">${n} · ${Math.round(n/tot*100)}%</span></button>`).join('')||'<p class="sample">No late pay reported.</p>';
+  $('#areas').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;area=b.dataset.a;location.hash='p-alarms'};
+  $('#smp').onchange=e=>{showSample=e.target.checked;put('fwb.sample',showSample);build();show()};
+ }
+ if(cur==='p-alarms'){
+  const areasA=[...new Set(A.map(x=>x.area))],nx={better:['ok','Mostly paid on time'],mixed:['mid','Still some late'],worse:['on','Still late'],wait:['mid','Waiting for reports']};
+  v.innerHTML=`<section class="alt"><div class="wrap">
+   <h2>Alarms raised by workers</h2>
+   <p class="sub">An alarm goes off when 5 or more workers at one company report late or missing pay for the same month. Employers reply in their portal. The last column shows whether pay improved the next month.</p>
+   <div class="filter" id="filter"></div>
+   <div class="panel" style="margin-top:16px;padding-block:8px"><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Area</th><th>Salary for</th><th class="n">Workers</th><th class="n">Avg days late</th><th>Employer reply</th><th>Next month</th></tr></thead><tbody id="atable"></tbody></table></div></div>
+  </div></section>`;
+  const draw=()=>{const L=A.filter(x=>!area||x.area===area);
+   $('#filter').innerHTML=[null,...areasA].map(k=>`<button class="pill" data-a="${k==null?'':esc(k)}" aria-pressed="${area===k}">${k==null?'All areas':esc(k)}</button>`).join('');
+   $('#atable').innerHTML=L.map(x=>{const rp=replies[x.k+'|'+x.m];return `<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.area)}</td><td>${esc(ym(x.m))}</td><td class="n">${x.n}</td><td class="n">${Math.round(x.avg)}</td><td>${rp?`<span class="chip ${rp.done?'ok':'mid'}">${rp.done?'Resolved':'Pay promised '+esc(rp.date)}</span>`:'<span class="chip mid">No reply</span>'}</td><td><span class="chip ${nx[x.next][0]}">${nx[x.next][1]}</span></td></tr>`}).join('')||`<tr><td colspan="7" class="sample">No alarms${area?' in '+esc(area):''}.</td></tr>`};
+  draw();$('#filter').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;area=b.dataset.a||null;draw()};
+ }
+ if(cur==='p-employers'){
+  const E=G.map(g=>{const l=g.list.filter(r=>r.month===last);return {...g,sc:score(g.list),lr:l.length>=MINSCORE?rate(l):null,n:g.list.length}});
+  const cnt={A:0,B:0,C:0,D:0};E.forEach(x=>{if(x.sc!=null)cnt[grade(x.sc)]++});const graded=E.filter(x=>x.sc!=null).length,lab={A:'85 and up',B:'70 to 84',C:'50 to 69',D:'below 50'};
+  v.innerHTML=`<section><div class="wrap">
+   <h2>Employer grades and the 85% rule</h2>
+   <p class="sub">Grades use all reports: on time counts in full, up to 15 days late counts half, longer or unpaid counts zero. A company needs 3 reports for a grade. The last column checks the latest month against MOHRE's 85% rule.</p>
+   <div class="g2">
+    <div class="panel"><h3>How employers are graded</h3><div class="grades">${Object.keys(cnt).map(k=>`<div class="gr" style="background:${GC[k]}"><b>${cnt[k]}</b><span>Grade ${k}</span><small>${lab[k]}</small></div>`).join('')}</div>
+     <p class="sample" style="margin-top:14px">${graded} employers graded. ${graded?Math.round((cnt.C+cnt.D)/graded*100)+'% score C or D.':''}</p></div>
+    <div class="panel"><label for="es">Search employers</label><input id="es" type="search" value="${esc(esearch)}"><div class="rows" id="emps"></div></div>
+   </div>
+   <div class="panel" style="margin-top:20px;padding-block:8px"><div class="scroll"><table class="stack"><thead><tr><th>Employer</th><th>Sector</th><th>Area</th><th class="n">Reports</th><th class="n">Grade</th><th class="n">On time, ${esc(last?mon(last):'')}</th></tr></thead><tbody id="etable"></tbody></table></div></div>
+  </div></section>`;
+  const draw=()=>{const q=norm(esearch),L=E.filter(x=>!q||norm(x.name).includes(q)).sort((a,b)=>(a.sc??999)-(b.sc??999));
+   $('#emps').innerHTML=L.filter(x=>x.sc!=null).map(x=>{const g=grade(x.sc);return `<div class="r"><span>${esc(x.name.replace(/^Sample /,''))}</span><span class="track"><i style="width:${x.sc}%;background:${GC[g]}"></i></span><span class="n"><b style="color:var(--ink)">${g}</b> · ${x.sc}</span></div>`}).join('')||'<p class="sample">No employers found.</p>';
+   $('#etable').innerHTML=L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.sector||'')}</td><td>${esc(x.area||'')}</td><td class="n">${x.n}</td><td class="n">${x.sc!=null?grade(x.sc)+' · '+x.sc:'Needs more'}</td><td class="n">${x.lr==null?'–':`<span class="chip ${x.lr>=RULE?'ok':'on'}">${Math.round(x.lr*100)}%</span>`}</td></tr>`).join('')};
+  draw();$('#es').oninput=e=>{esearch=e.target.value;draw()};
+ }
+ if(cur==='p-programme'){
+  const t0=new Date(PILOT.start+'T00:00'),t1=new Date(PILOT.end+'T00:00'),now=new Date(PILOT.asof+'T00:00'),f=Math.min(1,Math.max(0,(now-t0)/(t1-t0)));
+  const cm=Math.max(...CHAN.map(c=>c[1])),ct=CHAN.reduce((a,c)=>a+c[1],0);
+  const rt=REV.reduce((a,x)=>a+x[1],0),cs=COST.reduce((a,x)=>a+x[1],0),mx=Math.max(...REV.map(x=>x[1]),...COST.map(x=>x[1]));
+  const row=col=>([k,n])=>`<div class="r" style="grid-template-columns:minmax(0,1fr)"><span style="display:flex;justify-content:space-between;gap:10px"><span>${esc(k)}</span><span class="n" style="color:var(--ink);font-weight:600">${fmt(n)}</span></span><span class="track"><i style="width:${n/mx*100}%;background:${col}"></i></span></div>`;
+  v.innerHTML=`<section class="alt"><div class="wrap">
+   <h2>Pilot progress against the SMART goal</h2>
+   <p class="sub">By March 2027, 100 migrant workers in Dubai sign up, 50 track their pay every month and 20 who are paid late get a ready-to-send report for MOHRE.</p>
+   <div class="g2">
+    <div class="panel"><h3>Workers reached</h3><div class="goal">${PILOT.goals.map(([l,n,g])=>{const on=n>=g*f;return `<div><div class="top"><span>${esc(l)}</span><span><b>${n}</b> of ${g}</span></div><div class="track"><i style="width:${Math.min(100,n/g*100)}%;background:${on?C.on:C.bad}"></i><span class="mk" style="left:${f*100}%"></span></div><p class="sample">${on?'On track':'Behind'}: ${Math.round(n/g*100)}% done with ${Math.round(f*100)}% of the pilot gone.</p></div>`}).join('')}</div>
+     <p class="sample">The line on each bar is where the pilot should be by now to finish on time.</p></div>
+    <div class="panel"><h3>Where sign-ups came from</h3><div class="rows">${CHAN.map(([k,n])=>`<div class="r" style="grid-template-columns:minmax(0,1fr)"><span>${esc(k)}</span><span style="display:grid;grid-template-columns:minmax(0,1fr) 5.5em;gap:12px;align-items:center"><span class="track"><i style="width:${n/cm*100}%;background:${C.mid}"></i></span><span class="n">${n} · ${Math.round(n/ct*100)}%</span></span></div>`).join('')}</div>
+     <p class="sample">Sample figures for a pilot from December 2026 to March 2027.</p></div>
+   </div></div></section>
+   <section><div class="wrap">
+   <h2>Business model: free for workers, paid by partners</h2>
+   <p class="sub">Year 1 plan from our business model canvas. Workers never pay. Revenue comes from CSR sponsors, grants, employers who earn the Fair Pay Verified badge, and anonymous wage-trend reports for NGOs and government.</p>
+   <div class="g2">
+    <div class="panel"><h3>Revenue streams, year 1 (AED)</h3><div class="rows">${REV.map(row(C.on)).join('')}</div><p class="sample">Total AED ${fmt(rt)}. ${Math.round(REV[0][1]/rt*100)}% from CSR sponsors.</p></div>
+    <div class="panel"><h3>Cost structure, year 1 (AED)</h3><div class="rows">${COST.map(row(C.bad)).join('')}</div><p class="sample">Total AED ${fmt(cs)}. Kept low with free tools and volunteer translators.</p></div>
+   </div>
+   <div class="panel" style="margin-top:20px"><div class="net">${[[`AED ${fmt(rt)}`,'revenue, year 1'],[`AED ${fmt(cs)}`,'costs, year 1'],[`AED ${fmt(rt-cs)}`,'surplus, reinvested in outreach'],[`AED ${fmt(cs/WORKERS_Y1)}`,`cost per worker (${fmt(WORKERS_Y1)} in year 1)`],['AED 0','cost to every worker']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div>
+   <p class="sample">Team estimates for 2027, not actual results. Badge: AED 3,000 a year per employer that qualifies.</p>
+  </div></section>`;
+ }
+}
+
+let seen=-1,pend=false;
+const busy=()=>{const a=document.activeElement;return a&&$('#view').contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)};
+const refresh=()=>{if(!S)return;if(busy()){pend=true;return}pend=false;const y=scrollY;show();scrollTo(0,y)};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!busy())refresh()},50));
+if(D){
+ D.watchReports((list,err)=>{if(!list)return;liveOK=true;const grew=seen>=0&&list.length>seen;seen=list.length;LIVE=list;build();refresh();if(grew&&S)toast('New anonymous report from a worker')});
+ D.watchReplies(o=>{if(!o)return;replies={...o};refresh()});
+ if(!S)D.me().then(a=>{if(a&&!S)enter({...a,demo:false})}).catch(()=>{});
+}
+show();
+}
+</script>
+</body>
+</html>
