@@ -141,6 +141,10 @@ footer p{margin:0 0 8px}
 .co{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .co .track{height:14px}
 .grade{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;color:#fff;font:800 22px Archivo,sans-serif}
+.happy{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:2px 9px 2px 6px;border-radius:99px;background:var(--s16);color:#fff;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.happy svg{flex:none}
+.job{display:grid;gap:10px}.job h3{margin:0}.job .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;color:var(--mute)}.job .meta b{color:var(--ink)}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
 .demo{font-size:12px;font-weight:600;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px}
 .alarm{background:var(--s10);color:#fff}
 @media(max-width:600px){#alist .co{grid-template-columns:1fr}}
@@ -316,7 +320,7 @@ nav .navlogo img{height:26px;width:auto}
 </div></section>
 <nav><div class="wrap">
  <button type="button" class="navlogo" aria-label="Ajr, back to top" onclick="scrollTo({top:0,behavior:'smooth'})"><img src="img/logo.png" alt="" width="801" height="474"></button>
- <a href="#wages" data-i="nav_wages"></a><a href="#rights" data-i="nav_rights"></a><a href="#alarm">Late pay alarm</a><a href="#employers">Employer scores</a><a href="#report" data-i="nav_report"></a><a href="#cases" data-i="nav_cases"></a><a href="#project">Our project</a><a href="business/">For employers</a>
+ <a href="#wages" data-i="nav_wages"></a><a href="#rights" data-i="nav_rights"></a><a href="#alarm">Late pay alarm</a><a href="#employers">Employer scores</a><a href="#jobs">Jobs</a><a href="#report" data-i="nav_report"></a><a href="#cases" data-i="nav_cases"></a><a href="#project">Our project</a><a href="business/">For employers</a>
 </div></nav>
 
 <main>
@@ -525,6 +529,7 @@ nav .navlogo img{height:26px;width:auto}
     <div><label for="aarea">Work area (optional)</label><input id="aarea" maxlength="40" placeholder="Al Quoz"></div>
    </div>
    <div><label for="asector">Sector</label><select id="asector"><option>Construction</option><option>Cleaning and facilities</option><option>Domestic work</option><option>Delivery and transport</option><option>Hospitality and catering</option><option>Security</option><option>Retail</option><option>Manufacturing</option><option>Other</option></select></div>
+   <div><label for="ahappy">Would you recommend this company to a friend?</label><select id="ahappy"><option value="">Prefer not to say</option><option value="yes">Yes</option><option value="no">No</option></select></div>
    <button type="submit">Add anonymously</button>
    <p class="note" id="amode" style="margin:0"></p>
   </form>
@@ -560,6 +565,22 @@ nav .navlogo img{height:26px;width:auto}
  </div>
  <div id="elist"></div>
  <p class="note" id="enote" style="margin:0"></p>
+</div></section>
+
+<!-- JOBS -->
+<section id="v-jobs" class="band" hidden><div class="wrap grid" style="gap:24px">
+ <div class="rhead">
+  <div><h2 style="margin:0">Find a job with an employer who pays on time</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Every job shows the company's pay-on-time grade from workers' own reports. Apply in one step, and the company calls you.</p>
+   <div class="warn" style="margin-top:14px"><b>Always free for workers.</b> Ajr never asks workers for money. Under UAE law (Federal Decree-Law 33 of 2021, Article 6), the employer pays all recruitment costs. Never pay anyone to get a job, and report anyone who asks.</div></div>
+  <img src="img/build.jpg" alt="Construction workers on a building site" loading="lazy">
+ </div>
+ <div class="row" style="align-items:end">
+  <div style="flex:1 1 260px"><label for="jsearch">Search jobs, companies or areas</label><input id="jsearch" type="search"></div>
+  <div style="flex:0 1 240px"><label for="jsector">Sector</label><select id="jsector"><option value="">All sectors</option><option>Construction</option><option>Cleaning and facilities</option><option>Domestic work</option><option>Delivery and transport</option><option>Hospitality and catering</option><option>Security</option><option>Retail</option><option>Manufacturing</option><option>Other</option></select></div>
+ </div>
+ <div class="jobs" id="jlist"></div>
+ <p class="note" id="jnote" style="margin:0"></p>
 </div></section>
 
 <!-- PROJECT -->
@@ -647,6 +668,8 @@ nav .navlogo img{height:26px;width:auto}
    <div class="org"><div><b>Case tracker:</b> follow each report until it is resolved.</div><a class="open" href="#cases">Open</a></div>
    <div class="org"><div><b>Late pay alarm:</b> workers report late pay anonymously; at 5 reports for one company, the app writes one combined alert for MOHRE, so no single worker is exposed.</div><a class="open" href="#alarm">Open</a></div>
    <div class="org"><div><b>Employer scores:</b> a "pays on time" grade for each company, built from real pay reports, like Glassdoor for wages.</div><a class="open" href="#employers">Open</a></div>
+   <div class="org"><div><b>Happy Place to Work:</b> a tag companies can only earn from workers' own reports: on-time pay three months running, no alarms, and most workers saying they would recommend it.</div><a class="open" href="#employers">Open</a></div>
+   <div class="org"><div><b>Jobs:</b> workers apply free to jobs that show each employer's pay grade. The employer pays a fee only when a hire succeeds; workers never pay, as UAE law requires.</div><a class="open" href="#jobs">Open</a></div>
    <div class="org"><div><b>Real living wage for migrants:</b> adds Dubai costs, the family back home, transfer fees and recruitment debt.</div><a class="open" href="#remit">Open</a></div>
    <div class="org"><div><b>Languages and voice:</b> Hindi, Urdu, Malayalam, Bengali and Tagalog, with voice input for workers who can't read easily.</div><span class="kind" style="margin:0">Planned</span></div>
    <div class="org"><div><b>WhatsApp bot and QR pay card</b> for labour accommodation, for workers without smartphones or data.</div><span class="kind" style="margin:0">Planned</span></div>
@@ -890,19 +913,20 @@ function remit(){
 MF.forEach(k=>{$('#m'+k).addEventListener('input',e=>{rm[k]=e.target.value;put('fww.remit',rm);wages()});});
 
 // shared anonymous pay reports: late pay alarm and employer scores
+const HAPPY='<span class="happy" title="Earned from workers\' own reports"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5.6" cy="6.4" r="1" fill="currentColor"/><circle cx="10.4" cy="6.4" r="1" fill="currentColor"/><path d="M5 9.6c1.6 2 4.4 2 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Happy Place to Work</span>';
 const ALARM=5,MINSCORE=3,STS={unpaid:'Not paid yet',late:'Paid late',ontime:'Paid on time'};
 const norm=n=>String(n||'').toLowerCase().replace(/[.,'’"()]/g,' ').replace(/\b(llc|l l c|fze|fzco|co|company|ltd|est|establishment)\b/g,' ').replace(/\s+/g,' ').trim();
 const ym=m=>new Date(m+'-01T00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
 const DM=(()=>{const d=new Date();const f=k=>{const x=new Date(d.getFullYear(),d.getMonth()-k,1);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`};return [f(1),f(2),f(3),f(4)]})();
 const DEMO=[];
-const dm=(emp,area,sector,m,status,n,d)=>{for(let i=0;i<n;i++)DEMO.push({emp,area,sector,month:DM[m],status,days:status==='ontime'?0:d+i*4,demo:true})};
+const dm=(emp,area,sector,m,status,n,d)=>{for(let i=0;i<n;i++)DEMO.push({emp,area,sector,month:DM[m],status,days:status==='ontime'?0:d+i*4,happy:status==='ontime'?i%6!==5:i%4===3,demo:true})};
 dm('Sample Contracting LLC','Al Quoz','Construction',0,'unpaid',6,16);dm('Sample Contracting LLC','Al Quoz','Construction',1,'late',4,18);dm('Sample Contracting LLC','Jebel Ali','Construction',2,'late',2,9);dm('Sample Contracting LLC','Al Quoz','Construction',2,'ontime',2);
 dm('Sample Cleaning Services','Deira','Cleaning and facilities',0,'unpaid',3,20);dm('Sample Cleaning Services','Deira','Cleaning and facilities',1,'late',2,6);dm('Sample Cleaning Services','Deira','Cleaning and facilities',2,'ontime',3);
 dm('Sample Logistics','Al Qusais','Delivery and transport',0,'late',1,5);dm('Sample Logistics','Al Qusais','Delivery and transport',1,'ontime',4);dm('Sample Logistics','Al Qusais','Delivery and transport',2,'late',1,12);dm('Sample Logistics','Al Qusais','Delivery and transport',3,'ontime',3);
 dm('Sample Facilities Co','Business Bay','Security',0,'ontime',4);dm('Sample Facilities Co','Business Bay','Security',1,'ontime',5);dm('Sample Facilities Co','Business Bay','Security',2,'ontime',3);
 dm('Sample Catering','Al Barsha','Hospitality and catering',0,'late',2,25);
 let shared=[],mode='local',replies={},localR=get('fww.reports',[]),mine=get('fww.mine',[]);
-const okRep=r=>r&&typeof r.emp==='string'&&r.emp.trim()&&r.emp.length<=80&&/^\d{4}-\d{2}$/.test(r.month)&&STS[r.status]&&typeof r.days==='number'&&r.days>=0&&r.days<=365&&(r.area==null||(typeof r.area==='string'&&r.area.length<=40))&&(r.sector==null||(typeof r.sector==='string'&&r.sector.length<=40));
+const okRep=r=>r&&typeof r.emp==='string'&&r.emp.trim()&&r.emp.length<=80&&/^\d{4}-\d{2}$/.test(r.month)&&STS[r.status]&&typeof r.days==='number'&&r.days>=0&&r.days<=365&&(r.area==null||(typeof r.area==='string'&&r.area.length<=40))&&(r.sector==null||(typeof r.sector==='string'&&r.sector.length<=40))&&(r.happy==null||typeof r.happy==='boolean');
 const reps=()=>[...($('#ademo').checked?DEMO:[]),...(mode==='db'?shared:[]),...localR].filter(okRep);
 const bad=r=>r.status==='unpaid'||r.status==='late';
 const pts=r=>r.status==='ontime'?1:(r.status==='late'&&r.days<=15)?0.5:0;
@@ -951,7 +975,7 @@ $('#ademo').onchange=()=>{renderAlarm();renderEmployers()};
 $('#amonth').value=DM[0];
 $('#astatus').onchange=e=>{$('#adays').disabled=e.target.value==='ontime'};
 $('#aform').onsubmit=async e=>{e.preventDefault();
- const rec={emp:$('#aemp').value.trim().slice(0,80),month:$('#amonth').value,status:$('#astatus').value,days:$('#astatus').value==='ontime'?0:Math.min(365,Math.max(0,Math.round(+$('#adays').value||0))),area:$('#aarea').value.trim().slice(0,40),sector:$('#asector').value};
+ const rec={emp:$('#aemp').value.trim().slice(0,80),month:$('#amonth').value,status:$('#astatus').value,days:$('#astatus').value==='ontime'?0:Math.min(365,Math.max(0,Math.round(+$('#adays').value||0))),area:$('#aarea').value.trim().slice(0,40),sector:$('#asector').value,happy:$('#ahappy').value===''?null:$('#ahappy').value==='yes'};
  if(!okRep(rec))return toast('Enter the company name and month');
  const key=norm(rec.emp)+'|'+rec.month;
  if(mine.includes(key))return toast('You already reported this company for that month');
@@ -959,21 +983,21 @@ $('#aform').onsubmit=async e=>{e.preventDefault();
  if(mode==='db'&&window.AjrData){try{await AjrData.addReport(rec);ok=true}catch(err){toast('Could not share it; saved on this device instead')}}
  if(!ok){localR.push(rec);put('fww.reports',localR)}
  mine.push(key);put('fww.mine',mine);
- $('#aemp').value='';$('#aarea').value='';
+ $('#aemp').value='';$('#aarea').value='';$('#ahappy').value='';
  renderAlarm();renderEmployers();if(ok||mode!=='db')toast('Added anonymously');
 };
 function renderEmployers(){
  const q=norm($('#esearch').value),g=Object.values(grouped()).filter(x=>!q||norm(x.name).includes(q));
  const L=g.map(x=>{const n=x.list.length,sc=n>=MINSCORE?Math.round(x.list.reduce((a,r)=>a+pts(r),0)/n*100):null;
   const on=x.list.filter(r=>r.status==='ontime').length,late=x.list.filter(bad),avg=late.length?Math.round(late.reduce((a,r)=>a+r.days,0)/late.length):0;
-  return {...x,n,sc,on,late:late.length,avg,demo:x.list.every(r=>r.demo)}}).sort((a,b)=>(b.sc??-1)-(a.sc??-1)||b.n-a.n);
+  return {...x,n,sc,on,late:late.length,avg,demo:x.list.every(r=>r.demo),happy:!!(window.AjrData&&AjrData.happy(x.list).ok)}}).sort((a,b)=>(b.sc??-1)-(a.sc??-1)||b.n-a.n);
  const gr=s=>s==null?['–','var(--line)']:s>=85?['A','var(--s16)']:s>=70?['B','#3f7fa3']:s>=50?['C','var(--s8)']:['D','var(--s10)'];
  $('#elist').innerHTML=L.length?L.map(x=>{const [G,col]=gr(x.sc);return `<div class="co" style="grid-template-columns:auto minmax(0,1fr) auto">
   <span class="grade" style="background:${col};${x.sc==null?'color:var(--mute)':''}">${G}</span>
-  <div><b>${esc(x.name)}</b>${x.demo?'<span class="demo">demo</span>':''}<div class="small">${x.n} report${x.n>1?'s':''} · ${x.on} paid on time · ${x.late} late or unpaid${x.late?`, ${x.avg} days late on average`:''}</div>
+  <div><b>${esc(x.name)}</b>${x.happy?HAPPY:''}${x.demo?'<span class="demo">demo</span>':''}<div class="small">${x.n} report${x.n>1?'s':''} · ${x.on} paid on time · ${x.late} late or unpaid${x.late?`, ${x.avg} days late on average`:''}</div>
   ${x.sc!=null?`<div class="track" style="margin-top:8px"><i style="width:${x.sc}%;background:${col}"></i></div>`:''}</div>
   <div class="big" style="font-size:28px">${x.sc!=null?x.sc:'<span class="small">Needs '+(MINSCORE-x.n)+' more</span>'}</div></div>`}).join(''):'<div class="empty"><h3>No companies found</h3><p>Reports added under Late pay alarm appear here.</p></div>';
- $('#enote').textContent='Score out of 100. A: 85 and up, B: 70 to 84, C: 50 to 69, D: below 50. Companies marked demo are made-up examples for this demo. Turn them off under Late pay alarm.';
+ $('#enote').textContent='Happy Place to Work: earned only from workers\' own reports. '+(window.AjrData?AjrData.HAPPY_RULES.join('; ')+'. ':'')+'Score out of 100. A: 85 and up, B: 70 to 84, C: 50 to 69, D: below 50. Companies marked demo are made-up examples for this demo. Turn them off under Late pay alarm.';
 }
 $('#esearch').oninput=renderEmployers;
 {const D=window.AjrData;
@@ -982,14 +1006,38 @@ $('#esearch').oninput=renderEmployers;
   D.watchReplies(o=>{if(o){replies=o;renderAlarm()}})}
 }
 
-const VIEWS=['wages','rights','alarm','employers','report','cases','project'];
+
+let JOBS=[],applied=get('fww.applied',[]),openJob=null;
+function renderJobs(){
+ const q=norm($('#jsearch').value),sec=$('#jsector').value,g=grouped();
+ const gr=s=>s==null?['–','var(--line)']:s>=85?['A','var(--s16)']:s>=70?['B','#3f7fa3']:s>=50?['C','var(--s8)']:['D','var(--s10)'];
+ const L=JOBS.filter(j=>j.open&&(!sec||j.sector===sec)&&(!q||norm(j.title+' '+j.company+' '+(j.area||'')).includes(q)));
+ $('#jlist').innerHTML=L.length?L.map(j=>{const x=g[j.emp_key]||{list:[]},n=x.list.length,sc=n>=MINSCORE?Math.round(x.list.reduce((a,r)=>a+pts(r),0)/n*100):null,[G,col]=gr(sc),hp=window.AjrData&&AjrData.happy(x.list).ok,done=applied.includes(j.id);
+  return `<div class="panel job" data-j="${esc(j.id)}">
+   <div style="display:flex;gap:12px;align-items:center"><span class="grade" style="background:${col};${sc==null?'color:var(--mute)':''}" title="Pays-on-time grade">${G}</span><div><h3>${esc(j.title)}</h3><div class="small"><b>${esc(j.company)}</b>${hp?HAPPY:''}</div></div></div>
+   <div class="meta"><span><b>AED ${esc(Number(j.salary).toLocaleString('en'))}</b> a month</span>${j.housing?'<span>Housing included</span>':''}<span>${esc(j.area||'Dubai')}</span><span>${esc(j.sector||'')}</span><span>${j.positions} place${j.positions>1?'s':''}</span></div>
+   ${j.details?`<p class="small" style="margin:0">${esc(j.details)}</p>`:''}
+   <p class="note" style="margin:0">${sc==null?'Not enough worker reports for a grade yet.':`Grade ${G}: ${sc} out of 100 from ${n} worker report${n>1?'s':''}.`}</p>
+   ${done?'<p style="margin:0;font-weight:600;color:var(--s16)">Applied. The company will call you.</p>':openJob===j.id?`<form class="grid jform" style="gap:10px"><div class="row"><div><label for="jn">Your name</label><input id="jn" maxlength="60" required autocomplete="name"></div><div><label for="jp">Phone or WhatsApp</label><input id="jp" type="tel" maxlength="20" required placeholder="+971 50 123 4567" autocomplete="tel"></div></div><div class="row"><div><label for="jl">Languages</label><input id="jl" maxlength="60" placeholder="Hindi, English"></div><div><label for="je">Experience</label><input id="je" maxlength="200" placeholder="3 years as a mason"></div></div><p class="note" style="margin:0">Only this company sees your name and phone. Your pay reports stay anonymous and are never linked to this.</p><div class="row"><button type="submit" style="flex:0 0 auto">Send application</button><button type="button" class="alt" data-cancel style="flex:0 0 auto">Cancel</button></div></form>`:`<div><button type="button" data-apply>Apply for free</button></div>`}
+  </div>`}).join(''):'<div class="empty" style="grid-column:1/-1"><h3>No jobs yet</h3><p>Employers post jobs from the Ajr business portal. New jobs appear here straight away.</p></div>';
+ $('#jnote').textContent='Grades come from anonymous pay reports, not from the employer. Jobs are posted by employers with an Ajr account.';
+}
+$('#jsearch').oninput=renderJobs;$('#jsector').onchange=renderJobs;
+$('#jlist').addEventListener('click',e=>{const c=e.target.closest('.job');if(!c)return;if(e.target.closest('[data-apply]')){openJob=c.dataset.j;renderJobs();const f=$('#jn');f&&f.focus()}else if(e.target.closest('[data-cancel]')){openJob=null;renderJobs()}});
+$('#jlist').addEventListener('submit',async e=>{e.preventDefault();const c=e.target.closest('.job'),j=JOBS.find(x=>x.id===c.dataset.j);if(!j||!window.AjrData)return;
+ const b=e.target.querySelector('button[type=submit]');b.disabled=true;
+ try{await AjrData.apply(j,{name:$('#jn').value,phone:$('#jp').value,langs:$('#jl').value,experience:$('#je').value});applied.push(j.id);put('fww.applied',applied);openJob=null;renderJobs();toast('Application sent. The company will call you.')}
+ catch(err){b.disabled=false;toast(err&&err.message&&/name|phone/i.test(err.message)?err.message:'Could not send it. Try again.')}});
+setTimeout(()=>{if(window.AjrData)AjrData.watchJobs(l=>{if(l){JOBS=l;if(view()==='jobs'&&!openJob)renderJobs()}})},0);
+
+const VIEWS=['wages','rights','alarm','employers','jobs','report','cases','project'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'wages'}
 function route(){const v=view();
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='rights')rights();
  if(v==='report'){if(rc!==st.c&&!route.touched){rc=st.c;$('#rcountry').value=rc;dirs()}report()}
  if(v==='cases')renderCases();
- if(v==='alarm')renderAlarm();if(v==='employers')renderEmployers();}
+ if(v==='alarm')renderAlarm();if(v==='employers')renderEmployers();if(v==='jobs')renderJobs();}
 
 function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=L==='ur'?'rtl':'ltr';

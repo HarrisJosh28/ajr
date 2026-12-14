@@ -170,6 +170,12 @@ button.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .reply .full{grid-column:1/-1}
 @media(max-width:600px){.reply{grid-template-columns:1fr}}
 .quote{border-left:3px solid var(--s8);padding:4px 0 4px 14px}
+.happy{display:inline-flex;align-items:center;gap:5px;font:700 12px Inter,system-ui,sans-serif;padding:3px 10px 3px 7px;border-radius:99px;background:var(--s16);color:#fff;white-space:nowrap;vertical-align:3px;margin-left:8px;letter-spacing:0}
+.job{display:grid;gap:12px;padding:clamp(18px,2.6vw,28px);border-radius:22px;background:var(--card);box-shadow:var(--sh);margin-top:16px}
+.jform{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.jform .full{grid-column:1/-1}
+.apps{display:grid;gap:0}.apps .a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.apps .b{display:flex;flex-wrap:wrap;gap:6px}.apps .b button{min-height:40px;padding:6px 14px;font-size:14px}
+.btn.on{background:var(--s16)}
 .req{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .req .dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px}
 details{margin-top:24px;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:0 clamp(18px,2.6vw,30px)}
@@ -287,13 +293,14 @@ const COS=[
 const SAMPLE=[];
 COS.forEach(([emp,area,sector,,n,rt])=>MONTHS.forEach((month,i)=>{
  const tot=Math.max(1,Math.round(n*GROW[i])),b=Math.round(tot*rt[i]);
- for(let k=0;k<tot;k++){if(k<b){const days=Math.round(3+rnd()*42);SAMPLE.push({emp,area,sector,month,status:days>30?'unpaid':'late',days})}else SAMPLE.push({emp,area,sector,month,status:'ontime',days:0})}
+ for(let k=0;k<tot;k++){if(k<b){const days=Math.round(3+rnd()*42);SAMPLE.push({emp,area,sector,month,status:days>30?'unpaid':'late',days,happy:k%4===0})}else SAMPLE.push({emp,area,sector,month,status:'ontime',days:0,happy:k%8!==7})}
 }));
 const ORGS=[['Labour inspection team (demo)','Inspector'],['Worker welfare NGO (demo)','NGO caseworker'],['Embassy labour desk (demo)','Labour attaché']];
 
 const PILOT={start:'2026-12-01',end:'2027-03-31',asof:'2027-02-15',goals:[['Workers signed up',72,100],['Track pay 3 months or more',38,50],['Reports drafted for MOHRE',14,20]]};
 const CHAN=[['QR posters in labour accommodation',29],['NGO and community workshops',18],['WhatsApp referrals from workers',14],['Embassy help desks',11]];
-const REV=[['CSR sponsorships',60000],['Innovation grants',40000],['Fair Pay Verified badge (10 employers)',30000],['Wage-trend reports for NGOs and government (4)',20000]];
+const FEE=500;
+const REV=[['CSR sponsorships',60000],['Innovation grants',40000],['Fair Pay Verified badge (10 employers)',30000],['Hiring fees paid by employers (60 hires × AED 500)',30000],['Wage-trend reports for NGOs and government (4)',20000]];
 const COST=[['Outreach: posters, QR cards, ambassadors',30000],['Hosting and development',24000],['Translation into 5+ languages',18000],['Marketing in workers’ languages',16000],['Labour-law checks',12000]];
 const WORKERS_Y1=1500;
 
@@ -370,13 +377,17 @@ $('#lform').onsubmit=async e=>{e.preventDefault();const err=m=>$('#lerr').textCo
   }else{const a=await D.signIn(mail,pw);if(!a)return err('No Ajr profile found for this login.');enter({...a,demo:false})}
  }catch(x){const m=String(x&&x.message||x);err(/Database error saving new user/i.test(m)?'That invite code is not right.':/already registered|already exists/i.test(m)?'An account with this email already exists. Sign in instead.':m)}
  finally{$('#lgo').disabled=false}};
-$('#out').onclick=async()=>{if(S&&!S.demo&&D)try{await D.signOut()}catch(e){}S=null;try{sessionStorage.removeItem('fwb.session')}catch(e){}history.replaceState(null,'',location.pathname+location.search);show()};
+$('#out').onclick=async()=>{appsFor=null;APPS=[];if(S&&!S.demo&&D)try{await D.signOut()}catch(e){}S=null;try{sessionStorage.removeItem('fwb.session')}catch(e){}history.replaceState(null,'',location.pathname+location.search);show()};
 setKind(kind);
 
-const EV=[['overview','Overview'],['reports','Worker reports'],['alarms','Alarms and replies'],['badge','Fair Pay Verified']];
+const EV=[['overview','Overview'],['reports','Worker reports'],['alarms','Alarms and replies'],['jobs','Jobs and hiring'],['badge','Fair Pay Verified']];
+const HAPPY='<span class="happy"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5.6" cy="6.4" r="1" fill="currentColor"/><circle cx="10.4" cy="6.4" r="1" fill="currentColor"/><path d="M5 9.6c1.6 2 4.4 2 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Happy Place to Work</span>';
+const happyOf=l=>D?D.happy(l):{ok:false,checks:[false,false,false,false],rec:null,n:0,answered:0};
+let JOBS=[],APPS=[],appsFor=null;
 const PV=[['p-overview','Overview'],['p-alarms','Alarms'],['p-employers','Employers'],['p-programme','Pilot and business']];
 function show(){
- const on=!!S;$('#login').hidden=on;$('#app').hidden=!on;
+ const on=!!S;
+ if(on&&S.kind==='emp'&&!S.demo&&D&&appsFor!==S.emp_key){appsFor=S.emp_key;let n=-1;D.watchApplications(S.emp_key,l=>{if(!l)return;const grew=n>=0&&l.length>n;n=l.length;APPS=l;refresh();if(grew)toast('New job application')})}$('#login').hidden=on;$('#app').hidden=!on;
  if(!on){ro.disconnect();setKind(kind);scrollTo(0,0);return}
  const V=S.kind==='emp'?EV:PV,h=location.hash.slice(1),cur=V.some(v=>v[0]===h)?h:V[0][0];
  $('#home').href='#'+V[0][0];$('#tabs').innerHTML=V.map(([k,l])=>`<a href="#${k}"${k===cur?' aria-current="page"':''}>${esc(l)}</a>`).join('');
@@ -399,6 +410,7 @@ function empView(cur){
  const sr=rate(R.filter(r=>r.sector===c[2])),mr=m=>rate(L.filter(r=>r.month===m));
  head(c[2]+' · '+c[1],c[0],`Licence ${c[3]}. What your workers report, month by month, and what to do about it.`,
   [[G?G+' · '+sc:'–','pays-on-time grade',G==='D'||G==='C'?'hot':'good'],[lr==null?'–':Math.round(lr*100)+'%',`paid on time in ${last?ym(last):'–'} (rule: 85%)`,lr!=null&&lr<RULE?'hot':''],[fmt(open.length),'alarms waiting for your reply',open.length?'hot':''],[fmt(L.length),'anonymous reports so far']],cur==='overview'?['img/site-aerial.jpg','Two workers in orange safety gear on a rebar deck, seen from above','50% 40%']:null);
+ const HP=happyOf(L);if(HP.ok)$('#htitle').insertAdjacentHTML('beforeend',HAPPY);
  const v=$('#view');
  if(cur==='overview'){
   const below=ms.filter(m=>mr(m)<RULE);
@@ -459,6 +471,51 @@ function empView(cur){
    if(S.demo){replies[k].done=true;show();toast('Marked as resolved');return}
    try{await D.setReply(EK,m,{...replies[k],done:true});toast('Marked as paid')}catch(err){toast('Could not save that. Try again.')}};
  }
+
+ if(cur==='jobs'){
+  const mine=JOBS.filter(j=>j.emp_key===EK),A2=APPS.filter(a=>a.emp_key===EK),hired=A2.filter(a=>a.status==='hired').length;
+  const st={new:['mid','New'],interview:['ok','Interview'],hired:['ok','Hired'],rejected:['mid','Not selected']};
+  v.innerHTML=`<section><div class="wrap">
+   ${banner('img/crew.jpg','A crew of workers in hard hats and hi-vis vests on a large construction site','50% 72%','Hire workers who already trust your pay record','Post a job. Workers see your pays-on-time grade next to it and apply for free.')}
+   <div class="g2">
+    <div class="panel"><h3>How hiring on Ajr works</h3>
+     <div class="rows" style="margin-top:10px">
+      <div class="req"><span class="dot" style="background:${C.on}">1</span><span>Post a job with the real monthly salary.</span><span></span></div>
+      <div class="req"><span class="dot" style="background:${C.on}">2</span><span>Workers apply free. You call them and interview.</span><span></span></div>
+      <div class="req"><span class="dot" style="background:${C.on}">3</span><span>Mark the worker as hired. You pay Ajr AED ${fmt(FEE)} per successful hire.</span><span></span></div>
+     </div>
+     <div class="okbox"><b>Workers never pay.</b> UAE law (Federal Decree-Law 33 of 2021, Article 6) bans charging workers any recruitment cost, directly or indirectly. Ajr's fee is paid only by the employer, and only when a hire succeeds.</div></div>
+    <div class="panel"><h3>Hiring so far</h3>
+     <div class="net" style="margin-top:12px">${[[fmt(mine.filter(j=>j.open).length),'open jobs'],[fmt(A2.length),'applications'],[fmt(hired),'successful hires'],['AED '+fmt(hired*FEE),'hiring fees due, paid by you']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>
+     ${S.demo?'<p class="sample">Demo accounts can look but not post. Create a free employer account to post real jobs.</p>':''}</div>
+   </div>
+   <h2 style="margin-top:clamp(36px,5vw,56px)">Post a job</h2>
+   <form class="panel jform" id="jobform" style="margin-top:16px">
+    <div><label for="jt">Job title</label><input id="jt" maxlength="80" required placeholder="Steel fixer"></div>
+    <div><label for="js">Sector</label><select id="js">${['Construction','Cleaning and facilities','Domestic work','Delivery and transport','Hospitality and catering','Security','Retail','Manufacturing','Other'].map(x=>`<option${x===c[2]?' selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label for="ja">Work area</label><input id="ja" maxlength="40" value="${esc(c[1]==='Not stated'?'':c[1])}" placeholder="Al Quoz"></div>
+    <div><label for="jy">Salary a month (AED)</label><input id="jy" type="number" min="0" max="100000" inputmode="numeric" required placeholder="1800"></div>
+    <div><label for="jq">Places</label><input id="jq" type="number" min="1" max="500" value="1" inputmode="numeric"></div>
+    <div><label for="jh">Housing</label><select id="jh"><option value="1">Housing included</option><option value="0">No housing</option></select></div>
+    <div class="full"><label for="jd">Details (hours, overtime, transport)</label><input id="jd" maxlength="400" placeholder="10-hour shifts, 6 days a week, overtime paid at 125%, bus from Sonapur."></div>
+    <div class="full"><button class="btn" type="submit"${S.demo?' disabled':''}>Post job</button></div>
+   </form>
+   <h2 style="margin-top:clamp(36px,5vw,56px)">Your jobs and applicants</h2>
+   ${mine.length?mine.map(j=>{const ap=A2.filter(a=>a.job_id===j.id);return `<div class="job" data-j="${esc(j.id)}">
+    <div class="top" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3 style="margin:0">${esc(j.title)}</h3><p class="sub">AED ${fmt(j.salary)} a month · ${j.housing?'housing included':'no housing'} · ${esc(j.area||'Dubai')} · ${j.positions} place${j.positions>1?'s':''}</p></div>
+     <button class="btn ghost" data-open="${j.open?0:1}">${j.open?'Close job':'Reopen job'}</button></div>
+    <div class="apps">${ap.length?ap.map(a=>`<div class="a" data-a="${esc(a.id)}"><div><b>${esc(a.name)}</b> <span class="chip ${st[a.status][0]}">${st[a.status][1]}</span><p class="sub" style="font-size:14px">${esc(a.phone)}${a.langs?' · '+esc(a.langs):''}${a.experience?' · '+esc(a.experience):''}</p></div>
+     <div class="b">${a.status==='hired'?`<span class="sample" style="margin:0">Fee AED ${fmt(FEE)}</span>`:[['interview','Interview'],['hired','Hired'],['rejected','Not selected']].filter(x=>x[0]!==a.status).map(([k,l])=>`<button class="btn ${k==='hired'?'':'ghost'}" data-st="${k}">${l}</button>`).join('')}</div></div>`).join(''):'<p class="sample">No applications yet. They appear here the moment a worker applies.</p>'}</div>
+   </div>`}).join(''):`<div class="okbox">No jobs posted yet.</div>`}
+  </div></section>`;
+  $('#jobform').onsubmit=async e=>{e.preventDefault();if(S.demo)return;
+   const j={emp_key:EK,company:c[0],title:$('#jt').value.trim(),sector:$('#js').value,area:$('#ja').value.trim(),salary:+$('#jy').value,positions:+$('#jq').value,housing:$('#jh').value==='1',details:$('#jd').value.trim()};
+   if(j.title.length<2||!(j.salary>0)){toast('Add a job title and the monthly salary');return}
+   try{await D.saveJob(j);toast('Job posted. Workers can see it now.')}catch(err){toast('Could not post the job. Try again.')}};
+  v.onclick=async e=>{const o=e.target.closest('[data-open]'),b=e.target.closest('[data-st]');if(S.demo)return;
+   try{if(o){const j=JOBS.find(x=>x.id===o.closest('.job').dataset.j);await D.saveJob({...j,open:o.dataset.open==='1'});toast(o.dataset.open==='1'?'Job reopened':'Job closed')}
+    if(b){await D.setApplication(b.closest('[data-a]').dataset.a,b.dataset.st);toast(b.dataset.st==='hired'?`Marked as hired. Hiring fee: AED ${fmt(FEE)}, paid by you.`:'Updated')}}catch(err){toast('Could not save that. Try again.')}};
+ }
  if(cur==='badge'){
   const recent=ms.slice(-6);
   const req=[['Grade A overall, and no month below 85 points',G==='A'&&recent.every(m=>{const s=score(L.filter(r=>r.month===m));return s==null||s>=85}),`Now ${G||'–'} (${sc??'–'})`],
@@ -478,7 +535,11 @@ function empView(cur){
       <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><circle cx="32" cy="32" r="30" fill="#fff"/><circle cx="32" cy="32" r="24" fill="none" stroke="#0f4c5c" stroke-width="3"/><path d="M21 33l7 7 15-16" fill="none" stroke="#e4572e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div><b style="font:800 20px var(--hd)">Fair Pay Verified</b><p style="color:#d9ecef;font-size:14px">${esc(c[0])} · checked monthly from workers' reports</p></div></div>
      <p style="color:#d9ecef;margin-top:16px;font-size:15px">Shown on the company's page in the worker app, on job adverts and on site boards with a QR code anyone can scan to check it is current.</p></div>
-   </div></div></section>`;
+   </div>
+   <h2 style="margin-top:clamp(36px,5vw,56px)">Happy Place to Work${HP.ok?HAPPY:''}</h2>
+   <p class="sub">A free tag that only your workers can give you. It is checked again every time a report arrives, and shows next to your name and your jobs in the worker app.</p>
+   <div class="panel" style="margin-top:16px">${(D?D.HAPPY_RULES:[]).map((l,i)=>`<div class="req"><span class="dot" style="background:${HP.checks[i]?C.on:C.bad}">${HP.checks[i]?'✓':'!'}</span><span>${esc(l)}</span><span class="sample" style="margin:0">${i===2?(HP.rec==null?'Not enough answers':Math.round(HP.rec*100)+'% of '+HP.answered):i===3?HP.n+' reports':''}</span></div>`).join('')}</div>
+   </div></section>`;
   $('#apply').onclick=()=>toast('Application noted. The Ajr team will be in touch.');
  }
 }
@@ -536,7 +597,7 @@ function parView(cur){
   </div></section>`;
   const draw=()=>{const q=norm(esearch),L=E.filter(x=>!q||norm(x.name).includes(q)).sort((a,b)=>(a.sc??999)-(b.sc??999));
    $('#emps').innerHTML=L.filter(x=>x.sc!=null).map(x=>{const g=grade(x.sc);return `<div class="r"><span>${esc(x.name.replace(/^Sample /,''))}</span><span class="track"><i style="width:${x.sc}%;background:${GC[g]}"></i></span><span class="n"><b style="color:var(--ink)">${g}</b> · ${x.sc}</span></div>`}).join('')||'<p class="sample">No employers found.</p>';
-   $('#etable').innerHTML=L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.sector||'')}</td><td>${esc(x.area||'')}</td><td class="n">${x.n}</td><td class="n">${x.sc!=null?grade(x.sc)+' · '+x.sc:'Needs more'}</td><td class="n">${x.lr==null?'–':`<span class="chip ${x.lr>=RULE?'ok':'on'}">${Math.round(x.lr*100)}%</span>`}</td></tr>`).join('')};
+   $('#etable').innerHTML=L.map(x=>`<tr><td><b>${esc(x.name)}</b>${happyOf(x.list).ok?HAPPY:''}</td><td>${esc(x.sector||'')}</td><td>${esc(x.area||'')}</td><td class="n">${x.n}</td><td class="n">${x.sc!=null?grade(x.sc)+' · '+x.sc:'Needs more'}</td><td class="n">${x.lr==null?'–':`<span class="chip ${x.lr>=RULE?'ok':'on'}">${Math.round(x.lr*100)}%</span>`}</td></tr>`).join('')};
   draw();$('#es').oninput=e=>{esearch=e.target.value;draw()};
  }
  if(cur==='p-programme'){
@@ -573,6 +634,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!busy())refres
 if(D){
  D.watchReports((list,err)=>{if(!list)return;liveOK=true;const grew=seen>=0&&list.length>seen;seen=list.length;LIVE=list;build();refresh();if(grew&&S)toast('New anonymous report from a worker')});
  D.watchReplies(o=>{if(!o)return;replies={...o};refresh()});
+ D.watchJobs(l=>{if(!l)return;JOBS=l;refresh()});
  if(!S)D.me().then(a=>{if(a&&!S)enter({...a,demo:false})}).catch(()=>{});
 }
 show();

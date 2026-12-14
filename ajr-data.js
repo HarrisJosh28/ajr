@@ -10,9 +10,11 @@
   const okRep = r => r && typeof r.emp === 'string' && r.emp.trim() && r.emp.length <= 80 && /^\d{4}-\d{2}$/.test(r.month) &&
     STS[r.status] && typeof r.days === 'number' && r.days >= 0 && r.days <= 365 &&
     (r.area == null || (typeof r.area === 'string' && r.area.length <= 40)) &&
-    (r.sector == null || (typeof r.sector === 'string' && r.sector.length <= 40));
+    (r.sector == null || (typeof r.sector === 'string' && r.sector.length <= 40)) &&
+    (r.happy == null || typeof r.happy === 'boolean');
   const clean = r => ({ emp: String(r.emp).trim().slice(0, 80), month: r.month, status: r.status, days: Math.round(r.days),
-    area: r.area ? String(r.area).slice(0, 40) : null, sector: r.sector ? String(r.sector).slice(0, 40) : null });
+    area: r.area ? String(r.area).slice(0, 40) : null, sector: r.sector ? String(r.sector).slice(0, 40) : null,
+    happy: typeof r.happy === 'boolean' ? r.happy : null });
   const rd = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } };
   const wr = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
   const sha = async s => { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('') } catch (e) { return s } };
@@ -29,10 +31,12 @@
       A._localReports = send; return;
     }
     let t;
+    const base = 'emp,month,status,days,area,sector'; let cols = base + ',happy';
     const load = async () => {
       const out = []; let from = 0;
       for (;;) {
-        const { data, error } = await sb.from('payreports').select('emp,month,status,days,area,sector').order('id').range(from, from + 999);
+        const { data, error } = await sb.from('payreports').select(cols).order('id').range(from, from + 999);
+        if (error && cols !== base && /happy/.test(error.message || '')) { cols = base; continue }
         if (error) { cb(null, error); return }
         out.push(...data); if (data.length < 1000) break; from += 1000;
       }
@@ -46,7 +50,8 @@
     if (!okRep(r)) throw new Error('bad report');
     const rec = clean(r);
     if (!live) { const l = rd('ajr.live.reports', []); l.push(rec); wr('ajr.live.reports', l); A._localReports && A._localReports(); return }
-    const { error } = await sb.from('payreports').insert({ ...rec, emp_key: norm(rec.emp) });
+    let { error } = await sb.from('payreports').insert({ ...rec, emp_key: norm(rec.emp) });
+    if (error && /happy/.test(error.message || '')) { const { happy, ...old } = rec; ({ error } = await sb.from('payreports').insert({ ...old, emp_key: norm(rec.emp) })) }
     if (error) throw error;
   };
 
@@ -70,6 +75,53 @@
     if (!live) { const o = rd('ajr.live.replies', {}); o[empKey + '|' + month] = { ...v, when: new Date().toLocaleDateString('en', { day: 'numeric', month: 'short' }) }; wr('ajr.live.replies', o); A._localReplies && A._localReplies(); return }
     const { error } = await sb.from('replies').upsert({ emp_key: empKey, month, pay_date: v.date, msg: v.msg, done: !!v.done, updated_at: new Date().toISOString() });
     if (error) throw error;
+  };
+
+  /* ---------- Happy Place to Work tag ----------
+     Earned only from workers' own anonymous reports, over the company's latest 3 months with reports:
+     at least 85% paid on time in each of those months (months need 3+ reports), no late pay alarm (5+ late reports in a month),
+     at least 8 reports in all, and at least 75% of the workers who answered say they would recommend the company. */
+  A.HAPPY_RULES = ['85% or more paid on time in each of the last 3 months', 'No late pay alarm in those months', 'At least 75% of workers would recommend it', 'At least 8 worker reports'];
+  A.happy = list => {
+    const ms = [...new Set(list.map(r => r.month))].sort().slice(-3), L = list.filter(r => ms.includes(r.month));
+    const by = m => L.filter(r => r.month === m), late = r => r.status !== 'ontime';
+    const ontime = ms.length > 0 && ms.every(m => { const l = by(m); return l.length < 3 || l.filter(r => !late(r)).length / l.length >= .85 }) && ms.some(m => by(m).length >= 3);
+    const noAlarm = ms.every(m => by(m).filter(late).length < 5);
+    const ans = L.filter(r => typeof r.happy === 'boolean'), rec = ans.length >= 3 ? ans.filter(r => r.happy).length / ans.length : null;
+    const checks = [ontime, noAlarm, rec != null && rec >= .75, L.length >= 8];
+    return { ok: checks.every(Boolean), checks, rec, n: L.length, answered: ans.length };
+  };
+
+  /* ---------- jobs and applications ---------- */
+  // job: {id, emp_key, company, title, sector, area, salary, housing, positions, details, open}
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const localWatch = (key, cb, def) => { const send = () => cb(rd(key, def)); send(); addEventListener('storage', e => { if (e.key === key) send() }); return send };
+  A.watchJobs = cb => {
+    if (!live) { A._localJobs = localWatch('ajr.live.jobs', cb, []); return }
+    const load = async () => { const { data, error } = await sb.from('jobs').select('*').order('created_at', { ascending: false }); cb(error ? null : data, error) };
+    load(); sb.channel('jobs').on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, load).subscribe();
+  };
+  A.saveJob = async j => {
+    const rec = { emp_key: j.emp_key, company: String(j.company).slice(0, 80), title: String(j.title).slice(0, 80), sector: j.sector || null, area: j.area ? String(j.area).slice(0, 40) : null,
+      salary: Math.max(0, Math.round(+j.salary || 0)), housing: !!j.housing, positions: Math.max(1, Math.min(500, Math.round(+j.positions || 1))), details: j.details ? String(j.details).slice(0, 400) : null, open: j.open !== false };
+    if (!live) { const l = rd('ajr.live.jobs', []); if (j.id) { const i = l.findIndex(x => x.id === j.id); if (i >= 0) l[i] = { ...l[i], ...rec } } else l.unshift({ ...rec, id: uid(), created_at: new Date().toISOString() }); wr('ajr.live.jobs', l); A._localJobs && A._localJobs(); return }
+    const q = j.id ? sb.from('jobs').update(rec).eq('id', j.id) : sb.from('jobs').insert(rec);
+    const { error } = await q; if (error) throw error;
+  };
+  A.apply = async (job, a) => {
+    const rec = { job_id: job.id, emp_key: job.emp_key, name: String(a.name).trim().slice(0, 60), phone: String(a.phone).trim().slice(0, 20), langs: a.langs ? String(a.langs).slice(0, 60) : null, experience: a.experience ? String(a.experience).slice(0, 200) : null, status: 'new' };
+    if (!rec.name || !/^[+\d][\d\s-]{6,19}$/.test(rec.phone)) throw new Error('Enter your name and a phone number.');
+    if (!live) { const l = rd('ajr.live.apps', []); l.push({ ...rec, id: uid(), created_at: new Date().toISOString() }); wr('ajr.live.apps', l); A._localApps && A._localApps(); return }
+    const { error } = await sb.from('applications').insert(rec); if (error) throw error;
+  };
+  A.watchApplications = (empKey, cb) => {
+    if (!live) { A._localApps = localWatch('ajr.live.apps', l => cb(l.filter(x => x.emp_key === empKey)), []); return }
+    const load = async () => { const { data, error } = await sb.from('applications').select('*').eq('emp_key', empKey).order('created_at', { ascending: false }); cb(error ? null : data, error) };
+    load(); sb.channel('applications').on('postgres_changes', { event: '*', schema: 'public', table: 'applications' }, load).subscribe();
+  };
+  A.setApplication = async (id, status) => {
+    if (!live) { const l = rd('ajr.live.apps', []); const x = l.find(y => y.id === id); if (x) { x.status = status; x.updated_at = new Date().toISOString() } wr('ajr.live.apps', l); A._localApps && A._localApps(); return }
+    const { error } = await sb.from('applications').update({ status, updated_at: new Date().toISOString() }).eq('id', id); if (error) throw error;
   };
 
   /* ---------- accounts ---------- */
