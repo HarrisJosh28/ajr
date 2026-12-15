@@ -1321,10 +1321,11 @@ $('#clist').addEventListener('input',e=>{const el=e.target,k=cases.find(x=>x.id=
 $('#clist').addEventListener('click',e=>{const b=e.target.closest('[data-a=del]');if(!b)return;const id=b.closest('.case').dataset.id,i=cases.findIndex(x=>x.id===id);undo={k:cases[i],i};cases.splice(i,1);put('fww.cases',cases);renderCases();toast(T('t_del'),true)});
 $('#tundo').onclick=()=>{if(undo){cases.splice(undo.i,0,undo.k);put('fww.cases',cases);undo=null;renderCases();$('#toast').hidden=true}};
 let lpGo=0;document.querySelectorAll('a.go').forEach(a=>a.addEventListener('click',()=>{lpGo=1;if(location.hash===a.getAttribute('href')){lpGo=0;$('nav').scrollIntoView({behavior:'smooth'})}}));
-window.addEventListener('hashchange',()=>{route();if(location.hash==='#remit')$('#remit').scrollIntoView();else if(lpGo){lpGo=0;$('nav').scrollIntoView({behavior:'smooth'})}else scrollTo(0,0)});
+const toView=sm=>{const y=Math.max(0,$('main').getBoundingClientRect().top+scrollY-$('nav').offsetHeight);scrollTo({top:y,behavior:sm==='smooth'?'smooth':'auto'})};
+window.addEventListener('hashchange',()=>{route();if(location.hash==='#remit')$('#remit').scrollIntoView();else{const sm=lpGo?'smooth':'auto';lpGo=0;if(location.hash.length>1)toView(sm);else scrollTo(0,0)}});
 $('#pay').value=st.pay;$('#hrs').value=st.hrs;$('#hh').value=st.hh;
 applyLang();renderAlarm();renderEmployers();
-if(location.hash==='#remit')$('#remit').scrollIntoView();
+if(location.hash==='#remit')$('#remit').scrollIntoView();else if(location.hash.length>1&&VIEWS.includes(location.hash.slice(1)))setTimeout(()=>toView('auto'),50);
 }
 </script>
 </body>
