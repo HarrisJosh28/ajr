@@ -109,7 +109,7 @@
     const { error } = await q; if (error) throw error;
   };
   A.apply = async (job, a) => {
-    const rec = { job_id: job.id, emp_key: job.emp_key, name: String(a.name).trim().slice(0, 60), phone: String(a.phone).trim().slice(0, 20), langs: a.langs ? String(a.langs).slice(0, 60) : null, experience: a.experience ? String(a.experience).slice(0, 200) : null, status: 'new' };
+    const rec = { job_id: job.id, emp_key: job.emp_key, name: String(a.name).trim().slice(0, 60), phone: String(a.phone).trim().slice(0, 20), langs: a.langs ? String(a.langs).slice(0, 60) : null, experience: a.experience ? String(a.experience).slice(0, 200) : null, status: 'new', ...(a.worker_id ? { worker_id: a.worker_id } : {}) };
     if (!rec.name || !/^[+\d][\d\s-]{6,19}$/.test(rec.phone)) throw new Error('Enter your name and a phone number.');
     if (!live) { const l = rd('ajr.live.apps', []); l.push({ ...rec, id: uid(), created_at: new Date().toISOString() }); wr('ajr.live.apps', l); A._localApps && A._localApps(); return }
     const { error } = await sb.from('applications').insert(rec); if (error) throw error;
@@ -131,9 +131,9 @@
     if (!live) {
       const acc = rd('ajr.live.accounts', {}), k = mail.toLowerCase();
       if (acc[k]) throw new Error('An account with this email already exists. Sign in instead.');
-      if (kind === 'par' && invite !== (cfg.partnerInvite || 'AJR-PARTNER')) throw new Error('That invite code is not right.');
-      acc[k] = { ...prof, mail: k, pw: await sha(k + '|' + password) }; wr('ajr.live.accounts', acc);
-      return { ...prof, mail: k };
+      if (kind === 'par' && invite !== (cfg.partnerInvite || 'AJR-PARTNER') && invite !== 'AJR-TEAM') throw new Error('That invite code is not right.');
+      acc[k] = { ...prof, mail: k, uid: 'u' + uid(), team: kind === 'par' && invite === 'AJR-TEAM', pw: await sha(k + '|' + password) }; wr('ajr.live.accounts', acc);
+      wr('ajr.live.me', k); const { pw, ...p } = acc[k]; return p;
     }
     const { data, error } = await sb.auth.signUp({ email: mail, password, options: { data: { ...prof, invite: invite || null } } });
     if (error) throw error;
@@ -144,19 +144,83 @@
     if (!live) {
       const a = rd('ajr.live.accounts', {})[mail.toLowerCase()];
       if (!a || a.pw !== await sha(mail.toLowerCase() + '|' + password)) throw new Error('Wrong email or password.');
-      const { pw, ...p } = a; return p;
+      wr('ajr.live.me', mail.toLowerCase()); const { pw, ...p } = a; return p;
     }
     const { error } = await sb.auth.signInWithPassword({ email: mail, password });
     if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Wrong email or password.' : error.message);
     return A.me();
   };
   A.me = async () => {
-    if (!live) return null;
+    if (!live) { const k = rd('ajr.live.me', null), a = k && rd('ajr.live.accounts', {})[k]; if (!a) return null; const { pw, ...p } = a; return p }
     const { data } = await sb.auth.getSession(); const s = data && data.session;
     if (!s) return null;
-    const { data: p } = await sb.from('accounts').select('kind,name,licence,role,emp_key').eq('user_id', s.user.id).maybeSingle();
-    return p ? { ...p, mail: s.user.email } : null;
+    const { data: p } = await sb.from('accounts').select('kind,name,licence,role,emp_key,team').eq('user_id', s.user.id).maybeSingle();
+    return p ? { ...p, mail: s.user.email, uid: s.user.id } : null;
   };
-  A.signOut = async () => { if (live) await sb.auth.signOut() };
+  A.signOut = async () => { if (live) await sb.auth.signOut(); else { try { localStorage.removeItem('ajr.live.me') } catch (e) { } } };
+  const myId = async () => { const m = await A.me(); if (!m) throw new Error('Sign in first.'); return m.uid };
+
+  /* ---------- worker profiles, CVs and certificates ---------- */
+  const PF = ['name', 'phone', 'nationality', 'langs', 'pref_lang', 'skills', 'quals', 'experience', 'pref_jobs', 'area', 'cv_path', 'visible'];
+  const LIM = { name: 60, phone: 20, nationality: 40, langs: 80, pref_lang: 10, skills: 300, quals: 300, experience: 1200, pref_jobs: 200, area: 40 };
+  A.myProfile = async () => {
+    const id = await myId();
+    if (!live) return (rd('ajr.live.profiles', {})[id]) || null;
+    const { data, error } = await sb.from('worker_profiles').select('*').eq('user_id', id).maybeSingle(); if (error) throw error; return data;
+  };
+  A.saveProfile = async p => {
+    const id = await myId(), rec = {};
+    for (const k of PF) if (k in p) rec[k] = k === 'visible' ? p[k] !== false : (p[k] == null ? null : String(p[k]).slice(0, LIM[k] || 300));
+    rec.updated_at = new Date().toISOString();
+    if (!live) { const o = rd('ajr.live.profiles', {}); o[id] = { ...(o[id] || {}), ...rec, user_id: id }; wr('ajr.live.profiles', o); return }
+    const { error } = await sb.from('worker_profiles').upsert({ ...rec, user_id: id }); if (error) throw error;
+  };
+  A.uploadCV = async file => {
+    const id = await myId();
+    if (!file || file.size > 5 * 1024 * 1024) throw new Error('Choose a file under 5 MB.');
+    const ext = (file.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'pdf';
+    const path = id + '/cv.' + ext;
+    if (!live) { const url = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(file) }); try { localStorage.setItem('ajr.live.cv.' + id, url) } catch (e) { throw new Error('File too big for offline demo mode.') } return path }
+    const { error } = await sb.storage.from('cvs').upload(path, file, { upsert: true, contentType: file.type || 'application/octet-stream' }); if (error) throw error;
+    return path;
+  };
+  A.cvUrl = async path => {
+    if (!path) return null;
+    if (!live) { try { return localStorage.getItem('ajr.live.cv.' + path.split('/')[0]) } catch (e) { return null } }
+    const { data, error } = await sb.storage.from('cvs').createSignedUrl(path, 600); if (error) throw error; return data.signedUrl;
+  };
+  A.myCerts = async () => {
+    const id = await myId();
+    if (!live) return rd('ajr.live.certs', []).filter(c => c.user_id === id);
+    const { data, error } = await sb.from('certificates').select('*').eq('user_id', id); if (error) throw error; return data;
+  };
+  A.addCert = async c => {
+    const id = await myId(), rec = { course: c.course, title: c.title, score: c.score, code: c.code };
+    if (!live) { const l = rd('ajr.live.certs', []).filter(x => !(x.user_id === id && x.course === c.course)); l.push({ ...rec, user_id: id, issued_at: new Date().toISOString() }); wr('ajr.live.certs', l); return }
+    const { error } = await sb.from('certificates').upsert({ ...rec, user_id: id }, { onConflict: 'user_id,course' }); if (error) throw error;
+  };
+  // for verified employers and the Ajr team
+  A.listProfiles = async () => {
+    if (!live) { const c = rd('ajr.live.certs', []); return Object.values(rd('ajr.live.profiles', {})).filter(p => p.visible !== false).map(p => ({ ...p, certs: c.filter(x => x.user_id === p.user_id) })) }
+    const { data, error } = await sb.from('worker_profiles').select('*').eq('visible', true).order('updated_at', { ascending: false }); if (error) throw error;
+    const { data: c } = await sb.from('certificates').select('user_id,course,title,issued_at');
+    return data.map(p => ({ ...p, certs: (c || []).filter(x => x.user_id === p.user_id) }));
+  };
+
+  /* ---------- employer verification (checked by the Ajr team) ---------- */
+  A.watchVerifications = cb => {
+    if (!live) { A._localVer = localWatch('ajr.live.ver', cb, {}); return }
+    const load = async () => { const { data, error } = await sb.from('verifications').select('*'); if (error) { cb(null, error); return } const o = {}; data.forEach(v => o[v.emp_key] = v); cb(o) };
+    load(); sb.channel('verifications').on('postgres_changes', { event: '*', schema: 'public', table: 'verifications' }, load).subscribe();
+  };
+  A.setVerification = async v => {
+    const rec = { emp_key: v.emp_key, company: v.company, identity: !!v.identity, licence: !!v.licence, practices: !!v.practices, wages: !!v.wages, complaints: !!v.complaints, verified: !!(v.identity && v.licence && v.practices && v.wages && v.complaints), notes: v.notes ? String(v.notes).slice(0, 300) : null, updated_at: new Date().toISOString() };
+    if (!live) { const o = rd('ajr.live.ver', {}); o[v.emp_key] = rec; wr('ajr.live.ver', o); A._localVer && A._localVer(); return }
+    const { error } = await sb.from('verifications').upsert(rec); if (error) throw error;
+  };
+  A.listEmployers = async () => {
+    if (!live) return Object.values(rd('ajr.live.accounts', {})).filter(a => a.kind === 'emp').map(({ pw, ...a }) => a);
+    const { data, error } = await sb.from('accounts').select('name,licence,emp_key,kind').eq('kind', 'emp'); if (error) throw error; return data;
+  };
   window.AjrData = A;
 })();

@@ -279,6 +279,15 @@ nav .navlogo{flex:none;display:flex;align-items:center;padding:0 16px 0 0;margin
 nav .navlogo img{height:26px;width:auto}
 .flogo{height:40px;width:auto;margin-bottom:18px}
 @media(max-width:760px){.brand .logo{height:40px}}
+.slogan{font-family:var(--lpf);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#f5eee2;margin:0 0 14px}
+.verif{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:2px 9px 2px 6px;border-radius:99px;background:var(--s8);color:#fff;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.course .tag{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.course h3{margin:0}
+.qz{border:0;padding:0;margin:0;display:grid;gap:6px}.qz legend{font-weight:600;margin-bottom:4px}
+.qz label{display:flex;gap:10px;align-items:center;font-weight:400;color:var(--ink);background:var(--soft);border-radius:12px;padding:10px 12px;margin:0}
+.qz input{min-height:0;width:18px;height:18px}
+.cert{border:2px solid var(--s8);border-radius:var(--r);padding:20px 24px;display:grid;gap:4px}
+.wtab[aria-pressed=true]{background:var(--s8);color:#fff}
 </style>
 </head>
 <body>
@@ -291,6 +300,7 @@ nav .navlogo img{height:26px;width:auto}
   </div>
   <div class="lp-grid">
    <div>
+    <p class="slogan">Fair Employment, Better Futures</p>
     <h1 class="lp-h"><span data-i="hl1"></span> <em data-i="hl2"></em></h1>
     <p class="lp-sub" data-i="hsub"></p>
     <p data-i="tagline"></p>
@@ -320,7 +330,7 @@ nav .navlogo img{height:26px;width:auto}
 </div></section>
 <nav><div class="wrap">
  <button type="button" class="navlogo" aria-label="Ajr, back to top" onclick="scrollTo({top:0,behavior:'smooth'})"><img src="img/logo.png" alt="" width="801" height="474"></button>
- <a href="#wages" data-i="nav_wages"></a><a href="#rights" data-i="nav_rights"></a><a href="#alarm">Late pay alarm</a><a href="#employers">Employer scores</a><a href="#jobs">Jobs</a><a href="#report" data-i="nav_report"></a><a href="#cases" data-i="nav_cases"></a><a href="#project">Our project</a><a href="business/">For employers</a>
+ <a href="#wages" data-i="nav_wages"></a><a href="#rights" data-i="nav_rights"></a><a href="#alarm">Late pay alarm</a><a href="#employers">Employer scores</a><a href="#jobs">Jobs</a><a href="#training">Training</a><a href="#help">Get help</a><a href="#report" data-i="nav_report"></a><a href="#cases" data-i="nav_cases"></a><a href="#project">Our project</a><a href="#account" id="navacc">Sign in</a><a href="business/">For employers</a>
 </div></nav>
 
 <main>
@@ -581,6 +591,121 @@ nav .navlogo img{height:26px;width:auto}
  </div>
  <div class="jobs" id="jlist"></div>
  <p class="note" id="jnote" style="margin:0"></p>
+</div></section>
+
+<!-- ACCOUNT -->
+<section id="v-account" class="band" hidden><div class="wrap grid" style="gap:24px">
+ <div class="rhead">
+  <div><h2 style="margin:0">Your free worker account</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Make a profile once, add your CV and skills, and verified employers can find you and call you. It is always free. Your late pay reports are never linked to your account, so they stay anonymous.</p></div>
+  <img src="img/crew.jpg" alt="A crew of workers in hard hats and hi-vis vests on a construction site" loading="lazy" style="object-position:50% 72%">
+ </div>
+ <div id="acc-out" class="grid g2" style="align-items:start">
+  <form id="wform" class="panel grid" style="gap:12px">
+   <h3 style="margin:0" id="wf-t">Sign in</h3>
+   <div class="row" role="group" aria-label="Sign in or create account" style="gap:8px">
+    <button type="button" class="wtab" data-m="in" aria-pressed="true" style="flex:0 0 auto">Sign in</button>
+    <button type="button" class="wtab alt" data-m="up" aria-pressed="false" style="flex:0 0 auto">Create free account</button>
+   </div>
+   <div id="wf-name" hidden><label for="wname">Your name</label><input id="wname" maxlength="60" autocomplete="name"></div>
+   <div><label for="wmail">Email</label><input id="wmail" type="email" required autocomplete="email"></div>
+   <div><label for="wpw">Password</label><input id="wpw" type="password" required minlength="6" autocomplete="current-password"></div>
+   <button type="submit" id="wgo">Sign in</button>
+   <p class="note" style="margin:0">No email? Ask a friend, your embassy or a workers' centre to help you make one. You can still use everything else in Ajr without an account.</p>
+  </form>
+  <div class="grid" style="gap:14px">
+   <h3 style="margin:0">What you get</h3>
+   <ul class="rlist" style="grid-template-columns:1fr">
+    <li><div><h3>A profile employers can find</h3><p>Work experience, qualifications, skills, the jobs you want and your language.</p></div></li>
+    <li><div><h3>Your CV, kept private</h3><p>Only employers checked by Ajr can open it.</p></div></li>
+    <li><div><h3>Training certificates</h3><p>Finish a free course in the Training centre and the certificate shows on your profile.</p></div></li>
+    <li><div><h3>Faster job applications</h3><p>Apply to jobs in one tap with your saved details.</p></div></li>
+   </ul>
+  </div>
+ </div>
+ <div id="acc-in" class="grid" style="gap:20px" hidden>
+  <div class="row" style="justify-content:space-between;align-items:center">
+   <p style="margin:0;flex:1 1 auto">Signed in as <b id="wme"></b></p>
+   <button type="button" class="alt" id="wout" style="flex:0 0 auto">Sign out</button>
+  </div>
+  <div class="grid g2" style="align-items:start">
+   <form id="pform" class="panel grid" style="gap:12px">
+    <h3 style="margin:0">Your profile</h3>
+    <div class="row">
+     <div><label for="pname">Full name</label><input id="pname" maxlength="60" required autocomplete="name"></div>
+     <div><label for="pphone">Phone or WhatsApp</label><input id="pphone" type="tel" maxlength="20" placeholder="+971 50 123 4567" autocomplete="tel"></div>
+    </div>
+    <div class="row">
+     <div><label for="pnat">Nationality</label><input id="pnat" maxlength="40" placeholder="India"></div>
+     <div><label for="parea">Area you live in</label><input id="parea" maxlength="40" placeholder="Al Quoz"></div>
+    </div>
+    <div class="row">
+     <div><label for="plangs">Languages you speak</label><input id="plangs" maxlength="80" placeholder="Hindi, English"></div>
+     <div><label for="pplang">Preferred language</label><select id="pplang"></select></div>
+    </div>
+    <div><label for="pexp">Previous work experience</label><textarea id="pexp" maxlength="1200" placeholder="2019 to 2024: mason, Sample Contracting, Dubai"></textarea></div>
+    <div><label for="pquals">Qualifications</label><input id="pquals" maxlength="300" placeholder="Class 10, ITI electrician certificate, UAE driving licence"></div>
+    <div><label for="pskills">Skills</label><input id="pskills" maxlength="300" placeholder="Tiling, plastering, reading drawings"></div>
+    <div><label for="pjobs">Jobs you want</label><input id="pjobs" maxlength="200" placeholder="Mason, site helper"></div>
+    <div><label for="pcv">CV (PDF, Word or photo, up to 5 MB)</label><input id="pcv" type="file" accept=".pdf,.doc,.docx,image/*"><p class="note" id="pcvnow" style="margin:6px 0 0"></p></div>
+    <label style="display:flex;gap:10px;align-items:center;font-weight:400;font-size:15px"><input type="checkbox" id="pvis" class="cb" checked style="width:20px;height:20px;min-height:0"> Let verified employers see my profile and call me</label>
+    <button type="submit">Save profile</button>
+   </form>
+   <div class="grid" style="gap:16px">
+    <div class="panel grid" style="gap:10px">
+     <h3 style="margin:0">Your certificates</h3>
+     <div id="pcerts"></div>
+     <a class="open" href="#training">Go to the Training centre</a>
+    </div>
+    <div class="panel grid" style="gap:10px">
+     <h3 style="margin:0">Your job applications</h3>
+     <div id="papps"></div>
+     <a class="open" href="#jobs">Find jobs</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- TRAINING -->
+<section id="v-training" class="band" hidden><div class="wrap grid" style="gap:24px">
+ <div class="rhead">
+  <div><h2 style="margin:0">Training centre</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Short free courses on safety, communication, job skills and your rights. Read the lesson, answer 3 questions, and get a certificate when you get 2 or more right. Sign in to keep your certificates on your profile, where verified employers can see them.</p></div>
+  <img src="img/hardhat.jpg" alt="Electrician in a yellow hard hat and gloves working on a wall socket" loading="lazy" style="object-position:40% 35%">
+ </div>
+ <div class="jobs" id="tlist"></div>
+ <div id="tcourse" class="panel grid" style="gap:14px" hidden></div>
+</div></section>
+
+<!-- HELP -->
+<section id="v-help" class="band" hidden><div class="wrap grid" style="gap:28px">
+ <div class="rhead">
+  <div><h2 style="margin:0">Worker protection centre</h2>
+   <p class="small" style="max-width:74ch;margin:6px 0 0">Help when something is wrong at work. Everything here is free, and you can use it without an account.</p></div>
+  <img src="img/site.jpg" alt="Two workers in orange safety gear among steel bars on a building site" loading="lazy" style="object-position:55% 40%">
+ </div>
+ <div class="warn"><b>In danger right now?</b> Call Dubai Police on <b>999</b>. For help that is not an emergency, call <b>901</b>.</div>
+ <div class="grid g2" style="align-items:start;gap:32px">
+  <div class="grid" style="gap:12px">
+   <h3 style="margin:0">Salary not paid? Do this</h3>
+   <ol class="rlist" style="grid-template-columns:1fr">
+    <li><div><h3>Write it down</h3><p>Keep your contract, payslips, bank or exchange messages, and the dates your pay was due. Log each month under Wage check.</p></div></li>
+    <li><div><h3>Ask in writing</h3><p>Send your supervisor or HR a short message asking for the missing pay. Keep a copy.</p></div></li>
+    <li><div><h3>Add it to the Late pay alarm</h3><p>Anonymous. When 5 workers report the same company and month, Ajr writes one combined alert for MOHRE, so nobody stands out.</p></div></li>
+    <li><div><h3>Complain to MOHRE</h3><p>Call or WhatsApp 600 590000, or use the MOHRE app. Salaries are due on the 1st of the month. Filing a complaint is free, and your employer may not punish you for it.</p></div></li>
+    <li><div><h3>Get support</h3><p>Your embassy or a workers' centre can help with the complaint, in your language.</p></div></li>
+   </ol>
+   <div class="row" style="gap:8px"><a class="btn" href="#alarm">Report late pay safely</a><a class="btn alt" href="#report">Report another problem</a><a class="btn alt" href="#rights">Read your rights</a></div>
+  </div>
+  <div class="grid" style="gap:12px">
+   <h3 style="margin:0">Support organisations</h3>
+   <div class="orgs" id="hlist"></div>
+   <p class="note" style="margin:0">Numbers checked in December 2026. Call before you visit.</p>
+   <h3 style="margin:12px 0 0">In your language</h3>
+   <p class="small" style="margin:0">Ajr works in 12 languages: change it at the top of the page. Your embassy and workers' centres like PBSK can talk to you in your own language. Don't sign papers you can't read, and ask for a copy of your contract in a language you understand.</p>
+  </div>
+ </div>
 </div></section>
 
 <!-- PROJECT -->
@@ -994,7 +1119,7 @@ function renderEmployers(){
  const gr=s=>s==null?['–','var(--line)']:s>=85?['A','var(--s16)']:s>=70?['B','#3f7fa3']:s>=50?['C','var(--s8)']:['D','var(--s10)'];
  $('#elist').innerHTML=L.length?L.map(x=>{const [G,col]=gr(x.sc);return `<div class="co" style="grid-template-columns:auto minmax(0,1fr) auto">
   <span class="grade" style="background:${col};${x.sc==null?'color:var(--mute)':''}">${G}</span>
-  <div><b>${esc(x.name)}</b>${x.happy?HAPPY:''}${x.demo?'<span class="demo">demo</span>':''}<div class="small">${x.n} report${x.n>1?'s':''} · ${x.on} paid on time · ${x.late} late or unpaid${x.late?`, ${x.avg} days late on average`:''}</div>
+  <div><b>${esc(x.name)}</b>${isVer(norm(x.name))?VBADGE:''}${x.happy?HAPPY:''}${x.demo?'<span class="demo">demo</span>':''}<div class="small">${x.n} report${x.n>1?'s':''} · ${x.on} paid on time · ${x.late} late or unpaid${x.late?`, ${x.avg} days late on average`:''}</div>
   ${x.sc!=null?`<div class="track" style="margin-top:8px"><i style="width:${x.sc}%;background:${col}"></i></div>`:''}</div>
   <div class="big" style="font-size:28px">${x.sc!=null?x.sc:'<span class="small">Needs '+(MINSCORE-x.n)+' more</span>'}</div></div>`}).join(''):'<div class="empty"><h3>No companies found</h3><p>Reports added under Late pay alarm appear here.</p></div>';
  $('#enote').textContent='Happy Place to Work: earned only from workers\' own reports. '+(window.AjrData?AjrData.HAPPY_RULES.join('; ')+'. ':'')+'Score out of 100. A: 85 and up, B: 70 to 84, C: 50 to 69, D: below 50. Companies marked demo are made-up examples for this demo. Turn them off under Late pay alarm.';
@@ -1014,30 +1139,153 @@ function renderJobs(){
  const L=JOBS.filter(j=>j.open&&(!sec||j.sector===sec)&&(!q||norm(j.title+' '+j.company+' '+(j.area||'')).includes(q)));
  $('#jlist').innerHTML=L.length?L.map(j=>{const x=g[j.emp_key]||{list:[]},n=x.list.length,sc=n>=MINSCORE?Math.round(x.list.reduce((a,r)=>a+pts(r),0)/n*100):null,[G,col]=gr(sc),hp=window.AjrData&&AjrData.happy(x.list).ok,done=applied.includes(j.id);
   return `<div class="panel job" data-j="${esc(j.id)}">
-   <div style="display:flex;gap:12px;align-items:center"><span class="grade" style="background:${col};${sc==null?'color:var(--mute)':''}" title="Pays-on-time grade">${G}</span><div><h3>${esc(j.title)}</h3><div class="small"><b>${esc(j.company)}</b>${hp?HAPPY:''}</div></div></div>
+   <div style="display:flex;gap:12px;align-items:center"><span class="grade" style="background:${col};${sc==null?'color:var(--mute)':''}" title="Pays-on-time grade">${G}</span><div><h3>${esc(j.title)}</h3><div class="small"><b>${esc(j.company)}</b>${isVer(j.emp_key)?VBADGE:''}${hp?HAPPY:''}</div></div></div>
    <div class="meta"><span><b>AED ${esc(Number(j.salary).toLocaleString('en'))}</b> a month</span>${j.housing?'<span>Housing included</span>':''}<span>${esc(j.area||'Dubai')}</span><span>${esc(j.sector||'')}</span><span>${j.positions} place${j.positions>1?'s':''}</span></div>
    ${j.details?`<p class="small" style="margin:0">${esc(j.details)}</p>`:''}
    <p class="note" style="margin:0">${sc==null?'Not enough worker reports for a grade yet.':`Grade ${G}: ${sc} out of 100 from ${n} worker report${n>1?'s':''}.`}</p>
-   ${done?'<p style="margin:0;font-weight:600;color:var(--s16)">Applied. The company will call you.</p>':openJob===j.id?`<form class="grid jform" style="gap:10px"><div class="row"><div><label for="jn">Your name</label><input id="jn" maxlength="60" required autocomplete="name"></div><div><label for="jp">Phone or WhatsApp</label><input id="jp" type="tel" maxlength="20" required placeholder="+971 50 123 4567" autocomplete="tel"></div></div><div class="row"><div><label for="jl">Languages</label><input id="jl" maxlength="60" placeholder="Hindi, English"></div><div><label for="je">Experience</label><input id="je" maxlength="200" placeholder="3 years as a mason"></div></div><p class="note" style="margin:0">Only this company sees your name and phone. Your pay reports stay anonymous and are never linked to this.</p><div class="row"><button type="submit" style="flex:0 0 auto">Send application</button><button type="button" class="alt" data-cancel style="flex:0 0 auto">Cancel</button></div></form>`:`<div><button type="button" data-apply>Apply for free</button></div>`}
+   ${done?'<p style="margin:0;font-weight:600;color:var(--s16)">Applied. The company will call you.</p>':openJob===j.id?`<form class="grid jform" style="gap:10px"><div class="row"><div><label for="jn">Your name</label><input id="jn" maxlength="60" required autocomplete="name"></div><div><label for="jp">Phone or WhatsApp</label><input id="jp" type="tel" maxlength="20" required placeholder="+971 50 123 4567" autocomplete="tel"></div></div><div class="row"><div><label for="jl">Languages</label><input id="jl" maxlength="60" placeholder="Hindi, English"></div><div><label for="je">Experience</label><input id="je" maxlength="200" placeholder="3 years as a mason"></div></div><p class="note" style="margin:0">Only this company sees your name and phone. Your pay reports stay anonymous and are never linked to this.${ME?' Your profile and CV are shared with this company too.':' <a href="#account">Sign in</a> to fill this in for you.'}</p><div class="row"><button type="submit" style="flex:0 0 auto">Send application</button><button type="button" class="alt" data-cancel style="flex:0 0 auto">Cancel</button></div></form>`:`<div><button type="button" data-apply>Apply for free</button></div>`}
   </div>`}).join(''):'<div class="empty" style="grid-column:1/-1"><h3>No jobs yet</h3><p>Employers post jobs from the Ajr business portal. New jobs appear here straight away.</p></div>';
- $('#jnote').textContent='Grades come from anonymous pay reports, not from the employer. Jobs are posted by employers with an Ajr account.';
+ $('#jnote').textContent='Grades come from anonymous pay reports, not from the employer. Jobs are posted by employers with an Ajr account. Only employers checked by the Ajr team can post jobs.';
 }
 $('#jsearch').oninput=renderJobs;$('#jsector').onchange=renderJobs;
-$('#jlist').addEventListener('click',e=>{const c=e.target.closest('.job');if(!c)return;if(e.target.closest('[data-apply]')){openJob=c.dataset.j;renderJobs();const f=$('#jn');f&&f.focus()}else if(e.target.closest('[data-cancel]')){openJob=null;renderJobs()}});
+$('#jlist').addEventListener('click',e=>{const c=e.target.closest('.job');if(!c)return;if(e.target.closest('[data-apply]')){openJob=c.dataset.j;renderJobs();const p=PROF||{};if(ME){$('#jn').value=p.name||ME.name||'';$('#jp').value=p.phone||'';$('#jl').value=(p.langs||'').slice(0,60);$('#je').value=(p.experience||'').slice(0,200)}const f=$('#jn');f&&f.focus()}else if(e.target.closest('[data-cancel]')){openJob=null;renderJobs()}});
 $('#jlist').addEventListener('submit',async e=>{e.preventDefault();const c=e.target.closest('.job'),j=JOBS.find(x=>x.id===c.dataset.j);if(!j||!window.AjrData)return;
  const b=e.target.querySelector('button[type=submit]');b.disabled=true;
- try{await AjrData.apply(j,{name:$('#jn').value,phone:$('#jp').value,langs:$('#jl').value,experience:$('#je').value});applied.push(j.id);put('fww.applied',applied);openJob=null;renderJobs();toast('Application sent. The company will call you.')}
+ try{await AjrData.apply(j,{name:$('#jn').value,phone:$('#jp').value,langs:$('#jl').value,experience:$('#je').value,worker_id:ME&&ME.uid});applied.push(j.id);put('fww.applied',applied);openJob=null;renderJobs();toast('Application sent. The company will call you.')}
  catch(err){b.disabled=false;toast(err&&err.message&&/name|phone/i.test(err.message)?err.message:'Could not send it. Try again.')}});
 setTimeout(()=>{if(window.AjrData)AjrData.watchJobs(l=>{if(l){JOBS=l;if(view()==='jobs'&&!openJob)renderJobs()}})},0);
 
-const VIEWS=['wages','rights','alarm','employers','jobs','report','cases','project'];
+// verified employers (checked by the Ajr team)
+var VER={};
+var VBADGE='<span class="verif" title="Business, licence, pay practices, wage payments and complaints checked by the Ajr team"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified employer</span>';
+function isVer(k){return !!(VER&&VER[k]&&VER[k].verified)}
+setTimeout(()=>{if(window.AjrData&&AjrData.watchVerifications)AjrData.watchVerifications(o=>{if(o){VER=o;const v=view();if(v==='jobs'&&!openJob)renderJobs();if(v==='employers')renderEmployers()}})},0);
+
+// worker account
+var ME=null,PROF=null,wmode='in';
+function setWMode(m){wmode=m;document.querySelectorAll('.wtab').forEach(b=>{const on=b.dataset.m===m;b.setAttribute('aria-pressed',on);b.classList.toggle('alt',!on)});
+ $('#wf-name').hidden=m!=='up';$('#wname').required=m==='up';$('#wf-t').textContent=$('#wgo').textContent=m==='up'?'Create free account':'Sign in';
+ $('#wpw').autocomplete=m==='up'?'new-password':'current-password'}
+document.querySelectorAll('.wtab').forEach(b=>b.onclick=()=>setWMode(b.dataset.m));
+$('#pplang').innerHTML=(window.LANGS||[['en','English']]).map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+async function syncCerts(){if(!ME)return;const loc=get('fww.certs',[]);let have=[];try{have=await AjrData.myCerts()}catch(e){}
+ for(const c of loc)if(!have.some(h=>h.course===c.course)){try{await AjrData.addCert(c)}catch(e){}}}
+async function renderAccount(){
+ $('#navacc').textContent=ME?'My account':'Sign in';
+ $('#acc-out').hidden=!!ME;$('#acc-in').hidden=!ME;if(!ME)return;
+ $('#wme').textContent=ME.name+' ('+ME.mail+')';
+ try{PROF=await AjrData.myProfile()}catch(e){PROF=null}
+ const p=PROF||{};
+ if(!$('#pform').contains(document.activeElement)){
+  $('#pname').value=p.name||ME.name||'';$('#pphone').value=p.phone||'';$('#pnat').value=p.nationality||'';$('#parea').value=p.area||'';
+  $('#plangs').value=p.langs||'';$('#pplang').value=p.pref_lang||L;$('#pexp').value=p.experience||'';$('#pquals').value=p.quals||'';
+  $('#pskills').value=p.skills||'';$('#pjobs').value=p.pref_jobs||'';$('#pvis').checked=p.visible!==false}
+ $('#pcvnow').innerHTML=p.cv_path?'CV uploaded. <a href="#" id="pcvopen">Open it</a>. Choose a new file to replace it.':'No CV yet.';
+ let certs=[];try{certs=await AjrData.myCerts()}catch(e){}
+ $('#pcerts').innerHTML=certs.length?certs.map(c=>`<div class="co"><div><b>${esc(c.title)}</b><div class="small">Certificate ${esc(c.code||'')} · ${esc(new Date(c.issued_at||Date.now()).toLocaleDateString())}</div></div><span class="small">${c.score}/3</span></div>`).join(''):'<p class="small" style="margin:0">No certificates yet. Courses take about 5 minutes each.</p>';
+ const ap=JOBS.filter(j=>applied.includes(j.id));
+ $('#papps').innerHTML=ap.length?ap.map(j=>`<div class="co"><div><b>${esc(j.title)}</b><div class="small">${esc(j.company)}</div></div><span class="small">Sent</span></div>`).join(''):'<p class="small" style="margin:0">No applications yet.</p>';
+}
+$('#pcvnow').addEventListener('click',async e=>{if(e.target.id!=='pcvopen')return;e.preventDefault();try{const u=await AjrData.cvUrl(PROF&&PROF.cv_path);if(u)window.open(u,'_blank','noopener')}catch(err){toast('Could not open the CV')}});
+$('#wform').onsubmit=async e=>{e.preventDefault();if(!window.AjrData)return toast('Accounts are not available here');
+ const b=$('#wgo');b.disabled=true;
+ try{let r=wmode==='up'?await AjrData.signUp({mail:$('#wmail').value.trim(),password:$('#wpw').value,kind:'wrk',name:$('#wname').value.trim()||'Worker'}):await AjrData.signIn($('#wmail').value.trim(),$('#wpw').value);
+  if(r&&r.pending){toast('Check your email to confirm your account, then sign in.');return}
+  if(r&&r.kind!=='wrk'){await AjrData.signOut();toast('This is an employer or partner account. Use the employer portal.');return}
+  ME=r;$('#wpw').value='';await syncCerts();await renderAccount();toast(wmode==='up'?'Account created. Fill in your profile.':'Signed in')}
+ catch(err){toast(err&&err.message?err.message:'Could not sign in')}
+ finally{b.disabled=false}};
+$('#wout').onclick=async()=>{await AjrData.signOut();ME=null;PROF=null;renderAccount();toast('Signed out')};
+$('#pform').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button[type=submit]');b.disabled=true;
+ try{const rec={name:$('#pname').value.trim(),phone:$('#pphone').value.trim(),nationality:$('#pnat').value.trim(),area:$('#parea').value.trim(),langs:$('#plangs').value.trim(),pref_lang:$('#pplang').value,experience:$('#pexp').value.trim(),quals:$('#pquals').value.trim(),skills:$('#pskills').value.trim(),pref_jobs:$('#pjobs').value.trim(),visible:$('#pvis').checked};
+  const f=$('#pcv').files[0];if(f){rec.cv_path=await AjrData.uploadCV(f);$('#pcv').value=''}
+  await AjrData.saveProfile(rec);await renderAccount();toast('Profile saved')}
+ catch(err){toast(err&&err.message?err.message:'Could not save. Try again.')}
+ finally{b.disabled=false}};
+setTimeout(async()=>{if(!window.AjrData)return;try{const m=await AjrData.me();if(m&&m.kind==='wrk'){ME=m;try{PROF=await AjrData.myProfile()}catch(e){}}}catch(e){}renderAccount()},0);
+
+// training centre
+const COURSES=[
+ {id:'heat',tag:'Workplace safety',title:'Heat and site safety',mins:5,lesson:[
+  'From 15 June to 15 September, outdoor work in the sun stops from 12:30 to 3:00 pm every day. This is the UAE midday break, and your employer must give you a shaded place to rest.',
+  'Drink water often, before you feel thirsty. Dizziness, headache, confusion or stopping sweating are signs of heat illness. Move the person to the shade, cool them with water, and call 999 if they don\'t get better quickly.',
+  'Your employer must give you safety gear for free: hard hat, safety shoes, gloves, and a harness for work at height. Don\'t work at height without a harness that is tied on.',
+  'If work looks unsafe, stop and tell your supervisor. You can also report it to MOHRE on 600 590000.'],
+  quiz:[['When does the summer midday break stop outdoor work?',['12:30 to 3:00 pm, from 15 June to 15 September','Only on Fridays','9:00 to 11:00 am all year'],0],
+   ['A co-worker is dizzy and confused in the heat. What do you do first?',['Tell them to keep working','Move them to the shade, cool them and call 999 if needed','Give them an energy drink and leave them'],1],
+   ['Who pays for your hard hat and safety shoes?',['You do, from your salary','Your employer','The recruitment agent'],1]]},
+ {id:'talk',tag:'Communication skills',title:'Talking with your supervisor',mins:5,lesson:[
+  'If you don\'t understand an instruction, ask again. Say: "Sorry, can you show me again?" or "Can you say it slowly, please?" Asking is safer than guessing.',
+  'Report problems early and clearly: what happened, where, and when. Say: "The ladder on level 3 is broken."',
+  'For pay, leave or contract questions, ask in writing (a WhatsApp message or a letter) and keep a copy. Written messages are proof later.',
+  'Stay calm and polite, even when you disagree. You can bring a co-worker with you as a witness.'],
+  quiz:[['You don\'t understand an instruction. What is best?',['Guess and start work','Ask the supervisor to show you again','Say nothing'],1],
+   ['Why ask about missing pay in writing?',['It is faster to forget','A written message is proof later','It is not allowed to speak'],1],
+   ['Which report is clearest?',['"Something is wrong."','"The ladder on level 3 is broken."','"I don\'t like this job."'],1]]},
+ {id:'clean',tag:'Job training: cleaning',title:'Using cleaning chemicals safely',mins:5,lesson:[
+  'Read the label before you use any chemical. Look for the warning signs and the right amount to mix with water.',
+  'Never mix bleach with ammonia or acid cleaners. The gas it makes can badly hurt your lungs.',
+  'Wear gloves, and goggles when you spray. Open windows or switch on fans in small rooms.',
+  'If chemical gets in your eyes, wash them with clean water for 15 minutes and tell your supervisor. Call 999 if it is serious.'],
+  quiz:[['What should you never mix with bleach?',['Water','Ammonia or acid cleaners','Nothing, mixing is fine'],1],
+   ['Chemical splashes in your eye. What do you do?',['Rub it','Wash with clean water for 15 minutes and tell your supervisor','Wait until your shift ends'],1],
+   ['Before using a new chemical you should:',['Read the label','Smell it','Mix it with another cleaner'],0]]},
+ {id:'ride',tag:'Job training: delivery',title:'Safe delivery riding',mins:5,lesson:[
+  'Always wear your helmet, fastened, and a reflective vest at night.',
+  'Never use your phone while riding. Stop safely at the side of the road to check an address.',
+  'Take breaks and drink water, especially in summer. Being tired causes accidents.',
+  'Keep to speed limits even when an order is late. No delivery is worth an accident. If you are hurt at work, your employer must pay for treatment.'],
+  quiz:[['An order is late. What do you do?',['Ride faster than the limit','Keep to the speed limit','Ride on the pavement'],1],
+   ['When can you check the map on your phone?',['While riding slowly','After stopping safely at the side','At traffic lights while moving off'],1],
+   ['Who pays for treatment if you are hurt at work?',['You','Your employer','Nobody'],1]]},
+ {id:'rights',tag:'Employment rights',title:'Your rights at work in the UAE',mins:6,lesson:[
+  'You should get a written contract in a language you understand, registered with MOHRE, before you start.',
+  'Workers never pay recruitment fees. Under Federal Decree-Law 33 of 2021, the employer pays all recruitment costs.',
+  'Your employer may not keep your passport or other official documents.',
+  'Salaries are due on the 1st of each month and paid through the Wages Protection System. You get at least one paid rest day a week, and 30 days of paid leave a year after your first year.',
+  'You can complain to MOHRE for free on 600 590000 or in the MOHRE app.'],
+  quiz:[['Who pays recruitment fees?',['The worker','The employer','Half each'],1],
+   ['Can your employer keep your passport?',['Yes, always','No','Only if you agree out loud'],1],
+   ['Where can you complain about unpaid salary for free?',['MOHRE, 600 590000','Nowhere','Only at your embassy, for a fee'],0]]}];
+let openCourse=null;
+const myCertsLocal=()=>get('fww.certs',[]);
+function renderTraining(){
+ const have=myCertsLocal();
+ $('#tlist').innerHTML=COURSES.map(c=>{const done=have.find(x=>x.course===c.id);return `<div class="panel course job" data-c="${c.id}"><span class="tag">${esc(c.tag)}</span><h3>${esc(c.title)}</h3><div class="meta"><span>About ${c.mins} minutes</span><span>3 questions</span><span>Free certificate</span></div>${done?`<p style="margin:0;font-weight:600;color:var(--s16)">Certificate earned (${done.score}/3)</p>`:''}<div><button type="button" data-open>${done?'Open again':'Start course'}</button></div></div>`}).join('');
+ const c=COURSES.find(x=>x.id===openCourse),box=$('#tcourse');box.hidden=!c;if(!c)return;
+ box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><div style="flex:1 1 auto"><span class="kind">${esc(c.tag)}</span><h3 style="margin:0">${esc(c.title)}</h3></div><button type="button" class="alt" data-close style="flex:0 0 auto">Close</button></div>
+  <ol style="margin:0;padding-inline-start:20px;display:grid;gap:8px">${c.lesson.map(l=>`<li>${esc(l)}</li>`).join('')}</ol>
+  <form id="qform" class="grid" style="gap:14px"><h3 style="margin:8px 0 0">Quick check</h3>${c.quiz.map((q,i)=>`<fieldset class="qz"><legend>${i+1}. ${esc(q[0])}</legend>${q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> ${esc(a)}</label>`).join('')}</fieldset>`).join('')}<div><button type="submit">Check my answers</button></div></form><div id="tres"></div>`;
+}
+$('#tlist').addEventListener('click',e=>{const c=e.target.closest('.course');if(c&&e.target.closest('[data-open]')){openCourse=c.dataset.c;renderTraining();$('#tcourse').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#tcourse').addEventListener('click',e=>{if(e.target.closest('[data-close]')){openCourse=null;renderTraining()}});
+$('#tcourse').addEventListener('submit',async e=>{e.preventDefault();const c=COURSES.find(x=>x.id===openCourse);if(!c)return;
+ const score=c.quiz.reduce((a,q,i)=>a+(+(e.target.querySelector(`input[name=q${i}]:checked`)||{}).value===q[2]?1:0),0);
+ if(score<2){$('#tres').innerHTML=`<div class="warn"><b>${score} of 3 right.</b> Read the lesson again and try once more.</div>`;return}
+ const old=myCertsLocal().find(x=>x.course===c.id);
+ const cert={course:c.id,title:c.title,score:Math.max(score,old?old.score:0),code:old?old.code:'AJR-'+c.id.toUpperCase()+'-'+Math.random().toString(36).slice(2,8).toUpperCase(),issued_at:old?old.issued_at:new Date().toISOString()};
+ put('fww.certs',[...myCertsLocal().filter(x=>x.course!==c.id),cert]);
+ let saved=false;if(ME){try{await AjrData.addCert(cert);saved=true}catch(err){}}
+ renderTraining();
+ $('#tres').innerHTML=`<div class="cert"><span class="kind">Certificate of completion</span><b style="font-size:20px">${esc(c.title)}</b><span>${ME?esc(ME.name)+' · ':''}${score} of 3 right · ${esc(new Date(cert.issued_at).toLocaleDateString())}</span><span class="small">Certificate number ${esc(cert.code)}. Issued by Ajr Training centre.</span></div><p class="note" style="margin:8px 0 0">${saved?'Saved to your profile, where verified employers can see it.':ME?'Saved on this device. It will be added to your profile next time.':'Saved on this device. <a href="#account">Sign in or create a free account</a> to add it to your profile.'}</p>`;
+ $('#tres').scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+// worker protection centre
+const HELP=[['Ministry of Human Resources and Emiratisation (MOHRE)','Salary, contract and work complaints. Free.','600 590000','tel:600590000','Call or WhatsApp. Also the MOHRE app and mohre.gov.ae.'],
+ ['Pravasi Bharatiya Sahayata Kendra (PBSK), Consulate General of India','Help for Indian workers: unpaid wages, legal advice, shelter.','800 46342','tel:80046342','Toll-free, 24 hours. WhatsApp +971 54 309 0571.'],
+ ['Dubai Foundation for Women and Children','Shelter and help for women and children facing abuse, including domestic workers.','800 111','tel:800111','Toll-free.'],
+ ['Dubai Police','Emergencies, threats, abuse, or someone keeping your passport.','999 or 901','tel:999','999 for emergencies, 901 for everything else.'],
+ ['Your embassy or consulate','Legal help, documents and help in your language.','','','Find its number on your country\'s foreign ministry website.']];
+$('#hlist').innerHTML=HELP.map(([n,d,num,tel,x])=>`<div class="org"><b>${esc(n)}</b><div class="small">${esc(d)}</div><div class="small" style="margin-top:4px">${num?`<a href="${tel}"><b>${esc(num)}</b></a> · `:''}${esc(x)}</div></div>`).join('');
+
+const VIEWS=['wages','rights','alarm','employers','jobs','training','help','report','cases','project','account'];
 function view(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'wages'}
 function route(){const v=view();
  VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;const a=document.querySelector(`nav a[href="#${x}"]`);if(x===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(v==='rights')rights();
  if(v==='report'){if(rc!==st.c&&!route.touched){rc=st.c;$('#rcountry').value=rc;dirs()}report()}
  if(v==='cases')renderCases();
- if(v==='alarm')renderAlarm();if(v==='employers')renderEmployers();if(v==='jobs')renderJobs();}
+ if(v==='alarm')renderAlarm();if(v==='employers')renderEmployers();if(v==='jobs')renderJobs();if(v==='training')renderTraining();if(v==='account')renderAccount();}
 
 function applyLang(){
  document.documentElement.lang=L;document.documentElement.dir=L==='ur'?'rtl':'ltr';
